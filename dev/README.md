@@ -14,7 +14,7 @@
 | `geo/land.txt` | 今使っている陸地データ（`陸|陸|…#穴|穴`） |
 | `tests/` | Playwright のテスト用スクリプト（下記） |
 
-曲はリポジトリ直下の `bgm/` にあります（いまはガリア戦記の曲を仮に使用。`ink`=物語, `shields`=戦闘, `marble`=政敵, `victory`, `defeat`）。
+曲はリポジトリ直下の `bgm/` にあります。`ink.mp3`＝物語・地図・作業（「東征記」The Commander's Tent）、`shields.mp3`＝戦闘（「戦闘」Iron Phalanx）。どちらもくり返し再生のため、前後の無音を切ってある。`marble`（政敵）・`victory`・`defeat` はまだガリア戦記の曲を仮に使用。
 
 ## ビルドと確認
 
