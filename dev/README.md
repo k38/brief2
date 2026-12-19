@@ -30,9 +30,10 @@ python3 -m http.server 8765          # このフォルダで起動
 - `shots.py 場面,変化,ミリ秒 ...` 場面の写真（`/tmp/a_場面_変化.png`）。例：`map,persia,3000 chaer,charge,3500`
 - `story.py 章番号 手数 写真の番号` 章の物語を進める（作業は正解を選び、ゲージは緑で押す）
 - `bot1.py 1` 第1章の戦闘を最後まで自動で遊ぶ（1＝退くふりを使う、0＝使わない）
+- `bot3.py` 第3章（テーベ）の戦闘を自動で遊ぶ。マスの選択は `__gal().onTile(x,y)` を直接よぶ（長槍や旗にクリックがさえぎられないので、こちらのほうが確実）
 - `rec.py` 記録（関係図・出来事）の写真
 - `sheet.py 出力.png 写真...` 写真を1枚にならべる
-- `test.html` には `window.__gal()`, `__works`, `__show(場面,変化)`, `__fin()`, `__win()`, `__lose()` がある
+- `test.html` には `window.__gal()`（`U,F,S,scr,wp,render,onTile` など）, `__works`, `__show(場面,変化)`, `__fin()`, `__win()`, `__lose()` がある
 
 ## しくみ（src.html の中）
 
@@ -45,6 +46,7 @@ python3 -m http.server 8765          # このフォルダで起動
   - `phalanx(g,列,行,x0,z0,dx,dz,向き,{kind,pike})`、`rider(種類,馬の色)`、`temple()`、`himation()`、`olive()`、`cypress()`
 - **地図** 場面 `map` の変化。`R`（道すじ）、`labels`（`L(文字,経度,緯度,種類,高さ,'変化|変化')`）、`CAM`（`cm(経度,緯度,高さ,手前)`）、`PAN`（2つのカメラ位置のあいだを動く）、`TEXV`（色分け：persia/maced/empire）。`openV`（いまは `aegean`）は、地図をはじめて出すときに雲が開く。`fin` は雲が閉じる
 - **戦闘** `BATTLES={id:{name,era,par,map,pre,units,decor,note,goal,...特別ルール}}`。盤面は8×10の文字列（`TER`）。部隊は `mkUnitsCH()` のように作る。`sk`＝兵の種類、`ban`＝旗、`ld:1`＝となりの味方 攻+2・退くと負け
+  - 第3章の特別ルール：`stakes`（となりの柵 `Y` を「柵を引きぬく」で取りのぞく。ボタン名は `stakeN`）、`capt:'g'`（そのマスに入ると勝ち、`captT` の会話）
   - 第1章の特別ルール：`feint`（`feintBy` の部隊が「退くふりをする」、`feintX` より右の部隊だけ下がり、`chase:1` の敵が追う。つぎのターン、`firm` 以外の盾の壁がくずれ攻+3）、`strip`（2部隊でかこむと列がくずれる）、`ridge`（たおすと敵がにげる部隊）
 - **作業** `WORKS.名前=async function(){...}`。`wkSet`, `wkWait`, `wkGauge(日,文,速さ,ボタン,[成功,失敗])`, `wkFx`
 - **記録** `PEOPLE`（`ch` で登場章、`col` で丸の色、`grp:1` は四角の紋章）, `POR`（顔のSVG）, `NAMES`, `CHART`（章ごとの関係図）, `EVENTS`（章の順にならべる）
