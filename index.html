@@ -946,15 +946,24 @@ function scGran(){seed=481;const g=new THREE.Group();const skyD=sky('#6a7ab0','#
  const MA=new THREE.Group();g.add(MA);const cav=[];for(let i=0;i<8;i++){const c=rider(i===0?'ah':'mc',i===0?'#1c1612':'#6a4a2e');place(c,-1.0+(i%4)*.5,0,1.4+Math.floor(i/4)*.55,0,1.0);MA.add(c);cav.push(c);}
  phalanx(MA,8,2,1.4,1.6,.45,.45,0,{pike:.6});
  const CL=new THREE.Group();CL.visible=false;g.add(CL);const a2=rider('ah','#1c1612');place(a2,-.2,.36,-2.6,0,1.1);CL.add(a2);const ce=rider('mc','#3a2a1e');place(ce,.35,.36,-2.3,.24,1.1);CL.add(ce);const sp2=rider('q','#8a6a44');place(sp2,.1,.36,-3.3,Math.PI*.9,1.1);CL.add(sp2);
- const AF=new THREE.Group();AF.visible=false;g.add(AF);for(let i=0;i<10;i++){const r=rider('q','#8a6a44',{lite:true});place(r,rr(-4,4),.36,-5-rr(0,3),0,1.0);r.userData.v=rr(.6,1);AF.add(r);}
- const cams={base:[0,.4,-1.8,3.2,3.4,7.0],charge:[-.4,.3,-1.0,3.0,1.6,4.0],clei:[0,.8,-2.8,2.2,1.2,3.0],after:[0,.8,-4.5,2.4,3.0,8.0]};let mode='base',t0=0;const c0=cav.map(c=>c.position.clone());
- const setV=v=>{mode=v;t0=clock;CL.visible=v==='clei';MA.visible=v!=='clei';PC.forEach(r=>r.visible=v!=='after'&&v!=='clei');AF.visible=v==='after';cav.forEach((c,i)=>c.position.copy(c0[i]));};
+ const HY=(x,z)=>{const q=(x*x+((z+9)/.7)**2)/36;return q<1?1.4*Math.sqrt(1-q):0;};
+ const AF=new THREE.Group();AF.visible=false;g.add(AF);for(let i=0;i<10;i++){const r=rider('q','#8a6a44',{lite:true});const sd=i%2?1:-1;r.userData={...r.userData,sd,x0:sd*rr(.6,3),z0:-4.9-rr(0,.5),v:rr(.7,1.1)};AF.add(r);}
+ const cams={base:[0,.4,-1.8,3.2,3.4,7.0],charge:[-.4,.3,-1.0,3.0,1.6,4.0],clei:[.3,.8,-2.6,3.0,1.3,3.4],after:[0,.8,-4.5,2.4,3.0,8.0]};let mode='base',t0=0;const c0=cav.map(c=>c.position.clone());
+ const CE0=V3(2.5,.36,-2.3),CE1=V3(.62,.36,-3.05);
+ const clReset=()=>{place(a2,-.2,.36,-2.6,0,1.1);a2.userData.s.rotation.set(0,0,0);place(sp2,.1,.36,-3.3,Math.PI*.9,1.1);sp2.visible=true;sp2.userData.s.visible=true;sp2.userData.s.rotation.set(0,0,0);sp2.userData.s.position.set(0,.27,.03);sp2.userData.h.rotation.set(0,0,0);ce.position.copy(CE0);ce.rotation.y=Math.atan2(-(CE1.x-CE0.x),-(CE1.z-CE0.z));ce.userData.s.rotation.set(0,0,0);};
+ const clAt=k=>{const S=sp2.userData.s,A=a2.userData.s,C=ce.userData.s;
+  const st=Math.min(1,Math.max(0,(k-.4)/.5));S.rotation.x=-Math.sin(st*Math.PI)*.55;sp2.userData.h.rotation.x=-Math.sin(st*Math.PI)*.25;
+  const lb=k<.8?0:k<1.05?(k-.8)/.25:k<2.6?1:Math.max(0,1-(k-2.6)/.6);A.rotation.x=.55*lb;a2.position.z=-2.6+.18*lb;
+  const run=Math.min(1,Math.max(0,(k-1.0)/1.0));ce.position.lerpVectors(CE0,CE1,ease(run));ce.userData.h.position.y=run>0&&run<1?Math.abs(Math.sin(k*18))*.05:0;if(run>=1)ce.rotation.y=Math.atan2(-(sp2.position.x-ce.position.x),-(sp2.position.z-ce.position.z));
+  const hit=Math.min(1,Math.max(0,(k-2.0)/.35));C.rotation.x=-Math.sin(hit*Math.PI)*.55;
+  const fall=Math.min(1,Math.max(0,(k-2.25)/.7));S.rotation.z=fall*1.4;S.position.set(fall*.25,.27-fall*.3,.03);if(k>3.3){S.visible=false;const r=Math.min(1,(k-3.3)/1.5);sp2.position.z=-3.3-r*2.5;sp2.rotation.y=0;sp2.visible=r<1;sp2.userData.h.position.y=Math.abs(Math.sin(k*16))*.05;}};
+ const setV=v=>{mode=v;t0=clock;CL.visible=v==='clei';MA.visible=v!=='clei';PC.forEach(r=>r.visible=v!=='after'&&v!=='clei');AF.visible=v==='after';cav.forEach((c,i)=>c.position.copy(c0[i]));if(v==='clei')clReset();if(v==='after')AF.children.forEach(r=>{const u=r.userData;r.position.set(u.x0,HY(u.x0,u.z0),u.z0);r.rotation.y=u.sd>0?-Math.PI/2:Math.PI/2;});};
  return {g,fog:['#e8b888',14,50],cams,cam:cams.base,
   setVariant(v){setV(v);camV(this,v);},
-  pose(v){setV(v);camGen++;if(v==='charge')cav.forEach((c,i)=>c.position.set(c0[i].x,0,c0[i].z-2.2));return cams[v]||cams.base;},
+  pose(v){setV(v);camGen++;if(v==='charge')cav.forEach((c,i)=>c.position.set(c0[i].x,0,c0[i].z-2.2));if(v==='clei')clAt(2.1);return cams[v]||cams.base;},
   update(t){const k=(clock-t0);if(mode==='charge'){const e=Math.min(1,k/3);cav.forEach((c,i)=>{const z=c0[i].z-3.4*e;c.position.z=z;c.position.y=z<-.1&&z>-1.8?-.12:z<=-1.8?.36*Math.min(1,(-1.8-z)/.4):0;c.userData.h.position.y=Math.abs(Math.sin(t*10+i))*.05;});}
-   if(mode==='clei'){sp2.userData.h.rotation.x=-Math.max(0,Math.sin(t*3))*.3;ce.userData.h.position.y=Math.abs(Math.sin(t*8))*.04;}
-   if(mode==='after')AF.children.forEach(r=>{r.position.z-=.01*r.userData.v;if(r.position.z<-12)r.position.z=-5;r.userData.h.position.y=Math.abs(Math.sin(t*10+r.position.x))*.05;});}};}
+   if(mode==='clei')clAt(k);
+   if(mode==='after')AF.children.forEach(r=>{const u=r.userData;let x=r.position.x+.012*u.v*u.sd;if(Math.abs(x)>9)x=u.x0;r.position.x=x;r.position.y=HY(x,u.z0);r.userData.h.position.y=Math.abs(Math.sin(t*10+u.x0))*.05;});}};}
 
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
@@ -1042,6 +1051,8 @@ POR.cleitus=`<svg viewBox="0 0 140 170">${body('#7d1a8c','#ece4cc')}<path d="M56
 POR.memnon=`<svg viewBox="0 0 140 170">${body('#5a4a7a','#c9a23a')}<path d="M56 132h28M54 146h32" stroke="#a8862e" stroke-width="2"/>${face('#d0a07a')}<path d="M44 58 C44 26 96 26 96 58 L90 60 C88 46 80 40 70 40 C60 40 52 46 50 60Z" fill="#b8902e"/><path d="M64 26 h12 v-12 h-12Z" fill="#5a2a6a"/><path d="M47 84 C46 114 60 124 70 124 C80 124 94 114 93 84 C88 98 80 102 70 102 C60 102 52 98 47 84Z" fill="#5a3a22"/><path d="M58 93 C62 89 78 89 82 93 C76 91 64 91 58 93Z" fill="#5a3a22"/>${eyes(75)}<path d="M55 68l12 1M85 68l-12 1" stroke="#3a2618" stroke-width="2.8"/>${nose()}</svg>`;
 POR.arsites=`<svg viewBox="0 0 140 170">${body('#7a2a2a')}<path d="M30 140 h80" stroke="#d9b04a" stroke-width="3"/>${face('#d8a070')}<path d="M44 70 C40 40 52 26 70 26 C88 26 100 40 96 70 L92 66 C92 50 84 42 70 42 C56 42 48 50 48 66Z" fill="#f2ead0"/><path d="M48 80 L50 110 C56 120 84 120 90 110 L92 80 C86 94 80 98 70 98 C60 98 54 94 48 80Z" fill="#f2ead0"/><path d="M58 92 C62 88 78 88 82 92 L80 100 L60 100Z" fill="#1a1410"/>${eyes(73,'#140e0a')}<path d="M55 66l12 1M73 67l12 -1" stroke="#1a1410" stroke-width="2.8"/>${nose(76)}</svg>`;
 Object.assign(NAMES,{parmenion:'パルメニオン',cleitus:'クレイトス',memnon:'メムノン',arsites:'アルシテス'});
+POR.ptolemy=`<svg viewBox="0 0 140 170">${body('#a8231d','#ece4cc')}<path d="M56 134h28M54 148h32" stroke="#c8c0a8" stroke-width="2"/><rect x="61" y="94" width="18" height="20" fill="#d4a07a"/><path d="M47 70 C46 98 54 112 70 114 C86 112 94 98 93 70 C93 52 84 44 70 44 C56 44 47 52 47 70Z" fill="#e0b088"/><path d="M58 106 C62 114 78 114 82 106 C80 110 60 110 58 106Z" fill="#c89470"/><path d="M45 70 C40 42 60 32 72 34 C88 32 102 44 95 70 C92 58 86 52 80 50 C74 46 66 46 60 50 C54 52 48 58 45 70Z" fill="#3a2618"/><circle cx="47" cy="60" r="6" fill="#3a2618"/><circle cx="93" cy="60" r="6" fill="#3a2618"/><circle cx="60" cy="44" r="6" fill="#3a2618"/><circle cx="80" cy="43" r="6" fill="#3a2618"/>${eyes(75)}<path d="M55 67l12 1M85 67l-12 1" stroke="#3a2618" stroke-width="2.6"/><path d="M71 76l-5 13h7" stroke="#a87250" stroke-width="2" fill="none"/><path d="M63 99 h14" stroke="#8a4434" stroke-width="2.4"/></svg>`;
+NAMES.ptolemy='プトレマイオス';
 
 /* ================= 台本 ================= */
 const PRO=[
@@ -1062,8 +1073,10 @@ const PRO=[
  {bg:'horse',work:'buce'},
  {bg:'horse',pp:['bucephalas'],t:'馬は、ブケファラス（「牛の頭」という意味）と名づけられた。このあと長いあいだ、アレクサンドロスとともに戦場をかけることになる。'},
  {bg:'horse',sp:'philip',t:'わが子よ、おまえにふさわしい国をさがせ。マケドニアは、おまえには小さすぎる。'},
- {bg:'mieza',tag:['紀元前343年ごろ','ミエザ'],ev:'aris',pp:['aristotle','heph'],t:'13歳のころから、学者アリストテレスに学んだ。森の中の学校には、のちに生涯の親友となるヘファイスティオンもいた。'},
+ {bg:'mieza',tag:['紀元前343年ごろ','ミエザ'],ev:'aris',pp:['aristotle'],t:'13歳のころから、学者アリストテレスに学んだ。森の中の学校では、貴族の息子たちがいっしょに学んだ。'},
  {bg:'mieza',sp:'aristotle',t:'人はみな、生まれつき、知ることを求めるものだ。'},
+ {bg:'mieza',ev:'mieza2',pp:['heph','ptolemy'],t:'生涯の親友となるヘファイスティオン。のちに将軍として遠征を支えるプトレマイオス。ここで学んだ仲間たちが、のちにアレクサンドロスとともにアジアへ向かう。'},
+ {bg:'mieza',pp:['cleitus'],t:'もうひとり、幼いころからそばにいたのがクレイトスだった。アレクサンドロスを育てた乳母ラニケの弟で、年上の頼れる仲間だった。'},
  {bg:'mieza',t:'アレクサンドロスは、トロイア戦争をうたったホメロスの『イリアス』を愛し、英雄アキレウスにあこがれた。'},
  {bg:'march',tag:['紀元前338年','マケドニア'],hero:'alex',t:'――ここから始まるのは、紀元前338年、18歳になったマケドニアの王子、アレクサンドロスの物語。'}
 ];
@@ -1181,7 +1194,7 @@ const POST4=[
  {bg:'gran:after',sp:'alex',t:'ギリシア人でありながら、ギリシアと戦う大王の側についた者を、ゆるすわけにはいかぬ。'},
  {bg:'map:shields',tag:['紀元前334年','アテネ'],ev:'shield300',t:'アレクサンドロスは、うばったペルシアのよろいと盾300組をアテネに送り、アテナ女神の神殿にささげさせた。そえられた言葉は、こうだった。'},
  {bg:'map:shields',t:'「フィリッポスの子アレクサンドロスと、スパルタ人をのぞくギリシア人が、アジアに住む異国の人びとから」'},
- {bg:'map:ionia',tag:['紀元前334年','小アジア'],ev:'ionia',pp:['parmenion'],t:'このあと、小アジアの町はつぎつぎにしたがった。けれども、ミレトスやハリカルナッソスのように、メムノンたちがたてこもって、はげしく戦った町もあった。'}
+ {bg:'map:ionia',tag:['紀元前334年','小アジア'],ev:'ionia',t:'サルディスは、戦わずに城門を開いた。けれども、エーゲ海ぞいの町々では、グラニコスからにげのびたメムノンが待ちかまえていた。'}
 ];
 
 /* ================= 記録（人物・出来事） ================= */
@@ -1189,6 +1202,7 @@ const PEOPLE={
  alex:{n:'アレクサンドロス',k:'マケドニアの王子',t:'マケドニア王フィリッポスの息子。紀元前356年生まれ。アリストテレスに学び、『イリアス』の英雄アキレウスにあこがれた。',ch:0,col:'#f2c94c'},
  philip:{n:'フィリッポス',k:'マケドニアの王',t:'フィリッポス2世。長い槍の歩兵と騎兵を組み合わせた軍をつくり、いなかの国と見られていたマケドニアを強くした。戦いで右目を失っている。',ch:0,col:'#3b8cff'},
  aristotle:{n:'アリストテレス',k:'学者',t:'ギリシアいちの学者。哲学、動物、政治など、あらゆることを調べて書きのこした。13歳ごろのアレクサンドロスの先生。',ch:0,col:'#9a7ad0'},
+ ptolemy:{n:'プトレマイオス',k:'ミエザの仲間',t:'ミエザでともに学んだといわれる仲間。のちに将軍として遠征を支える。',ch:0,col:'#3b8cff'},
  heph:{n:'ヘファイスティオン',k:'アレクサンドロスの親友',t:'ミエザの学校でともに学んだ仲間。生涯、アレクサンドロスのいちばんの親友だった。',ch:0,col:'#3b8cff'},
  bucephalas:{n:'ブケファラス',k:'アレクサンドロスの馬',t:'黒い大きな馬。名前は「牛の頭」という意味。だれも乗りこなせなかったが、少年のアレクサンドロスが乗りこなした。',ch:0,col:'#4caf6a'},
  greece:{n:'ギリシアのポリス',k:'町ごとの国',t:'アテネ、スパルタ、テーベなど、町ごとに分かれた国々。同じ言葉と神々をもつが、たびたびたがいに戦った。',ch:0,grp:1},
@@ -1204,20 +1218,22 @@ const PEOPLE={
  darius:{n:'ダレイオス',k:'ペルシアの大王',t:'ダレイオス3世。紀元前336年、フィリッポスが死んだのと同じころに大王になった。アレクサンドロスの最大の相手となる。',ch:3,col:'#ff7a3c'},
  antipater:{n:'アンティパトロス',k:'マケドニアの将軍',t:'フィリッポスの代からの古い将軍。アレクサンドロスがアジアにいるあいだ、マケドニアとギリシアを守った。',ch:3,col:'#3b8cff'},
  parmenion:{n:'パルメニオン',k:'マケドニアの将軍',t:'フィリッポスの代からの古い将軍。慎重な意見を言うことが多かった。グラニコス川では、明日の朝まで待つよう進言した。',ch:4,col:'#3b8cff'},
- cleitus:{n:'クレイトス',k:'王の騎兵の隊長',t:'「黒いクレイトス」とよばれた。グラニコス川の戦いで、アレクサンドロスの命をすくった。',ch:4,col:'#3b8cff'},
+ cleitus:{n:'クレイトス',k:'乳母の弟・王の騎兵の隊長',t:'「黒いクレイトス」とよばれた。アレクサンドロスを育てた乳母ラニケの弟で、幼いころからの仲間。のちに王の騎兵をひきいた。',ch:0,col:'#3b8cff'},
  memnon:{n:'メムノン',k:'ペルシアの将軍（ギリシア人）',t:'ロドス島出身のギリシア人。ペルシアにやとわれ、焼きはらって敵を飢えさせる作戦を出したが、聞き入れられなかった。',ch:4,col:'#ff7a3c'},
  arsites:{n:'アルシテス',k:'ペルシアの総督',t:'ヘレスポントスに近い土地の総督。自分の国の家を焼かせないと言い、正面から戦うことを決めた。',ch:4,col:'#ff7a3c'},
  sacred:{n:'神聖隊',k:'テーベの部隊',t:'テーベのえりぬきの300人。ギリシアでいちばん強いと言われた。カイロネイアで、さいごまで退かなかった。',ch:1,grp:1}
 };
 const CHART=[
- {h:640,nodes:{persia:[70,70],greece:[290,70],xerxes:[70,210],maced:[290,230],philip:[180,350],aristotle:[60,470],alex:[180,480],heph:[300,470],bucephalas:[180,590]},rels:[
+ {h:800,nodes:{persia:[70,70],greece:[290,70],xerxes:[70,210],maced:[290,230],philip:[180,350],aristotle:[60,480],alex:[180,500],heph:[300,480],cleitus:[60,650],ptolemy:[300,650],bucephalas:[180,720]},rels:[
   {a:'xerxes',b:'persia',l:'大王',t:'クセルクセスは、ペルシアの大王。'},
   {a:'xerxes',b:'greece',l:'アテネを焼く',ev:'xerxes',t:'紀元前480年、ギリシアに攻めこみ、アテネの町と神殿を焼いた。ポリスは力を合わせて追い返した。'},
   {a:'greece',b:'maced',l:'見下す',t:'南のポリスの人びとは、マケドニアをいなかの国だと見下していた。'},
   {a:'philip',b:'maced',l:'王',t:'フィリッポスは、マケドニアの王。長い槍の歩兵で、国を強くした。'},
   {a:'philip',b:'alex',l:'父と子',t:'フィリッポスは「マケドニアは、おまえには小さすぎる」と言った。'},
   {a:'aristotle',b:'alex',l:'先生',ev:'aris',t:'13歳ごろから、ミエザの学校でアリストテレスに学んだ。'},
-  {a:'heph',b:'alex',l:'親友',ev:'aris',t:'ともに学んだ仲間。生涯の親友になる。'},
+  {a:'heph',b:'alex',l:'親友',ev:'mieza2',t:'ミエザでともに学んだ仲間。生涯の親友になる。'},
+  {a:'ptolemy',b:'alex',l:'ともに学ぶ',ev:'mieza2',t:'ミエザでともに学んだといわれる仲間。のちに将軍として遠征を支える。'},
+  {a:'cleitus',b:'alex',l:'乳母の弟',t:'アレクサンドロスを育てた乳母ラニケの弟。幼いころからの年上の仲間。'},
   {a:'alex',b:'bucephalas',l:'乗りこなす',ev:'buce',t:'だれも乗りこなせなかった馬を、少年のアレクサンドロスが乗りこなした。'}]},
  {h:600,nodes:{demos:[70,70],athens:[70,220],thebes:[290,220],sacred:[290,360],philip:[80,470],alex:[260,500]},rels:[
   {a:'demos',b:'athens',l:'うったえる',ev:'demos',t:'市民の集まりで、フィリッポスに立ち向かおうとうったえた。'},
@@ -1251,6 +1267,7 @@ const EVENTS=[
  {id:'maced',ch:0,y:'紀元前359年〜',n:'フィリッポスの長槍の軍',img:'drill',t:'フィリッポスは、5メートルをこえる長い槍の歩兵と騎兵で、マケドニアを強くした。'},
  {id:'buce',ch:0,y:'紀元前344年ごろ',n:'ブケファラス',img:'horse',t:'だれも乗りこなせなかった黒い馬を、12歳ほどのアレクサンドロスが乗りこなした。'},
  {id:'aris',ch:0,y:'紀元前343年ごろ',n:'アリストテレスに学ぶ',img:'mieza',t:'ミエザの森の学校で、仲間たちとともに学んだ。'},
+ {id:'mieza2',ch:0,y:'紀元前343年ごろ',n:'ミエザの仲間たち',img:'mieza',t:'ヘファイスティオンやプトレマイオスたち、のちに遠征を支える若者たちがともに学んだ。'},
  {id:'demos',ch:1,y:'紀元前338年',n:'デモステネスのうったえ',img:'polis:assembly',t:'アテネの弁論家デモステネスが、フィリッポスに立ち向かおうとうったえた。'},
  {id:'ally',ch:1,y:'紀元前338年',n:'アテネとテーベが手を結ぶ',img:'map:chaer2',t:'長く争ってきた2つのポリスが手を結び、カイロネイアでマケドニア軍と向かい合った。'},
  {id:'chaer',ch:1,y:'紀元前338年',n:'カイロネイアの戦い',img:'chaer:charge',b:1,t:'フィリッポスが退くふりでアテネ軍をさそい出し、アレクサンドロスの騎兵がテーベの神聖隊をやぶった。'},
@@ -1278,7 +1295,7 @@ const EVENTS=[
  {id:'clei',ch:4,y:'紀元前334年 5月',n:'クレイトスに救われる',img:'gran:clei',t:'ペルシアの将の一撃からアレクサンドロスを守ったのは、クレイトスだった。'},
  {id:'merc',ch:4,y:'紀元前334年 5月',n:'ペルシア側のギリシア人',img:'gran:after',t:'ペルシアにやとわれたギリシア人の歩兵は、降伏をゆるされなかった。'},
  {id:'shield300',ch:4,y:'紀元前334年',n:'アテネへの盾',img:'map:shields',t:'ペルシアのよろいと盾300組を、「スパルタ人をのぞくギリシア人」の名でアテネに送った。'},
- {id:'ionia',ch:4,y:'紀元前334年',n:'小アジアの町々',img:'map:ionia',t:'サルディスなどがしたがったが、ミレトスやハリカルナッソスははげしく戦った。'}
+ {id:'ionia',ch:4,y:'紀元前334年',n:'小アジアの町々',img:'map:ionia',t:'サルディスは戦わずにしたがった。海ぞいの町々では、メムノンが待ちかまえていた。'}
 ];
 let REC_NEW=false;
 const chCleared=ch=>!!(CH[ch]&&(CH[ch].battle?SAVE.clear[CH[ch].battle]:((ch===0&&SAVE.seen.intro)||SAVE.seen['story'+ch]||chCleared(ch+1))));
@@ -1920,7 +1937,7 @@ const CH=[
  {short:'第4章',sub:'第4章',name:'グラニコス川の戦い',year:'紀元前334年',pre:CH4,battle:'gran',post:POST4,
   did:'日がくれかける中、川をわたってけわしい岸を攻めのぼり、ペルシアの騎兵をやぶった。クレイトスに命をすくわれた。',
   learn:'アジアでの最初の大きな勝利。ペルシア側には、お金でやとわれたギリシア人の兵がいた。アレクサンドロスは、この戦いを「ギリシアの戦い」として見せるため、アテネに盾を送った。',
-  next:'つぎの章：ゴルディオンの結び目（つくっているところ）。'}
+  next:'つぎの章：メムノンとの戦い（つくっているところ）。'}
 ];
 const BATTLES={
  gran:{id:'gran',name:'グラニコス川の戦い',era:'紀元前334年 5月',par:8,map:MAPGR,pre:B4,units:mkUnitsGR,decor:decorGR,ridge:true,routT:ROUT4,guard:'cle',guardT:'クレイトスが守る：ダメージ半分',eauraT:'ペルシアの将のはげまし',
