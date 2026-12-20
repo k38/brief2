@@ -596,7 +596,9 @@ const dash=(pts)=>route(pts,wht,.03);
  R.lade=grp();R.lade.add(hring(27.28,37.53,'#ffffff',.2),hring(27.2,37.45,'#ffd25a',.2),hring(27.12,37.67,'#ff5a3a',.22));
  R.caria=grp(route([[27.28,37.53],[27.55,37.56],[27.8,37.56]],ym),route([[27.82,37.53],[27.7,37.3],[27.52,37.12],[27.44,37.07]],ym));[[27.83,37.56],[27.42,37.04]].forEach(([lo,la],i)=>{const r=hring(lo,la,'#ffd25a',.4);r.userData.at=i+1;R.caria.add(r);});R.caria.userData.seq=1;
  R.memsea=grp(route([[27.42,37.04],[27.0,37.4],[26.5,37.9],[26.16,38.33]],red),route([[26.16,38.4],[26.3,38.8],[26.52,39.05]],red),route([[26.3,38.9],[25.2,38.75],[24.1,38.45]],red,.03));[[26.13,38.37],[26.55,39.1]].forEach(([lo,la],i)=>{const r=hring(lo,la,'#ff5a3a',.4);r.userData.at=i+1;R.memsea.add(r);});R.memsea.userData.seq=1;
- R.gord=grp(route([[28.04,38.48],[29.2,38.9],[30.6,39.35],[31.85,39.62]],wht,.035),route([[27.42,37.04],[28.3,36.6],[29.3,36.3],[30.5,36.55],[30.85,36.95]],ym),route([[30.85,36.97],[31.0,37.8],[31.4,38.8],[31.95,39.55]],ym));{const r=hring(31.99,39.65,'#ffd25a',.45);r.userData.at=3;R.gord.add(r);}R.gord.userData.seq=1;
+ const AL1=()=>route([[27.42,37.04],[28.3,36.6],[29.3,36.3],[30.5,36.55],[30.85,36.95]],ym),AL2=()=>route([[30.85,36.97],[31.0,37.8],[31.4,38.8],[31.95,39.55]],ym),PRM=()=>route([[28.04,38.48],[29.2,38.9],[30.6,39.35],[31.85,39.62]],wht,.035);
+ R.gorda=grp(AL1(),AL2());R.gorda.userData.seq=1;
+ R.gordp=grp(AL1(),AL2(),PRM());{const r=hring(31.99,39.65,'#ffd25a',.45);r.userData.at=3;R.gordp.add(r);}R.gordp.userData.seq=1;R.gordp.userData.ninst=2;
  R.tarsus=grp(route([[31.99,39.65],[32.85,39.9],[33.6,39.1],[34.4,38.0],[34.76,37.35]],ym),route([[34.78,37.28],[34.86,37.1],[34.9,36.95]],ym));[[34.78,37.28],[34.9,36.92]].forEach(([lo,la],i)=>{const r=hring(lo,la,'#ffd25a',.4);r.userData.at=i+1;R.tarsus.add(r);});R.tarsus.userData.seq=1;
  R.darius7=grp(route([[44.42,32.54],[43.2,33.6],[41.5,34.6],[40.0,35.6],[38.6,36.2],[37.0,36.4]],red));{const r=hring(36.7,36.45,'#ff5a3a',.6);r.userData.at=1;R.darius7.add(r);}R.darius7.userData.seq=1;R.darius7.add(hring(34.9,36.92,'#ffd25a',.5));
  const routes=R;
@@ -612,10 +614,10 @@ const dash=(pts)=>route(pts,wht,.03);
   L('ドナウ川',26.5,44.0,'sea',.15,'north'),L('トラキア',25.0,42.2,'big',.3,'north'),L('ペリオン',20.95,40.65,'',.2,'rumor|march'),L('テーベ',23.32,38.32,'hl',.2,'rumor|march'),L('およそ2週間',21.5,39.3,'sea',.2,'march'),L('ペラ（アンティパトロス）',22.52,40.76,'hl',.3,'antip'),L('コリントス',22.88,37.91,'hl',.2,'corinth'),L('アジア',30.0,39.2,'big',.35,'asia'),L('ペルシア',35.5,37.8,'big',.35,'asia'),
   L('サルディス',28.04,38.48,'',.2,'ephesus'),L('エフェソス',27.36,37.95,'hl',.2,'ephesus'),L('ミレトス',27.28,37.53,'hl',.2,'ephesus|caria'),L('ミレトス',27.42,37.5,'hl',.12,'lade'),L('ラデ島（マケドニアの艦隊）',26.9,37.38,'',.12,'lade'),L('ミュカレ岬（ペルシアの艦隊）',26.9,37.82,'',.12,'lade'),
   L('アリンダ',27.83,37.56,'',.2,'caria'),L('ハリカルナッソス',27.42,37.04,'hl',.2,'caria|memsea'),L('カリア',27.95,37.2,'big',.3,'caria'),L('キオス島',26.13,38.37,'',.2,'memsea'),L('レスボス島',26.4,39.25,'',.2,'memsea'),L('ギリシア',22.4,38.6,'big',.3,'memsea'),L('スパルタ',22.43,37.08,'',.2,'memsea'),L('エーゲ海',24.9,37.6,'sea',.1,'memsea'),
-  L('サルディス',28.04,38.48,'',.2,'gord'),L('ハリカルナッソス',27.42,37.04,'',.2,'gord'),L('ゴルディオン',31.99,39.65,'hl',.22,'gord|tarsus'),L('フリュギア',31.2,38.6,'big',.3,'gord'),L('パンフュリア',30.6,36.2,'',.15,'gord'),L('（パルメニオン）',29.6,39.4,'',.15,'gord'),
+  L('サルディス',28.04,38.48,'',.2,'gorda|gordp'),L('ハリカルナッソス',27.42,37.04,'',.2,'gorda|gordp'),L('ゴルディオン',31.99,39.65,'hl',.22,'gorda|gordp|tarsus'),L('フリュギア',31.2,38.6,'big',.3,'gorda|gordp'),L('パンフュリア',30.6,36.2,'',.15,'gorda|gordp'),L('（パルメニオン）',29.6,39.4,'',.15,'gordp'),
   L('アンキュラ',32.85,39.93,'',.2,'tarsus'),L('キリキアの門',34.25,37.32,'hl',.2,'tarsus'),L('タルソス',34.9,36.92,'hl',.2,'tarsus|darius7'),L('タウロス山脈',33.4,37.6,'',.15,'tarsus'),L('バビロン',44.42,32.54,'hl',.25,'darius7'),L('シリア',37.6,35.2,'big',.3,'darius7'),L('ユーフラテス川',41.4,35.3,'',.15,'darius7')
  ];
- const CAM={base:cm(30,37,20,11),aegean:cm(23.6,38.9,11,6),persia:cm(47,33.5,34,9),xerxes:cm(25.6,39.0,8.5,5.5),maced:cm(23.0,39.4,7,4.6),chaer:cm(22.8,39.4,5.5,3.8),chaer2:cm(23.1,38.4,3.2,2.4),corinth:cm(23.0,38.2,4.5,3),asia:cm(26.5,39.6,10,6.5),hell:cm(24.8,40.4,6,4),troy:cm(26.5,40.1,2.6,1.8),gran:cm(27.2,39.6,4.5,3),shields:cm(25.6,38.9,7,4.6),ionia:cm(27.5,38.6,5,3.4),news:cm(22.6,39.5,7.5,4.6),revolt:cm(22.3,39.8,8,5),tempe:cm(22.4,40.2,3.6,2.6),corinth2:cm(22.8,38.9,5.5,3.8),sparta:cm(22.6,37.6,4.5,3),north:cm(23.6,42.3,8.5,5.4),rumor:cm(22.2,39.5,7,4.6),march:cm(22.2,39.5,7,4.6),antip:cm(23.2,39.2,8,5),fin:cm(40,34,8,5),ephesus:cm(27.6,38.0,3.4,2.4),lade:cm(27.15,37.5,2.6,1.9),caria:cm(27.6,37.35,3.2,2.2),memsea:cm(24.8,38.2,7.5,5),gord:cm(29.7,38.5,12,7),tarsus:cm(33.9,38.5,7.5,4.8),darius7:cm(40.7,34.8,19,10)};
+ const CAM={base:cm(30,37,20,11),aegean:cm(23.6,38.9,11,6),persia:cm(47,33.5,34,9),xerxes:cm(25.6,39.0,8.5,5.5),maced:cm(23.0,39.4,7,4.6),chaer:cm(22.8,39.4,5.5,3.8),chaer2:cm(23.1,38.4,3.2,2.4),corinth:cm(23.0,38.2,4.5,3),asia:cm(26.5,39.6,10,6.5),hell:cm(24.8,40.4,6,4),troy:cm(26.5,40.1,2.6,1.8),gran:cm(27.2,39.6,4.5,3),shields:cm(25.6,38.9,7,4.6),ionia:cm(27.5,38.6,5,3.4),news:cm(22.6,39.5,7.5,4.6),revolt:cm(22.3,39.8,8,5),tempe:cm(22.4,40.2,3.6,2.6),corinth2:cm(22.8,38.9,5.5,3.8),sparta:cm(22.6,37.6,4.5,3),north:cm(23.6,42.3,8.5,5.4),rumor:cm(22.2,39.5,7,4.6),march:cm(22.2,39.5,7,4.6),antip:cm(23.2,39.2,8,5),fin:cm(40,34,8,5),ephesus:cm(27.6,38.0,3.4,2.4),lade:cm(27.15,37.5,2.6,1.9),caria:cm(27.6,37.35,3.2,2.2),memsea:cm(24.8,38.2,7.5,5),gorda:cm(29.7,38.5,12,7),gordp:cm(29.7,38.5,12,7),tarsus:cm(33.9,38.5,7.5,4.8),darius7:cm(40.7,34.8,19,10)};
  const clouds=new THREE.Group(),cbank=[new THREE.Group(),new THREE.Group()],cmat=new THREE.MeshPhongMaterial({color:'#dde4ee',emissive:'#141c2a',shininess:0,transparent:true,opacity:1,flatShading:true});
  {const cg=new THREE.IcosahedronGeometry(1,1);for(let b=0;b<2;b++)for(let i=0;i<80;i++){const c=new THREE.Group(),n=5+Math.floor(rnd()*5);for(let j=0;j<n;j++){const m=new THREE.Mesh(cg,cmat);const r=rr(.5,1.1);m.scale.set(r*rr(1,1.4),r*rr(.6,.9),r);m.position.set(rr(-1.4,1.4),rr(0,.5)-Math.abs(m.position.x)*.2,rr(-.9,.9));c.add(m);}c.position.set(b?rr(-.6,9):rr(-9,.6),rr(-1.5,1.5),rr(-12,12));c.scale.setScalar(rr(1.2,1.9));c.rotation.y=rr(0,6);cbank[b].add(c);}}
  clouds.add(...cbank);clouds.visible=false;g.add(clouds);
@@ -641,7 +643,7 @@ const dash=(pts)=>route(pts,wht,.03);
   pose(v){this.vis(v,true);return CAM[v]||CAM.base;},
   unpose(){this.vis(cur,!act||rt>=1);},
   update(t,dt){if(scene.fog){const d=camS.p.distanceTo(camS.t);scene.fog.far=Math.max(50,d*1.8);scene.fog.near=Math.max(16,d*.8);}
-   if(act&&act.visible&&rt<1){const u=act.userData;if(u.seq){const n=u.parts.length;rt=Math.min(1,rt+dt/(1.6*n));const T=rt*n;u.parts.forEach((p,i)=>{const k=Math.min(1,Math.max(0,T-i));p.tb.geometry.setDrawRange(0,Math.floor(p.n*ease(k)/6)*6);p.hd.visible=k>=1;});act.children.forEach(o=>{if(o.userData&&o.userData.at)o.visible=T>=o.userData.at-.02;});}
+   if(act&&act.visible&&rt<1){const u=act.userData;if(u.seq){const n=u.parts.length,ni=u.ninst||0;rt=Math.min(1,rt+dt/(1.6*(n-ni)));const T=ni+rt*(n-ni);u.parts.forEach((p,i)=>{const k=Math.min(1,Math.max(0,T-i));p.tb.geometry.setDrawRange(0,Math.floor(p.n*ease(k)/6)*6);p.hd.visible=k>=1;});act.children.forEach(o=>{if(o.userData&&o.userData.at)o.visible=T>=o.userData.at-.02;});}
     else{rt=Math.min(1,rt+dt/1.6);u.parts.forEach(p=>p.tb.geometry.setDrawRange(0,Math.floor(p.n*ease(rt)/6)*6));if(rt>=1)u.parts.forEach(p=>p.hd.visible=true);}}
    for(const k in R){const r=R[k];if(r.visible)r.children.forEach(o=>{if(o.geometry&&o.geometry.type==='TorusGeometry')o.material.opacity=1;});}}};
 }
@@ -1122,13 +1124,13 @@ function scGknot(){seed=531;const g=new THREE.Group();g.add(sky('#2a2018','#6a4a
  const K=knotM();K.position.set(0,.52,-1.3);ct.add(K);place(ct,0,.22,-3.6,Math.PI,1.25);g.add(ct);
  const KP=V3(0,.22+.52*1.25,-3.6+1.3*1.25);
  const HV=[0,1].map(i=>{const h=new THREE.Group();h.add(mesh(sph(.12,8,6),M('#7a5a3a'),0,0,0));for(let j=0;j<3;j++){const r=mesh(cyl(.015,.015,.3,4),M('#5a3e26'),rr(-.05,.05),-.15,rr(-.05,.05),false);r.rotation.z=rr(-.6,.6);h.add(r);}h.visible=false;g.add(h);return h;});
- const al=soldier('a',MT);const AP=V3(.75,0,KP.z+.45);place(al,AP.x,0,AP.z,Math.atan2(-(KP.x-AP.x),-(KP.z-AP.z)),1.55);g.add(al);
+ const al=soldier('a',MT);const AP=V3(.85,0,KP.z-.3);place(al,AP.x,0,AP.z,Math.atan2(-(KP.x-AP.x),-(KP.z-AP.z)),1.55);g.add(al);
  const SW=new THREE.Group();SW.add(mesh(box(.025,.42,.008),M('#d8dce4'),0,.24,0,false),mesh(box(.09,.02,.03),M('#c9a23a'),0,.03,0,false));SW.position.set(AP.x-.1,.95,AP.z-.08);SW.rotation.order='YXZ';SW.rotation.y=al.rotation.y;g.add(SW);
  const pr=himation({c:'#8a3a2a',h:'#b8b2a6'});pr.add(mesh(cone(.07,.14,8),M('#b8342a'),0,.84,0).rotateX(-.3));place(pr,-.85,0,KP.z+.35,Math.atan2(KP.x+.85,KP.z-(KP.z+.35))-.4,1.45);g.add(pr);
  for(let i=0;i<4;i++){const s=soldier(i?'v':'m',MT,true);if(s.userData.pike)pikeSet(s,0);place(s,1.3+i*.4,0,KP.z+1.0+i*.25,Math.atan2(-(KP.x-1.3-i*.4),-(KP.z-KP.z-1.0-i*.25)),1.35);g.add(s);}
  for(let i=0;i<5;i++){const f=himation({c:['#c8b890','#a88a5a','#d8c8a0'][i%3],h:'#3b2a1e'});place(f,-2.6+i*.3,0,-3.0+i*.18,1.23,1.3);g.add(f);}
  for(const x of [-2,2]){const b=brazier();place(b,x,0,-4.4,0,1.3);g.add(b);(g.userData.fires=g.userData.fires||[]).push(b.children[1]);}
- const cams={base:[.2,.7,KP.z+.1,-1.0,1.1,4.6],cut:[.2,.75,KP.z+.1,-1.0,1.0,4.2],after:[.1,.6,KP.z+.1,-.9,1.2,4.4]};
+ const cams={base:[.4,.8,KP.z-.15,-.9,.8,3.4],cut:[.4,.85,KP.z-.15,-.9,.7,3.2],after:[.3,.6,KP.z,-.9,1.0,3.6]};
  let mode='base',t0=0;
  const swAt=k=>{let x;if(k<1.1)x=-.2+.7*ease(k/1.1);else if(k<1.4)x=.5-2.4*ease((k-1.1)/.3);else x=-1.9;SW.rotation.x=x;
   const c=Math.max(0,k-1.35);K.visible=c<=0;HV.forEach((h,i)=>{h.visible=c>0;const s=i?1:-1,e=Math.min(1,c/.8);h.position.set(KP.x+s*(.1+e*.35),Math.max(.06,KP.y-e*e*.75),KP.z+e*.1);h.rotation.z=s*e*2;});};
@@ -1461,8 +1463,10 @@ const POST6=[
  {bg:'map:memsea',t:'スパルタも、メムノンと手を組もうとしていた。アレクサンドロスがうしろにのこしてきたギリシアが、ふたたびゆれはじめた。'}
 ];
 const CH7=[
- {bg:'map:gord',tag:['紀元前334年 冬','小アジア'],t:'冬のあいだ、アレクサンドロスは南の海ぞいの町々をおさえながら進んだ。パルメニオンは、べつの道から北へ向かった。'},
- {bg:'map:gord',t:'待ち合わせの場所は、フリュギアの古い都ゴルディオンだった。'},
+ {bg:'map:gorda',tag:['紀元前334年 冬','小アジア'],t:'冬が来ると、アレクサンドロスは軍を2つに分けた。'},
+ {bg:'map:gorda',sp:'alex',t:'わたしは南の海ぞいを進み、港町をひとつずつおさえる。港がひとつでも残っていれば、ペルシアの船がそこを使ってしまうからな。'},
+ {bg:'map:gordp',sp:'parmenion',t:'海ぞいの道は、山が海までせまっていてけわしいと聞きます。荷車と馬の多いわが隊は、内陸の平らな道を進みましょう。'},
+ {bg:'map:gordp',sp:'alex',t:'たのむ。春になったら、フリュギアの古い都ゴルディオンで会おう。'},
  {bg:'gordion:merge',tag:['紀元前333年 春','ゴルディオン'],ev:'gordmeet',t:'春、ゴルディオンでパルメニオンの軍と合流した。冬のあいだ家に帰っていた兵たちも、新しい兵をつれてもどってきた。'},
  {bg:'gordion',ev:'memdeath',t:'そのころ、知らせがとどいた。エーゲ海の島々を取りもどしていたメムノンが、レスボス島で病気で死んだという。'},
  {bg:'gordion',sp:'alex',t:'……メムノンは、手ごわい敵だった。'},
