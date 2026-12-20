@@ -2825,17 +2825,17 @@ const tmpV=V3();
 function updBars(){for(const u of U){if(!u.bar)continue;if(u.gone&&!u.obj){u.bar.style.display='none';continue;}tmpV.copy(u.obj.position);tmpV.y+=(u.ld||u.kind==='caesar'||u.kind==='ario'||u.kind==='bodu'||u.kind==='pompL')?1.22:1.1;const [x,y]=scr(tmpV);u.bar.style.left=x+'px';u.bar.style.top=y+'px';}}
 const pulseMats=[];
 function pulse(t){const k=.5+.5*Math.sin(t*6);pulseMats.forEach(m=>m.opacity=.25+.45*k);for(const u of U)if(u.obj&&u.obj.userData.hint)u.obj.userData.ring.scale.setScalar(1+.18*k);else if(u.obj)u.obj.userData.ring.scale.setScalar(1);}
-const HLM={};const hlMat=(c,o,p)=>{const k=c+o+(p?'p':'');if(!HLM[k]){HLM[k]=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false});if(p)pulseMats.push(HLM[k]);}return HLM[k];};
+const HLM={};const hlGhost=(c,o)=>{const k='g'+c+o;if(!HLM[k])HLM[k]=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,depthFunc:THREE.GreaterDepth});return HLM[k];};const hlMat=(c,o,p)=>{const k=c+o+(p?'p':'');if(!HLM[k]){HLM[k]=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false});if(p)pulseMats.push(HLM[k]);}return HLM[k];};
 function drawHL(){
  if(!BT)return;const g=BT.hl;while(g.children.length)g.remove(g.children[0]);
  const pg=geo('hlp',()=>new THREE.PlaneGeometry(.9,.9).rotateX(-Math.PI/2));
- const add=(x,y,c,o,p,lift=.02)=>{const m=new THREE.Mesh(pg,hlMat(c,o,p));const q=wp(x,y);m.position.set(q.x,q.y+lift,q.z);m.renderOrder=2;g.add(m);};
+ const add=(x,y,c,o,p,lift=.02,gh=0)=>{const m=new THREE.Mesh(pg,hlMat(c,o,p));const q=wp(x,y);m.position.set(q.x,q.y+lift,q.z);m.renderOrder=2;g.add(m);if(gh){const m2=new THREE.Mesh(pg,hlGhost(c,gh));m2.position.copy(m.position);m2.renderOrder=3;g.add(m2);}};
  const frame=(x,y,c)=>{const q=wp(x,y),f=new THREE.Group();for(const [w,d,dx,dz] of [[.96,.05,0,-.46],[.96,.05,0,.46],[.05,.96,-.46,0],[.05,.96,.46,0]])f.add(mesh(box(w,.04,d),BM(c),dx,0,dz,false));f.position.set(q.x,q.y+.03,q.z);g.add(f);};
  if(F.band){const b=F.band===true?[5,7,2,7]:F.band;for(let y=b[2];y<=b[3];y++)for(let x=b[0];x<=b[1];x++)add(x,y,b[4]||'#ff3b2f',.3,true,.03);}
  if(S.danger)for(const k of S.danger.keys())add(...unkey(k),'#ff4a3a',.32);
- if(S.R)for(const k of S.R.keys())add(...unkey(k),'#3d8bff',.45);
- if(S.marks)for(const [k,v] of S.marks)add(...unkey(k),v==='a'?'#ff3b2f':'#ffb02e',.55);
- if(S.targets)for(const t of S.targets)add(t.x,t.y,'#ff3b2f',.5,t===S.tgt);
+ if(S.R)for(const k of S.R.keys())add(...unkey(k),'#3d8bff',.45,false,.02,.3);
+ if(S.marks)for(const [k,v] of S.marks)add(...unkey(k),v==='a'?'#ff3b2f':'#ffb02e',.55,false,.02,.6);
+ if(S.targets)for(const t of S.targets)add(t.x,t.y,'#ff3b2f',.5,t===S.tgt,.02,.6);
  if(S.sel)frame(S.sel.x,S.sel.y,'#ffd25a');else if(S.look)frame(S.look.x,S.look.y,'#ffffff');
 }
 
@@ -2973,9 +2973,10 @@ async function moveU(u,x,y,R){
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
 cv.addEventListener('click',e=>{
  if(!curName.startsWith('battle')||!BT)return;const r=cv.getBoundingClientRect();ptr.x=(e.clientX-r.left)/r.width*2-1;ptr.y=-(e.clientY-r.top)/r.height*2+1;ray.setFromCamera(ptr,cam);
- const objs=[...BT.tiles,...U.filter(u=>!u.gone&&u.obj).map(u=>u.obj)];const h=ray.intersectObjects(objs,true).find(q=>!q.object.userData.noPick);if(!h)return;
- let o=h.object;while(o&&!o.userData.tile&&!o.userData.unit)o=o.parent;if(!o)return;
- if(o.userData.unit)onTile(o.userData.unit.x,o.userData.unit.y);else onTile(...o.userData.tile);
+ const objs=[...BT.tiles,...U.filter(u=>!u.gone&&u.obj).map(u=>u.obj)];const cs=[],seen=new Set();
+ for(const q of ray.intersectObjects(objs,true)){if(q.object.userData.noPick)continue;let o=q.object;while(o&&!o.userData.tile&&!o.userData.unit)o=o.parent;if(!o)continue;const xy=o.userData.unit?[o.userData.unit.x,o.userData.unit.y]:o.userData.tile,k=key(...xy);if(!seen.has(k)){seen.add(k);cs.push(xy);}}
+ if(!cs.length)return;const ok=([x,y])=>{const u=unitAt(x,y);if(S.mode==='sel')return S.R&&S.R.has(key(x,y));if(S.mode==='act')return !!(u&&u.side==='e'&&md(u,S.sel)===1);if(S.mode==='tgt')return !!(u&&S.targets&&S.targets.includes(u));return !!(u&&u.side==='r'&&!u.done);};
+ onTile(...(cs.find(ok)||cs[0]));
 });
 function poke(){lastPoke=Date.now();if(S.hint){const u=U.find(v=>v.id===S.hint);S.hint=null;if(u)paint(u);}}
 async function onTile(x,y){
