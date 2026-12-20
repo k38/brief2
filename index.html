@@ -49,7 +49,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 </section>
 
 <style>
-#battle{pointer-events:none}#dbgB{position:absolute;top:60px;left:8px;display:flex;flex-direction:column;gap:6px;pointer-events:auto;z-index:5}#dbgB[hidden]{display:none}#dbgB button{font-size:12px;min-height:30px;padding:0 10px;background:#5a1a10e0;color:#ffe9c0;border:1px solid #ffb060;border-radius:8px}#battle .top,#battle .panel{pointer-events:auto}
+#battle{pointer-events:none}#dbgB{position:absolute;top:60px;left:8px;display:flex;flex-direction:column;gap:6px;pointer-events:auto;z-index:5}#dbgB[hidden]{display:none}#dbgB:not(.open) button:not(#dbgX){display:none}#dbgB #dbgX{min-height:28px;width:30px;padding:0;opacity:.75}#dbgB button{font-size:12px;min-height:30px;padding:0 10px;background:#5a1a10e0;color:#ffe9c0;border:1px solid #ffb060;border-radius:8px}#battle .top,#battle .panel{pointer-events:auto}
 .top{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#0b0907e8;border-bottom:1px solid var(--line)}
 .era{flex:1;line-height:1.25;overflow:hidden}.era small{display:block;font-size:11px;opacity:.75;white-space:nowrap}.era b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #turn{font:800 18px 'Shippori Mincho B1',serif;color:var(--gold);white-space:nowrap}
@@ -73,7 +73,7 @@ button.ghost{background:#000a;color:#f2cf86}button:disabled{opacity:.35}button:f
 .ti b{display:block}.ti span{font-size:13px;opacity:.85}
 </style>
 <section id="battle" class="screen">
- <div id="dbgB" hidden><button data-d="win">勝つ</button><button data-d="lose">負ける</button><button data-d="unrest">解任（戦意）</button><button data-d="senate">解任（長引く）</button></div>
+ <div id="dbgB" hidden><button id="dbgX" data-d="x">⚙</button><button data-d="win">勝つ</button><button data-d="lose">負ける</button><button data-d="unrest">解任（戦意）</button><button data-d="senate">解任（長引く）</button></div>
  <div class="top"><div class="era"><small>紀元前338年</small><b>カイロネイアの戦い</b></div><span id="turn">ターン 1</span><button id="recB" class="ghost recb">記録</button><button id="goal" class="ghost">目標</button><button id="end">ターン終了</button></div>
  <div class="bw"></div><button class="ghost snd bsnd" aria-label="音楽">♪</button>
  <div class="panel" id="panel"></div>
@@ -592,10 +592,10 @@ const dash=(pts)=>route(pts,wht,.03);
  R.shields=grp(route([[27.3,40.26],[26.2,39.6],[25.0,38.9],[24.0,38.2],[23.73,37.98]],ym,.035));R.shields.add(hring(23.73,37.98,'#ffd25a',.6));
  R.ionia=grp(route([[27.3,40.26],[27.9,39.4],[28.04,38.48],[27.3,38.0],[27.28,37.53],[27.42,37.04]],ym));for(const [lo,la] of [[28.04,38.48],[27.28,37.53],[27.42,37.04]])R.ionia.add(hring(lo,la,'#ffd25a',.45));
  R.antip=grp(pinM(22.52,40.76,'#3b8cff'));for(const [lo,la] of [[23.73,37.98],[22.88,37.91],[22.43,37.08],[22.42,39.64]])R.antip.add(hring(lo,la,'#ff9a5a',.5));
- R.ephesus=grp(route([[28.04,38.48],[27.75,38.2],[27.38,37.95]],ym),route([[27.36,37.92],[27.31,37.74],[27.29,37.58]],ym));for(const [lo,la] of [[27.36,37.95],[27.28,37.53]])R.ephesus.add(hring(lo,la,'#ffd25a',.4));
+ R.ephesus=grp(route([[28.04,38.48],[27.75,38.2],[27.38,37.95]],ym),route([[27.36,37.92],[27.31,37.74],[27.29,37.58]],ym));[[27.36,37.95],[27.28,37.53]].forEach(([lo,la],i)=>{const r=hring(lo,la,'#ffd25a',.4);r.userData.at=i+1;R.ephesus.add(r);});R.ephesus.userData.seq=1;
  R.lade=grp();R.lade.add(hring(27.28,37.53,'#ffffff',.2),hring(27.2,37.45,'#ffd25a',.2),hring(27.12,37.67,'#ff5a3a',.22));
- R.caria=grp(route([[27.28,37.53],[27.55,37.56],[27.8,37.56]],ym),route([[27.82,37.53],[27.7,37.3],[27.52,37.12],[27.44,37.07]],ym));for(const [lo,la] of [[27.83,37.56],[27.42,37.04]])R.caria.add(hring(lo,la,'#ffd25a',.4));
- R.memsea=grp(route([[27.42,37.04],[27.0,37.4],[26.5,37.9],[26.16,38.33]],red),route([[26.16,38.4],[26.3,38.8],[26.52,39.05]],red),route([[26.3,38.9],[25.2,38.75],[24.1,38.45]],red,.03));for(const [lo,la] of [[26.13,38.37],[26.55,39.1]])R.memsea.add(hring(lo,la,'#ff5a3a',.4));
+ R.caria=grp(route([[27.28,37.53],[27.55,37.56],[27.8,37.56]],ym),route([[27.82,37.53],[27.7,37.3],[27.52,37.12],[27.44,37.07]],ym));[[27.83,37.56],[27.42,37.04]].forEach(([lo,la],i)=>{const r=hring(lo,la,'#ffd25a',.4);r.userData.at=i+1;R.caria.add(r);});R.caria.userData.seq=1;
+ R.memsea=grp(route([[27.42,37.04],[27.0,37.4],[26.5,37.9],[26.16,38.33]],red),route([[26.16,38.4],[26.3,38.8],[26.52,39.05]],red),route([[26.3,38.9],[25.2,38.75],[24.1,38.45]],red,.03));[[26.13,38.37],[26.55,39.1]].forEach(([lo,la],i)=>{const r=hring(lo,la,'#ff5a3a',.4);r.userData.at=i+1;R.memsea.add(r);});R.memsea.userData.seq=1;
  const routes=R;
  const L=(t,lo,la,cl='',dy=.15,v)=>({t,p:P3(lo,la,dy),cl,v});
  const labels=[
@@ -621,7 +621,7 @@ const dash=(pts)=>route(pts,wht,.03);
  return {g,labels,fog:['#0e2238',18,60],vig:true,openV:'aegean',
   cam:CAM.base,
   vis(v,full){terr.material.map=TEX[TEXV[v]||'base'];terr.material.needsUpdate=true;
-   for(const k in R){const r=R[k];r.visible=k===v;const ps=r.userData.parts||[];ps.forEach(q=>{q.tb.geometry.setDrawRange(0,full?Infinity:0);q.hd.visible=!!full;});}},
+   for(const k in R){const r=R[k];r.visible=k===v;const ps=r.userData.parts||[];ps.forEach(q=>{q.tb.geometry.setDrawRange(0,full?Infinity:0);q.hd.visible=!!full;});r.children.forEach(o=>{if(o.userData&&o.userData.at)o.visible=!!full;});}},
   camOf(v){return CAM[v]||CAM.base;},
   setVariant(v){const prev=cur;cur=v;const c=CAM[v]||CAM.base;this.vis(v,false);act=R[v]||null;rt=0;LASTMAP=c;
    if(v==='fin'){this.snap=false;clouds.position.set(c[0],11,c[2]+3.5);clouds.visible=true;cmat.opacity=0;cbank[0].position.x=-13;cbank[1].position.x=13;const gen=++camGen,t1=V3(c[0],c[1],c[2]),p1=t1.clone().add(V3(c[3],c[4],c[5])),p0=t1.clone().add(V3(0,46,3));camS.t.copy(t1);camS.p.copy(p1);
@@ -636,7 +636,8 @@ const dash=(pts)=>route(pts,wht,.03);
   pose(v){this.vis(v,true);return CAM[v]||CAM.base;},
   unpose(){this.vis(cur,!act||rt>=1);},
   update(t,dt){if(scene.fog){const d=camS.p.distanceTo(camS.t);scene.fog.far=Math.max(50,d*1.8);scene.fog.near=Math.max(16,d*.8);}
-   if(act&&act.visible&&rt<1){rt=Math.min(1,rt+dt/1.6);const u=act.userData;u.parts.forEach(p=>p.tb.geometry.setDrawRange(0,Math.floor(p.n*ease(rt)/6)*6));if(rt>=1)u.parts.forEach(p=>p.hd.visible=true);}
+   if(act&&act.visible&&rt<1){const u=act.userData;if(u.seq){const n=u.parts.length;rt=Math.min(1,rt+dt/(1.6*n));const T=rt*n;u.parts.forEach((p,i)=>{const k=Math.min(1,Math.max(0,T-i));p.tb.geometry.setDrawRange(0,Math.floor(p.n*ease(k)/6)*6);p.hd.visible=k>=1;});act.children.forEach(o=>{if(o.userData&&o.userData.at)o.visible=T>=o.userData.at-.02;});}
+    else{rt=Math.min(1,rt+dt/1.6);u.parts.forEach(p=>p.tb.geometry.setDrawRange(0,Math.floor(p.n*ease(rt)/6)*6));if(rt>=1)u.parts.forEach(p=>p.hd.visible=true);}}
    for(const k in R){const r=R[k];if(r.visible)r.children.forEach(o=>{if(o.geometry&&o.geometry.type==='TorusGeometry')o.material.opacity=1;});}}};
 }
 let camGen=0;function camTo(c,d=1.2){const gen=++camGen,p0=camS.p.clone(),t0=camS.t.clone(),t1=V3(c[0],c[1],c[2]),p1=t1.clone().add(V3(c[3],c[4],c[5]));return tween(d,k=>{if(gen!==camGen)return;const e=ease(k);camS.p.lerpVectors(p0,p1,e);camS.t.lerpVectors(t0,t1,e);});}
@@ -2401,7 +2402,7 @@ function dbgUI(){$('#dbgT').hidden=!DBG;$('#dbgB').hidden=!DBG;}
 function dbgSet(on){DBG=on;try{on?localStorage.setItem('alex_debug','1'):localStorage.removeItem('alex_debug');}catch(e){}dbgUI();}
 {let n=0,tm=0;$('#title h1').addEventListener('click',()=>{clearTimeout(tm);tm=setTimeout(()=>n=0,1500);if(++n>=7){n=0;dbgSet(!DBG);}});}
 $('#dbgOff').onclick=e=>{e.stopPropagation();dbgSet(false);};
-$('#dbgB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(!DBG||F.over||S.phase!=='p')return;const d=b.dataset.d;
+$('#dbgB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.dataset.d==='x'){$('#dbgB').classList.toggle('open');return;}$('#dbgB').classList.remove('open');if(!DBG||F.over||S.phase!=='p')return;const d=b.dataset.d;
  if(d==='lose')lose('（デバッグ）負けにした');else win(d==='win'?'ok':d);});
 dbgUI();
 $('#bR').onclick=openRec;$('#recB').onclick=()=>{poke();openRec();};
