@@ -1358,7 +1358,7 @@ function scEclipse(){seed=621;const g=new THREE.Group();g.add(sky('#05070f','#14
  for(let i=0;i<8;i++){const s=soldier(i%3?'m':'v',MT,true);if(s.userData.pike)pikeSet(s,0);place(s,.2+(i%4)*.45,0,.6+Math.floor(i/4)*.5,Math.PI/2+.4,1.3);g.add(s);}
  const ar=himation({arm:1,c:'#f0ead8',h:'#cfc8bc'});place(ar,-.7,0,1.0,.6,1.35);g.add(ar);
  const cams={base:[-1.6,2.3,-3.5,1.6,-.4,7.2]};let t0=0,lastU=-9;
- return {g,fog:['#05070f',14,40],cams,cam:cams.base,setVariant(v){t0=clock;lastU=clock;camV(this,v);},pose(v){camGen++;drawMoon(.6);return cams.base;},
+ return {g,fog:['#05070f',14,40],cams,cam:cams.base,setVariant(v){t0=clock;lastU=clock;camV(this,v);},pose(v){camGen++;drawMoon(v==='red'?.8:.6);return cams.base;},
   update(t){if(clock-lastU>.6)t0=clock;lastU=clock;const k=Math.min(1,Math.max(0,(clock-t0-.8)/9));drawMoon(k*k*(3-2*k));fl.scale.y=fl.scale.x*(1.1+.2*Math.sin(t*11));}};}
 /* ガウガメラの平野 */
 function scGauga(){seed=631;const g=new THREE.Group();g.add(sky('#7ab0dc','#eef0e0','#b8a870'));
@@ -1405,10 +1405,11 @@ function scPgate(){seed=651;const g=new THREE.Group();const skyD=sky('#9ab8d8','
  const SH=new THREE.Group();g.add(SH);const sp=himation({c:'#7a6a4a',h:'#4a3a2a'});place(sp,-.5,0,1.0,.9,1.4);SH.add(sp);SH.add(mesh(cyl(.015,.015,1.1,5),M('#6a4a2a'),-.32,.55,1.12,false));
  const al=soldier('a',MT);place(al,.45,0,1.45,Math.atan2(.95,.45),1.5);SH.add(al);const cr=soldier('f',MT);place(cr,1.0,0,.85,Math.atan2(1.5,-.15),1.45);SH.add(cr);for(let i=0;i<3;i++){const t=tent('#d8c8a2');place(t,-2.4+i*1.7,0,3.2,0,1.2);SH.add(t);}
  const SN=new THREE.Group();g.add(SN);const sn=[];for(let i=0;i<12;i++){const s=soldier(i%4?'v':'ar',MT,true);const a=i/12;place(s,-2.2+a*2.6,.2+a*2.4,2-a*5,Math.atan2(-2.6,5),1.1);s.userData.a=a;SN.add(s);sn.push(s);const f=fire(.25);f.position.set(.1,.45,-.05);if(i%3===0)s.add(f);}
+ const BK=new THREE.Group();g.add(BK);for(let i=0;i<9;i++){const s=soldier(i===4?'ah':i%3?'v':'ar',MT,true);const sd=i<4?-1:i>4?1:0,j=i<4?i:i-5;place(s,sd?sd*(.9+j*.34):0,0,sd?-6.8-j*.3:-7.0,Math.PI,1.2);BK.add(s);}
  const FL=new THREE.Group();g.add(FL);const fls=[];for(let i=0;i<120;i++){const f=mesh(box(.03,.03,.03),M('#ffffff'),rr(-6,6),rr(0,5),rr(-8,4),false);FL.add(f);fls.push(f);}
- const cams={base:[0,.9,-4,1.2,2.2,6.6],won:[0,.9,-4,1.2,2.2,6.6],shep:[0,.8,1.2,-2.3,.5,2.7],snow:[-1,1.2,-.2,3.4,2.2,5.4]};
+ const cams={base:[0,.9,-4,1.2,2.2,6.6],won:[0,.9,-4,1.2,2.2,6.6],shep:[0,.8,1.2,-2.3,.5,2.7],snow:[-1,1.2,-.2,3.4,2.2,5.4],fight:[0,.4,-5.4,1.0,4.6,8.2]};
  let mode='base',t0=0;const setV=v=>{v=v||'base';mode=v;t0=clock;const N=v==='snow';skyN.visible=N;skyD.visible=!N;hemi.intensity=N?.3:.68;sun.intensity=N?.25:.8;
-  MA.visible=v==='base'||v==='won';RK.forEach(r=>r.visible=v==='base');SH.visible=v==='shep';SN.visible=v==='snow';WL.visible=v!=='shep';PD.visible=v==='base'||v==='snow';if(scene.fog)scene.fog.color.set(N?'#0a0e1c':'#e8eef2');};
+  MA.visible=v==='base'||v==='won'||v==='fight';BK.visible=v==='fight';RK.forEach(r=>r.visible=v==='base');SH.visible=v==='shep';SN.visible=v==='snow';WL.visible=v!=='shep';PD.visible=v==='base'||v==='snow'||v==='fight';if(scene.fog)scene.fog.color.set(N?'#0a0e1c':'#e8eef2');};
  setV('base');
  return {g,fog:['#e8eef2',14,60],cams,cam:cams.base,setVariant(v){setV(v);camV(this,v);},pose(v){setV(v);camGen++;return cams[v]||cams.base;},
   update(t){fls.forEach((f,i)=>{f.position.y-=.012;f.position.x+=Math.sin(t+i)*.004;if(f.position.y<0)f.position.y=5;});
@@ -1454,11 +1455,11 @@ function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='hill'?s
 const SW=320,SH=200,snapRT=new THREE.WebGLRenderTarget(SW,SH),snapCam=new THREE.PerspectiveCamera(42,SW/SH,.1,300),snapScene=new THREE.Scene(),SNAP={},snapBuf=new Uint8Array(SW*SH*4);
 function snap(img){
  if(SNAP[img])return SNAP[img];
- const [n,v]=img.split(':'),sc=getScene(n),c=v&&sc.pose?sc.pose(v):sc.cam,isCur=sc===cur;let tgt=scene;
+ const [n,v]=img.split(':'),sc=getScene(n),c=sc.pose&&(v||n!=='map')?sc.pose(v):sc.cam,isCur=sc===cur;let tgt=scene;
  if(!isCur){snapScene.add(sc.g);snapScene.fog=sc.fog?new THREE.Fog(sc.fog[0],sc.fog[1],sc.fog[2]):null;tgt=snapScene;}
  snapCam.position.set(c[0]+c[3]*.95,c[1]+c[4]*.9,c[2]+c[5]*.95);snapCam.lookAt(c[0],c[1]+.2,c[2]);snapCam.updateMatrixWorld();
  ren.setRenderTarget(snapRT);ren.clear();ren.render(tgt,snapCam);ren.readRenderTargetPixels(snapRT,0,0,SW,SH,snapBuf);ren.setRenderTarget(null);
- if(!isCur)snapScene.remove(sc.g);if(v&&sc.unpose)sc.unpose();
+ if(!isCur)snapScene.remove(sc.g);if(v&&sc.unpose)sc.unpose();if(isCur&&sc.pose&&n!=='map')sc.pose(curVar||undefined);
  const cv2=document.createElement('canvas');cv2.width=SW;cv2.height=SH;const x=cv2.getContext('2d'),id=x.createImageData(SW,SH);
  for(let y=0;y<SH;y++)id.data.set(snapBuf.subarray((SH-1-y)*SW*4,(SH-y)*SW*4),y*SW*4);
  x.putImageData(id,0,0);return SNAP[img]=cv2.toDataURL('image/jpeg',.82);
@@ -2056,7 +2057,7 @@ const CHART=[
   {a:'darius',b:'alex',l:'ガウガメラでにげる',ev:'gaugab',t:'広い平野で大軍をならべたが、中央のすき間からせまられて、ふたたびにげた。'},
   {a:'mazaeus',b:'alex',l:'バビロンをまかされる',ev:'babylon',t:'ガウガメラでは敵の将だったが、戦いのあとバビロンを治めることになった。'},
   {a:'mazaeus',b:'parmenion',l:'はげしく攻める',ev:'gaugab',t:'ガウガメラで、左のパルメニオンを騎兵ではげしく攻めた。'}]},
- {h:740,nodes:{shep:[70,70],ario:[290,70],alex:[180,320],craterus:[60,520],darius:[300,520],bessus:[300,700]},rels:[
+ {h:790,nodes:{shep:[70,70],ario:[290,70],alex:[180,320],craterus:[60,520],darius:[300,520],bessus:[300,700]},rels:[
   {a:'shep',b:'alex',l:'山道を案内',ev:'shep',t:'羊を追って通る雪の山道を教え、敵の陣のうしろへ案内した。'},
   {a:'ario',b:'alex',l:'門をふさぐ',ev:'pgate',t:'せまい谷を石の壁でふさぎ、崖の上から石を落とした。'},
   {a:'craterus',b:'alex',l:'正面から攻める',ev:'pgateb',t:'谷の入り口でたき火をたいて敵の目をひきつけ、合図で壁へ攻めのぼった。'},
@@ -2140,7 +2141,7 @@ const EVENTS=[
  {id:'future',ch:10,y:'のちの時代',n:'アレクサンドリアの都',img:'alexa:city',t:'ファロスの灯台がたち、学者と本が集まる都になった。'},
  {id:'army',ch:10,y:'紀元前331年 春',n:'バビロンの大軍',img:'map:darius10',t:'ダレイオスが、前よりも大きな軍をバビロンに集めた。'},
  {id:'tigrisx',ch:11,y:'紀元前331年 9月',n:'ティグリス川をわたる',img:'tigris',t:'騎兵を上流にならべて流れを弱め、歩兵は腕を組んでわたった。'},
- {id:'eclipse',ch:11,y:'紀元前331年 9月',n:'月食',img:'eclipse',t:'月が赤黒く欠けた。アリスタンドロスは、ペルシアがやぶれるしるしだと読んだ。'},
+ {id:'eclipse',ch:11,y:'紀元前331年 9月',n:'月食',img:'eclipse:red',t:'月が赤黒く欠けた。アリスタンドロスは、ペルシアがやぶれるしるしだと読んだ。'},
  {id:'plain',ch:11,y:'紀元前331年 10月',n:'ならされた平野',img:'gauga',t:'ダレイオスは、鎌のついた戦車のために平野を平らにならして待った。'},
  {id:'steal',ch:11,y:'紀元前331年 10月',n:'勝利をぬすまない',img:'camp',t:'夜の攻撃をすすめられ、「勝利をぬすむようなことはしない」と答えた。'},
  {id:'gaugab',ch:11,y:'紀元前331年 10月',n:'ガウガメラの戦い',img:'gauga:flee',b:1,t:'敵の列のすき間から大王にせまり、ダレイオスをふたたびにげさせた。'},
@@ -2149,7 +2150,7 @@ const EVENTS=[
  {id:'pgate',ch:12,y:'紀元前330年 1月',n:'ふさがれた谷',img:'pgate',t:'アリオバルザネスが石の壁と崖の上の兵で谷をふさぎ、マケドニア軍を追い返した。'},
  {id:'shep',ch:12,y:'紀元前330年 1月',n:'羊飼いの山道',img:'pgate:shep',t:'つかまえた者の中にいた羊飼いが、雪の山の細い道を知っていた。'},
  {id:'snow',ch:12,y:'紀元前330年 1月',n:'雪の夜の山こえ',img:'pgate:snow',t:'クラテロスが谷でたき火をたくあいだに、夜の山道で敵のうしろへまわった。'},
- {id:'pgateb',ch:12,y:'紀元前330年 1月',n:'ペルシアの門の戦い',img:'pgate',b:1,t:'上と下からはさみうちにして、ペルシアの門をやぶった。'},
+ {id:'pgateb',ch:12,y:'紀元前330年 1月',n:'ペルシアの門の戦い',img:'pgate:fight',b:1,t:'上と下からはさみうちにして、ペルシアの門をやぶった。'},
  {id:'persep',ch:12,y:'紀元前330年 1月',n:'ペルセポリスに入る',img:'persep',t:'大王たちの都。宮殿には、ペルシアの金銀がたくわえられていた。'},
  {id:'fire',ch:12,y:'紀元前330年 春',n:'宮殿が焼ける',img:'persep:fire',t:'アテネが焼かれた仕返しとも、宴会のさわぎとも言われる。いまも焼けた柱がのこる。'},
  {id:'dend',ch:12,y:'紀元前330年 7月',n:'ダレイオスの死',img:'dwagon:cloak',t:'家来のベッソスに裏切られて死んだ。アケメネス朝ペルシアはほろびた。'}
