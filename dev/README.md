@@ -54,3 +54,11 @@ python3 -m http.server 8765          # このフォルダで起動
 - **記録** `PEOPLE`（`ch` で登場章、`col` で丸の色、`grp:1` は四角の紋章）, `POR`（顔のSVG）, `NAMES`, `CHART`（章ごとの関係図）, `EVENTS`（章の順にならべる）
 - **失敗画面** `FAIL`（兵の心がはなれた／敵が力を取りもどした）、敗北の説明 `LOSEH`、ヒント `LOSETIP`
 - **セーブ** localStorage `alex_v1`、デバッグ `alex_debug`（`?debug=1`）
+
+## 第5・6章で足したしくみ（BATTLES の設定）
+- `tn:{記号:'名前'}` … その戦いだけ、マスの名前を変える（例：I→町の中、M→堀）。
+- `stakes:true, ramOnly:true, wallY:true` … `Y` をひびの入った城壁として描き、`ram:1` の部隊（破城槌）だけがくずせる。くずすと `g`（くずれた城壁）になる。`stakeN`／`stakeP` でボタンと吹き出しの文字。
+- `night:true, dawn:true` … 夜の戦い。ターンがすすむと明るくなる。
+- `noBag:true, bLose:'…'` … `B` マスの荷物を描かず、敵が入ったときの負けの文を変える（攻城塔）。
+- `onTurn` … 敵のターンのあとに呼ばれる。`spawnU(部隊,[代わりのマス])` で増援を出せる。
+- テスト：`tests/bot5.py`（ミレトス）、`tests/bot6.py`（ハリカルナッソス）。
