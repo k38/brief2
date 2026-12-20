@@ -1136,7 +1136,7 @@ function scGknot(){seed=531;const g=new THREE.Group();g.add(sky('#2a2018','#6a4a
   const c=Math.max(0,k-1.35);K.visible=c<=0;HV.forEach((h,i)=>{h.visible=c>0;const s=i?1:-1,e=Math.min(1,c/.8);h.position.set(KP.x+s*(.1+e*.35),Math.max(.06,KP.y-e*e*.75),KP.z+e*.1);h.rotation.z=s*e*2;});};
  const setV=v=>{v=v||'base';mode=v;t0=clock;swAt(v==='after'?3:0);SW.visible=v!=='base';};
  setV('base');
- return {g,fog:['#2a2018',12,40],cams,cam:cams.base,api:{reset(){setV('cut');mode='work';swAt(0);},cut(){mode='cut';t0=clock;return wait(2600);}},
+ return {g,fog:['#2a2018',12,40],cams,cam:cams.base,api:{reset(){setV('cut');mode='work';swAt(0);SW.visible=false;},cut(){SW.visible=true;mode='cut';t0=clock;return wait(2600);}},
   setVariant(v){setV(v);camV(this,v);},pose(v){setV(v);if(v==='cut')swAt(1.25);camGen++;return cams[v]||cams.base;},update(t){fireTick(g,t);if(mode==='cut')swAt(clock-t0);if(al.userData.hd){al.userData.cape.rotation.x=.04+Math.sin(t*1.3)*.03;al.userData.head.rotation.y=Math.sin(t*.5)*.08;}}};}
 /* タルソス：キュドノス川と王の病 */
 function scTarsus(){seed=541;const g=new THREE.Group();const skyO=sky('#7ab0dc','#eef0e0','#9a9a62'),skyI=sky('#2a2018','#6a4a30','#2a2018');g.add(skyO,skyI);
@@ -1163,15 +1163,15 @@ function scTarsus(){seed=541;const g=new THREE.Group();const skyO=sky('#7ab0dc',
    if(mode==='well')chs.forEach((s,i)=>{s.position.y=Math.max(0,Math.sin(t*6+i))*.06;});}};}
 /* 物語用のアレクサンドロス（前は -z）：ほかの人物と同じ角ばった形で、少しだけ特徴をつける */
 function alexHD(o={}){const g=new THREE.Group(),sk=M('#e2b48c'),wt=M('#ece4d2'),gd=M('#d4a83a'),pu=M('#7a1e6e'),hr=M(o.hair||'#c8902e'),br=M('#b8843a'),dk=M('#3a2618');
- for(const s of [-1,1]){g.add(mesh(box(.055,.1,.065),sk,s*.045,.11,0));g.add(mesh(box(.06,.07,.07),br,s*.045,.035,0));g.add(mesh(box(.06,.016,.08),dk,s*.045,.008,-.008,false));}
- g.add(mesh(cyl(.105,.125,.1,8),wt,0,.21,0));for(let i=0;i<8;i++){const a=(i+.5)/8*Math.PI*2,p=mesh(box(.045,.06,.012),pu,Math.sin(a)*.12,.185,Math.cos(a)*.12,false);p.rotation.y=a;g.add(p);}
- g.add(mesh(cyl(.098,.105,.15,8),wt,0,.33,0));g.add(mesh(cyl(.108,.108,.02,8),gd,0,.27,0,false));g.add(mesh(cyl(.102,.102,.018,8),gd,0,.375,0,false));
- for(const s of [-1,1]){const a=mesh(box(.042,.13,.045),sk,s*.122,.32,-.005);a.rotation.z=s*.12;g.add(a);g.add(mesh(box(.05,.03,.055),wt,s*.115,.39,0,false));}
- const H=new THREE.Group();H.position.set(0,.47,0);g.add(H);H.add(mesh(sph(.072,8,6),sk,0,0,0));
+ for(const s of [-1,1]){g.add(mesh(box(.055,.1,.065),sk,s*.045,.12,0));g.add(mesh(box(.06,.075,.07),br,s*.045,.04,0));g.add(mesh(box(.06,.016,.08),dk,s*.045,.008,-.008,false));}
+ g.add(mesh(cyl(.1,.13,.11),wt,0,.21,0));for(let i=0;i<8;i++){const a=(i+.5)/8*Math.PI*2,p=mesh(box(.045,.06,.012),pu,Math.sin(a)*.123,.185,Math.cos(a)*.123,false);p.rotation.y=a;g.add(p);}
+ g.add(mesh(cyl(.105,.1,.17),wt,0,.335,0));g.add(mesh(cyl(.106,.106,.02,7),gd,0,.27,0,false));g.add(mesh(cyl(.104,.104,.018,7),gd,0,.385,0,false));
+ for(const s of [-1,1]){const a=mesh(box(.04,.13,.045),sk,s*.122,.33,-.005);a.rotation.z=s*.12;g.add(a);g.add(mesh(box(.05,.03,.055),wt,s*.115,.4,0,false));}
+ const H=new THREE.Group();H.position.set(0,.46,0);g.add(H);H.add(mesh(sph(.07),sk,0,0,0));
  for(const s of [-1,1])H.add(mesh(box(.014,.016,.006),M('#2a2018'),s*.026,.004,-.069,false));
- H.add(mesh(hemiG(.078),hr,0,.008,.006));for(let i=0;i<7;i++){const a=(i/6-.5)*3.4;H.add(mesh(sph(.026,6,4),hr,Math.sin(a)*.068,-.012,Math.cos(a)*.06,false));}
- for(const x of [-.022,.022])H.add(mesh(sph(.026,6,4),hr,x,.062,-.045,false));
- const cp=new THREE.Group();cp.position.set(0,.42,.03);const cm=mesh(cone(.19,.4),pu,0,-.2,.04);cm.scale.z=.55;cp.add(cm);g.add(cp);
+ H.add(mesh(hemiG(.076),hr,0,.02,.01));for(let i=0;i<7;i++){const a=(i/6-.5)*3.4;H.add(mesh(sph(.02,6,4),hr,Math.sin(a)*.066,-.004,Math.cos(a)*.058,false));}
+ for(const x of [-.02,.02])H.add(mesh(sph(.02,6,4),hr,x,.07,-.04,false));
+ const cp=new THREE.Group();cp.position.set(0,.43,.03);const cm=mesh(cone(.18,.38,7),pu,0,-.19,.04);cm.scale.z=.55;cp.add(cm);g.add(cp);
  g.add(mesh(sph(.018,6,4),gd,.075,.405,-.06,false));
  g.userData={hd:1,cape:cp,head:H};return g;}
 
