@@ -1419,7 +1419,7 @@ function scPgate(){seed=651;const g=new THREE.Group();const skyD=sky('#9ab8d8','
 function scPersep(){seed=661;const g=new THREE.Group();const skyD=sky('#7ab0dc','#f4ecd8','#c8b080'),skyN=sky('#140a0a','#4a1a10','#140a0a');skyN.visible=false;g.add(skyD,skyN);
  const sun=lights(g,{hs:'#fff8e8',hg:'#8a7a5a',hi:.68,sc:'#fff0d0',si:.9,sp:[-5,10,6],sr:14});const hemi=g.children.find(o=>o.isHemisphereLight);
  g.add(mesh(box(60,.06,60),M('#c8b080'),0,-.03,-6,false));for(const [x,z,r,h] of [[-6,-20,8,6],[4,-22,9,7],[14,-18,7,5]])g.add(place(mountain(r,h,false,'#a08a6a'),x,0,z));
- const ST=M('#c8b896');g.add(mesh(box(12,1.0,8),ST,0,.5,-6));for(let i=0;i<6;i++)g.add(mesh(box(2.4,.16,.3),ST,0,.08+i*.17,-1.8+i*.28));
+ const ST=M('#c8b896');g.add(mesh(box(12,1.0,8),ST,0,.5,-6));for(let i=0;i<6;i++){const h=(i+1)*.17;g.add(mesh(box(2.4,h,.3),ST,0,h/2,-.55-i*.28));}
  const CL=[];for(let x=-4;x<=4;x+=1.1)for(let z=-9;z<=-4;z+=1.1){const c=new THREE.Group();c.add(mesh(cyl(.09,.1,2.6,8),M('#d8ccb0'),0,1.3,0));c.add(mesh(box(.32,.22,.16),M('#8a7a5a'),0,2.7,0));place(c,x,1.0,z,0,1);g.add(c);CL.push(c);}
  const RF=new THREE.Group();g.add(RF);RF.add(mesh(box(9.4,.18,5.8),M('#6a4a2a'),0,3.85,-6.5));
  const GT=new THREE.Group();for(const s of [-1,1]){GT.add(mesh(box(.7,2.4,.7),ST,s*.8,1.2,0));GT.add(mesh(box(.5,.5,.9),M('#a89a78'),s*.8,.6,.5));}GT.add(mesh(box(2.3,.3,.8),ST,0,2.5,0));place(GT,0,1.0,-2.6,0,1);g.add(GT);
