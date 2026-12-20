@@ -1163,14 +1163,14 @@ function scTarsus(){seed=541;const g=new THREE.Group();const skyO=sky('#7ab0dc',
    if(mode==='well')chs.forEach((s,i)=>{s.position.y=Math.max(0,Math.sin(t*6+i))*.06;});}};}
 /* 物語用のアレクサンドロス（前は -z）：ほかの人物と同じ角ばった形で、少しだけ特徴をつける */
 function alexHD(o={}){const g=new THREE.Group(),sk=M('#e2b48c'),wt=M('#ece4d2'),gd=M('#d4a83a'),pu=M('#7a1e6e'),hr=M(o.hair||'#c8902e'),br=M('#b8843a'),dk=M('#3a2618');
- for(const s of [-1,1]){g.add(mesh(box(.055,.1,.065),sk,s*.045,.12,0));g.add(mesh(box(.06,.075,.07),br,s*.045,.04,0));g.add(mesh(box(.06,.016,.08),dk,s*.045,.008,-.008,false));}
- g.add(mesh(cyl(.1,.13,.11),wt,0,.21,0));for(let i=0;i<8;i++){const a=(i+.5)/8*Math.PI*2,p=mesh(box(.045,.06,.012),pu,Math.sin(a)*.123,.185,Math.cos(a)*.123,false);p.rotation.y=a;g.add(p);}
+ for(const s of [-1,1]){g.add(mesh(box(.055,.1,.065),sk,s*.045,.12,0));g.add(mesh(box(.06,.06,.07),br,s*.045,.032,0));g.add(mesh(box(.06,.016,.08),dk,s*.045,.008,-.008,false));}
+ g.add(mesh(cyl(.1,.13,.11),wt,0,.21,0));for(let i=0;i<8;i++){const a=(i+.5)/8*Math.PI*2,p=mesh(box(.045,.04,.012),pu,Math.sin(a)*.123,.172,Math.cos(a)*.123,false);p.rotation.y=a;g.add(p);}
  g.add(mesh(cyl(.105,.1,.17),wt,0,.335,0));g.add(mesh(cyl(.106,.106,.02,7),gd,0,.27,0,false));g.add(mesh(cyl(.104,.104,.018,7),gd,0,.385,0,false));
- for(const s of [-1,1]){const a=mesh(box(.04,.13,.045),sk,s*.122,.33,-.005);a.rotation.z=s*.12;g.add(a);g.add(mesh(box(.05,.03,.055),wt,s*.115,.4,0,false));}
+ for(const s of [-1,1]){const a=mesh(box(.034,.12,.04),sk,s*.118,.32,-.005);a.rotation.z=s*.1;g.add(a);}
  const H=new THREE.Group();H.position.set(0,.46,0);g.add(H);H.add(mesh(sph(.07),sk,0,0,0));
  for(const s of [-1,1])H.add(mesh(box(.014,.016,.006),M('#2a2018'),s*.026,.004,-.069,false));
- H.add(mesh(hemiG(.076),hr,0,.02,.01));for(let i=0;i<7;i++){const a=(i/6-.5)*3.4;H.add(mesh(sph(.02,6,4),hr,Math.sin(a)*.066,-.004,Math.cos(a)*.058,false));}
- for(const x of [-.02,.02])H.add(mesh(sph(.02,6,4),hr,x,.07,-.04,false));
+ H.add(mesh(hemiG(.076),hr,0,.02,.01));for(let i=0;i<7;i++){const a=(i/6-.5)*3.4;H.add(mesh(sph(.017,6,4),hr,Math.sin(a)*.068,-.012,Math.cos(a)*.06,false));}
+ H.add(mesh(box(.06,.025,.03),hr,0,.055,-.05,false));
  const cp=new THREE.Group();cp.position.set(0,.43,.03);const cm=mesh(cone(.18,.38,7),pu,0,-.19,.04);cm.scale.z=.55;cp.add(cm);g.add(cp);
  g.add(mesh(sph(.018,6,4),gd,.075,.405,-.06,false));
  g.userData={hd:1,cape:cp,head:H};return g;}
