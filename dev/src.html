@@ -1124,8 +1124,8 @@ function scGknot(){seed=531;const g=new THREE.Group();g.add(sky('#2a2018','#6a4a
  const K=knotM();K.position.set(0,.52,-1.3);ct.add(K);place(ct,0,.22,-3.6,Math.PI,1.25);g.add(ct);
  const KP=V3(0,.22+.52*1.25,-3.6+1.3*1.25);
  const HV=[0,1].map(i=>{const h=new THREE.Group();h.add(mesh(sph(.12,8,6),M('#7a5a3a'),0,0,0));for(let j=0;j<3;j++){const r=mesh(cyl(.015,.015,.3,4),M('#5a3e26'),rr(-.05,.05),-.15,rr(-.05,.05),false);r.rotation.z=rr(-.6,.6);h.add(r);}h.visible=false;g.add(h);return h;});
- const al=soldier('a',MT);const AP=V3(.85,0,KP.z-.3);place(al,AP.x,0,AP.z,Math.atan2(-(KP.x-AP.x),-(KP.z-AP.z)),1.55);g.add(al);
- const SW=new THREE.Group();SW.add(mesh(box(.025,.42,.008),M('#d8dce4'),0,.24,0,false),mesh(box(.09,.02,.03),M('#c9a23a'),0,.03,0,false));SW.position.set(AP.x-.1,.95,AP.z-.08);SW.rotation.order='YXZ';SW.rotation.y=al.rotation.y;g.add(SW);
+ const OLDA=/[?&]model=old/.test(location.search);const al=OLDA?soldier('a',MT):alexHD();const AP=V3(.85,0,KP.z-.3);place(al,AP.x,.22,AP.z,Math.atan2(-(KP.x-AP.x),-(KP.z-AP.z)),1.55);g.add(al);
+ const SW=new THREE.Group();SW.add(mesh(box(.025,.42,.008),M('#d8dce4'),0,.24,0,false),mesh(box(.09,.02,.03),M('#c9a23a'),0,.03,0,false));SW.position.set(AP.x-.1,1.17,AP.z-.08);SW.rotation.order='YXZ';SW.rotation.y=al.rotation.y;g.add(SW);
  const pr=himation({c:'#8a3a2a',h:'#b8b2a6'});pr.add(mesh(cone(.07,.14,8),M('#b8342a'),0,.84,0).rotateX(-.3));place(pr,-.85,0,KP.z+.35,Math.atan2(KP.x+.85,KP.z-(KP.z+.35))-.4,1.45);g.add(pr);
  for(let i=0;i<4;i++){const s=soldier(i?'v':'m',MT,true);if(s.userData.pike)pikeSet(s,0);place(s,1.3+i*.4,0,KP.z+1.0+i*.25,Math.atan2(-(KP.x-1.3-i*.4),-(KP.z-KP.z-1.0-i*.25)),1.35);g.add(s);}
  for(let i=0;i<5;i++){const f=himation({c:['#c8b890','#a88a5a','#d8c8a0'][i%3],h:'#3b2a1e'});place(f,-2.6+i*.3,0,-3.0+i*.18,1.23,1.3);g.add(f);}
@@ -1137,7 +1137,7 @@ function scGknot(){seed=531;const g=new THREE.Group();g.add(sky('#2a2018','#6a4a
  const setV=v=>{v=v||'base';mode=v;t0=clock;swAt(v==='after'?3:0);SW.visible=v!=='base';};
  setV('base');
  return {g,fog:['#2a2018',12,40],cams,cam:cams.base,api:{reset(){setV('cut');mode='work';swAt(0);},cut(){mode='cut';t0=clock;return wait(2600);}},
-  setVariant(v){setV(v);camV(this,v);},pose(v){setV(v);if(v==='cut')swAt(1.25);camGen++;return cams[v]||cams.base;},update(t){fireTick(g,t);if(mode==='cut')swAt(clock-t0);}};}
+  setVariant(v){setV(v);camV(this,v);},pose(v){setV(v);if(v==='cut')swAt(1.25);camGen++;return cams[v]||cams.base;},update(t){fireTick(g,t);if(mode==='cut')swAt(clock-t0);if(al.userData.hd){al.userData.cape.rotation.x=.06+Math.sin(t*1.3)*.04;al.userData.head.rotation.y=Math.sin(t*.5)*.08;}}};}
 /* タルソス：キュドノス川と王の病 */
 function scTarsus(){seed=541;const g=new THREE.Group();const skyO=sky('#7ab0dc','#eef0e0','#9a9a62'),skyI=sky('#2a2018','#6a4a30','#2a2018');g.add(skyO,skyI);
  const sun=lights(g,{hs:'#f0f8ff',hg:'#6a6a3a',hi:.62,sc:'#fff0d6',si:.85,sp:[-5,10,6],sr:12});
@@ -1161,6 +1161,28 @@ function scTarsus(){seed=541;const g=new THREE.Group();const skyO=sky('#7ab0dc',
  return {g,fog:['#e6eee0',14,60],cams,cam:cams.river,setVariant(v){setV(v);camV(this,v);},pose(v){setV(v);camGen++;return cams[v]||cams.river;},
   update(t){fireTick(g,t);const k=clock-t0;if(mode==='river'){AW.position.y=-.5+Math.sin(t*2)*.03;RP.forEach((r,i)=>{const s=1+((t*.5+i/3)%1)*1.4;r.scale.set(s,1,s);r.material.opacity=.6*(1-((t*.5+i/3)%1));});}
    if(mode==='well')chs.forEach((s,i)=>{s.position.y=Math.max(0,Math.sin(t*6+i))*.06;});}};}
+/* 物語用のくわしいアレクサンドロス（前は -z） */
+function alexHD(o={}){const g=new THREE.Group(),S=(c,x)=>M(c,Object.assign({flatShading:false,shininess:10},x||{}));
+ const sk=S('#e8b890'),wt=S('#efe8d8'),gd=S('#d4a83a',{shininess:40}),pu=S('#7a1e6e'),br=S('#b8843a',{shininess:40}),hr=S(o.hair||'#c08a34'),dk=S('#3a2618');
+ for(const s of [-1,1]){g.add(mesh(cyl(.026,.022,.1,12),sk,s*.034,.15,0));g.add(mesh(cyl(.024,.018,.1,12),br,s*.034,.055,0));g.add(mesh(box(.036,.016,.064),dk,s*.034,.008,-.012));}
+ g.add(mesh(cyl(.062,.078,.085,18),wt,0,.235,0));for(let i=0;i<16;i++){const a=i/16*Math.PI*2,p=mesh(box(.026,.064,.008),i%2?wt:pu,Math.sin(a)*.077,.205,Math.cos(a)*.072,false);p.rotation.y=a;p.rotation.x=Math.cos(a)*.12;p.rotation.z=-Math.sin(a)*.12;g.add(p);}
+ g.add(mesh(cyl(.066,.06,.15,18),wt,0,.33,0));g.add(mesh(cyl(.067,.067,.018,18),gd,0,.272,0,false));g.add(mesh(cyl(.069,.069,.012,18),gd,0,.37,0,false));
+ g.add(mesh(new THREE.CircleGeometry(.02,12),gd,0,.34,-.067,false));
+ for(const s of [-1,1]){const pd=mesh(box(.05,.018,.07),wt,s*.06,.41,0);pd.rotation.z=s*-.25;g.add(pd);}
+ g.add(mesh(cyl(.021,.024,.04,12),sk,0,.43,0));
+ const H=new THREE.Group();H.position.set(0,.48,0);g.add(H);const hd=mesh(sph(.047,18,14),sk,0,0,0);hd.scale.set(.95,1.08,1);H.add(hd);
+ for(const s of [-1,1]){H.add(mesh(sph(.0065,8,6),S('#2a2018'),s*.017,.008,-.043,false));H.add(mesh(sph(.009,8,6),S('#f4f0e8'),s*.017,.008,-.039,false));const bw=mesh(box(.02,.004,.005),hr,s*.017,.021,-.044,false);bw.rotation.z=s*-.15;H.add(bw);H.add(mesh(sph(.01,6,5),sk,s*.046,.0,.0,false));}
+ H.add(mesh(box(.009,.02,.014),sk,0,-.003,-.048,false));H.add(mesh(box(.016,.003,.004),S('#a85a4a'),0,-.022,-.044,false));
+ H.add(mesh(new THREE.SphereGeometry(.052,18,10,0,Math.PI*2,0,Math.PI*.5),hr,0,.006,.006));
+ for(let i=0;i<16;i++){const a=i/16*Math.PI*2;if(Math.cos(a)<-.55)continue;H.add(mesh(sph(.0125,8,6),hr,Math.sin(a)*.049,-.008+Math.abs(Math.sin(a*2))*.01,Math.cos(a)*.044,false));}
+ for(const x of [-.014,.014])H.add(mesh(sph(.014,8,6),hr,x,.043,-.032,false));H.add(mesh(sph(.016,8,6),hr,0,.05,-.014,false));
+ const arm=s=>{const A=new THREE.Group();A.position.set(s*.083,.4,0);A.add(mesh(cyl(.026,.024,.03,12),wt,0,-.01,0));A.add(mesh(cyl(.02,.018,.09,12),sk,0,-.05,0));
+  const F=new THREE.Group();F.position.set(0,-.095,0);F.add(mesh(cyl(.017,.014,.085,12),sk,0,-.042,0),mesh(sph(.017,8,6),sk,0,-.092,0));A.add(F);A.userData.F=F;A.rotation.z=s*.1;g.add(A);return A;};
+ const aR=arm(1),aL=arm(-1);aR.userData.F.rotation.x=.45;aL.userData.F.rotation.x=.2;
+ g.add(mesh(box(.016,.11,.024),S('#5a3a22'),-.07,.2,.01,false).rotateZ(.25));
+ const cp=new THREE.Group();cp.position.set(0,.42,.01);const cm=mesh(new THREE.CylinderGeometry(.09,.15,.36,18,4,true,-1.35,2.7),M('#7a1e6e',{flatShading:false,side:THREE.DoubleSide,shininess:6}),0,-.18,0);cp.add(cm);g.add(cp);
+ g.add(mesh(sph(.012,8,6),gd,.075,.415,-.025,false));
+ g.userData={hd:1,armR:aR,armL:aL,cape:cp,head:H};return g;}
 
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
