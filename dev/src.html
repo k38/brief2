@@ -605,14 +605,15 @@ const dash=(pts)=>route(pts,wht,.03);
  R.issus1=grp(IA1(),IA2());{const r=hring(36.15,36.47,'#ffd25a',.3);r.userData.at=2;R.issus1.add(r);}R.issus1.userData.seq=1;
  R.issus2=grp(IA1(),IA2(),route([[36.72,36.32],[36.8,36.75],[36.62,37.12],[36.35,37.0],[36.22,36.9]],red));{const r=hring(36.2,36.86,'#ff5a3a',.3);r.userData.at=3;R.issus2.add(r);}R.issus2.userData.seq=1;R.issus2.userData.ninst=2;
  R.phoen=grp(route([[36.17,36.84],[36.3,36.9],[37.2,36.6],[38.3,35.95]],red,.03),route([[36.15,36.5],[35.9,35.6],[35.87,34.85],[35.6,34.1],[35.37,33.6],[35.22,33.33]],ym));{const r=hring(35.2,33.27,'#ffd25a',.4);r.userData.at=2;R.phoen.add(r);}R.phoen.userData.seq=1;
- R.tyre=grp(route([[35.87,34.85],[35.7,34.4],[35.65,34.14]],ym),route([[35.64,34.1],[35.45,33.8],[35.38,33.6]],ym),route([[35.36,33.55],[35.28,33.4],[35.22,33.3]],ym));[[35.65,34.12],[35.37,33.56],[35.2,33.27]].forEach(([lo,la],i)=>{const r=hring(lo,la,i==2?'#ff5a3a':'#ffd25a',.3);r.userData.at=i+1;R.tyre.add(r);});R.tyre.userData.seq=1;
+ R.tyre=grp(route([[36.17,36.84],[36.12,36.4],[35.95,35.6],[35.88,34.9]],ym),route([[35.87,34.85],[35.7,34.4],[35.65,34.14]],ym),route([[35.64,34.1],[35.45,33.8],[35.38,33.6]],ym),route([[35.36,33.55],[35.28,33.4],[35.22,33.3]],ym));[[35.65,34.12],[35.37,33.56],[35.2,33.27]].forEach(([lo,la],i)=>{const r=hring(lo,la,i==2?'#ff5a3a':'#ffd25a',.3);r.userData.at=i+1;R.tyre.add(r);});R.tyre.children.forEach(o=>{if(o.userData&&o.userData.at)o.userData.at++;});R.tyre.userData.seq=1;
  R.fleet=grp(route([[35.6,34.1],[35.3,33.7],[35.22,33.32]],ym,.035),route([[35.35,33.55],[35.25,33.35]],ym,.035),route([[33.4,35.0],[34.2,34.2],[35.0,33.45],[35.18,33.3]],ym,.035));{const r=hring(35.2,33.27,'#ff5a3a',.3);r.userData.at=3;R.fleet.add(r);}R.fleet.userData.seq=1;
  R.gaza=grp(route([[35.2,33.25],[34.9,32.6],[34.6,32.0],[34.47,31.55]],ym),route([[34.45,31.5],[33.6,31.2],[32.6,31.05]],ym));[[34.45,31.5],[32.55,31.04]].forEach(([lo,la],i)=>{const r=hring(lo,la,'#ffd25a',.35);r.userData.at=i+1;R.gaza.add(r);});R.gaza.userData.seq=1;
  R.egypt=grp(route([[34.45,31.5],[33.6,31.2],[32.6,31.05]],ym),route([[32.55,31.0],[32.0,30.5],[31.5,30.1],[31.27,29.9]],ym));[[32.55,31.04],[31.25,29.85]].forEach(([lo,la],i)=>{const r=hring(lo,la,'#ffd25a',.35);r.userData.at=i+1;R.egypt.add(r);});R.egypt.userData.seq=1;
  R.alexa=grp(route([[31.25,29.88],[30.9,30.4],[30.5,30.85],[30.2,31.15],[29.97,31.19]],ym));{const r=hring(29.92,31.2,'#ffd25a',.35);r.userData.at=1;R.alexa.add(r);}R.alexa.userData.seq=1;
  R.siwa=grp(route([[29.9,31.2],[28.6,31.0],[27.3,31.33]],ym),route([[27.25,31.28],[26.6,30.4],[25.9,29.6],[25.55,29.25]],ym));[[27.25,31.35],[25.52,29.2]].forEach(([lo,la],i)=>{const r=hring(lo,la,'#ffd25a',.4);r.userData.at=i+1;R.siwa.add(r);});R.siwa.userData.seq=1;
  R.darius10=grp(route([[58,34.5],[53,34],[49,33.4],[45.2,32.7]],red),route([[50,29.5],[47.5,31],[45.3,32.4]],red),route([[39,36.2],[41.5,35],[43.8,33.2]],red));{const r=hring(44.42,32.54,'#ff5a3a',.7);r.userData.at=3;R.darius10.add(r);}R.darius10.userData.seq=1;
- R.tigris=grp(route([[35.2,33.3],[36.3,34.6],[37.3,35.5],[38.25,35.85]],ym),route([[38.3,35.9],[39.8,36.4],[41.5,36.8],[42.75,36.65]],ym),route([[42.8,36.6],[43.2,36.45],[43.42,36.37]],ym),route([[44.42,32.54],[44.5,34.2],[44.2,35.6],[44.02,36.15]],red));[[38.3,35.9],[42.8,36.62],[43.45,36.36]].forEach(([lo,la],i)=>{const r=hring(lo,la,i==2?'#ff5a3a':'#ffd25a',.4);r.userData.at=i+1;R.tigris.add(r);});R.tigris.userData.seq=1;
+ R.tigris1=grp(route([[31.25,29.9],[32.3,30.9],[33.6,31.3],[34.5,31.65],[34.95,32.6],[35.2,33.2]],ym),route([[35.2,33.3],[36.3,34.6],[37.3,35.5],[38.25,35.85]],ym));{const r=hring(35.2,33.27,'#ffd25a',.35);r.userData.at=1;R.tigris1.add(r);const r2=hring(38.3,35.9,'#ffd25a',.4);r2.userData.at=2;R.tigris1.add(r2);}R.tigris1.userData.seq=1;
+ R.tigris=grp(route([[35.2,33.3],[36.3,34.6],[37.3,35.5],[38.25,35.85]],ym),route([[38.3,35.9],[39.8,36.4],[41.5,36.8],[42.75,36.65]],ym),route([[42.8,36.6],[43.2,36.45],[43.42,36.37]],ym),route([[44.42,32.54],[44.5,34.2],[44.2,35.6],[44.02,36.15]],red));[[38.3,35.9],[42.8,36.62],[43.45,36.36]].forEach(([lo,la],i)=>{const r=hring(lo,la,i==2?'#ff5a3a':'#ffd25a',.4);r.userData.at=i+1;R.tigris.add(r);});R.tigris.userData.seq=1;R.tigris.userData.ninst=1;R.tigris.children.forEach(o=>{if(o.userData&&o.userData.at===1)o.userData.at=0;});
  R.babylon=grp(route([[43.45,36.3],[44.0,35.0],[44.3,33.6],[44.4,32.65]],ym),route([[44.01,36.19],[45.6,35.8],[47.2,35.2],[48.45,34.85]],red,.03));{const r=hring(44.42,32.54,'#ffd25a',.5);r.userData.at=1;R.babylon.add(r);}R.babylon.userData.seq=1;
  const routes=R;
  const L=(t,lo,la,cl='',dy=.15,v)=>({t,p:P3(lo,la,dy),cl,v});
@@ -631,13 +632,13 @@ const dash=(pts)=>route(pts,wht,.03);
   L('アンキュラ',32.85,39.93,'',.2,'tarsus'),L('キリキアの門',34.25,37.32,'hl',.2,'tarsus'),L('タルソス',34.9,36.92,'hl',.2,'tarsus|darius7'),L('タウロス山脈',33.4,37.6,'',.15,'tarsus'),L('バビロン',44.42,32.54,'hl',.25,'darius7'),L('シリア',37.6,35.2,'big',.3,'darius7'),L('ユーフラテス川',41.4,35.3,'',.15,'darius7'),
   L('タルソス',34.9,36.92,'',.2,'issus1|issus2'),L('イッソス',36.18,36.86,'hl',.15,'issus1|issus2'),L('ミュリアンドロス',36.12,36.45,'',.12,'issus1|issus2'),L('ソコイ',36.75,36.3,'',.12,'issus2'),L('アマノス山脈',36.55,37.25,'',.12,'issus1|issus2'),
   L('イッソス',36.18,36.86,'',.15,'phoen'),L('フェニキア',36.4,34.4,'big',.3,'phoen'),L('マラトス',35.87,34.85,'',.15,'phoen'),L('シドン',35.37,33.56,'',.15,'phoen'),L('テュロス',35.2,33.27,'hl',.2,'phoen'),L('（ダレイオス）',37.6,36.5,'',.15,'phoen'),
-  L('マラトス',35.87,34.85,'',.15,'tyre'),L('ビュブロス',35.65,34.12,'',.15,'tyre|fleet'),L('シドン',35.37,33.56,'',.15,'tyre|fleet'),L('テュロス',35.2,33.27,'hl',.18,'tyre|fleet|gaza'),L('キプロス島',33.3,35.1,'',.2,'fleet'),L('ガザ',34.45,31.5,'hl',.2,'gaza'),L('エジプト',31.6,30.2,'big',.3,'gaza'),L('ペルシオン',32.55,31.04,'',.15,'gaza'),
+  L('マラトス',35.87,34.85,'',.15,'tyre'),L('イッソス',36.17,36.84,'',.15,'tyre'),L('ビュブロス',35.65,34.12,'',.15,'tyre|fleet'),L('シドン',35.37,33.56,'',.15,'tyre|fleet'),L('テュロス',35.2,33.27,'hl',.18,'tyre|fleet|gaza'),L('キプロス島',33.3,35.1,'',.2,'fleet'),L('ガザ',34.45,31.5,'hl',.2,'gaza'),L('エジプト',31.6,30.2,'big',.3,'gaza'),L('ペルシオン',32.55,31.04,'',.15,'gaza'),
   L('ガザ',34.45,31.5,'',.15,'egypt'),L('ペルシオン',32.55,31.04,'',.15,'egypt'),L('メンフィス',31.25,29.85,'hl',.2,'egypt|alexa'),L('ナイル川',31.6,28.4,'',.15,'egypt|alexa'),L('エジプト',30.6,27.6,'big',.3,'egypt|siwa'),
   L('アレクサンドリア',29.92,31.2,'hl',.2,'alexa|siwa'),L('ファロス島',29.88,31.45,'',.12,'alexa'),L('パライトニオン',27.25,31.35,'',.15,'siwa'),L('シーワのオアシス',25.52,29.2,'hl',.2,'siwa'),L('リビア砂漠',26.2,28.0,'',.2,'siwa'),
   L('バビロン',44.42,32.54,'hl',.3,'darius10'),L('ペルシア',51,31.5,'big',.4,'darius10'),L('バクトリアから',56,35.6,'',.25,'darius10'),
-  L('テュロス',35.2,33.27,'',.25,'tigris'),L('タプサコス',38.3,35.9,'',.25,'tigris'),L('ユーフラテス川',39.6,35.0,'',.22,'tigris'),L('ティグリス川',42.2,35.7,'',.22,'tigris'),L('ガウガメラ',43.45,36.36,'hl',.3,'tigris|babylon'),L('バビロン',44.42,32.54,'hl',.3,'tigris|babylon'),L('アルベラ',44.6,36.05,'',.22,'babylon'),L('エクバタナ',48.5,34.8,'',.25,'babylon'),L('スーサ',48.25,32.19,'',.25,'babylon'),L('（ダレイオス）',46.5,35.9,'',.2,'babylon')
+  L('テュロス',35.2,33.27,'',.25,'tigris|tigris1'),L('メンフィス',31.25,29.85,'',.22,'tigris1'),L('エジプト',30.8,28.4,'big',.35,'tigris1'),L('タプサコス',38.3,35.9,'',.22,'tigris1'),L('タプサコス',38.3,35.9,'',.25,'tigris'),L('ユーフラテス川',39.6,35.0,'',.22,'tigris'),L('ティグリス川',42.2,35.7,'',.22,'tigris'),L('ガウガメラ',43.45,36.36,'hl',.3,'tigris|babylon'),L('バビロン',44.42,32.54,'hl',.3,'tigris|babylon'),L('アルベラ',44.6,36.05,'',.22,'babylon'),L('エクバタナ',48.5,34.8,'',.25,'babylon'),L('スーサ',48.25,32.19,'',.25,'babylon'),L('（ダレイオス）',46.5,35.9,'',.2,'babylon')
  ];
- const CAM={base:cm(30,37,20,11),aegean:cm(23.6,38.9,11,6),persia:cm(47,33.5,34,9),xerxes:cm(25.6,39.0,8.5,5.5),maced:cm(23.0,39.4,7,4.6),chaer:cm(22.8,39.4,5.5,3.8),chaer2:cm(23.1,38.4,3.2,2.4),corinth:cm(23.0,38.2,4.5,3),asia:cm(26.5,39.6,10,6.5),hell:cm(24.8,40.4,6,4),troy:cm(26.5,40.1,2.6,1.8),gran:cm(27.2,39.6,4.5,3),shields:cm(25.6,38.9,7,4.6),ionia:cm(27.5,38.6,5,3.4),news:cm(22.6,39.5,7.5,4.6),revolt:cm(22.3,39.8,8,5),tempe:cm(22.4,40.2,3.6,2.6),corinth2:cm(22.8,38.9,5.5,3.8),sparta:cm(22.6,37.6,4.5,3),north:cm(23.6,42.3,8.5,5.4),rumor:cm(22.2,39.5,7,4.6),march:cm(22.2,39.5,7,4.6),antip:cm(23.2,39.2,8,5),fin:cm(40,34,8,5),ephesus:cm(27.6,38.0,3.4,2.4),lade:cm(27.15,37.5,2.6,1.9),caria:cm(27.6,37.35,3.2,2.2),memsea:cm(24.8,38.2,7.5,5),gorda:cm(29.7,38.5,12,7),gordp:cm(29.7,38.5,12,7),tarsus:cm(33.9,38.5,7.5,4.8),darius7:cm(40.7,34.8,19,10),issus1:cm(35.95,36.72,3.9,2.4),issus2:cm(35.95,36.72,3.9,2.4),phoen:cm(36.4,35.1,9,5.4),tyre:cm(35.55,34.0,3.6,2.4),fleet:cm(34.6,34.1,6,4),gaza:cm(33.8,32.2,6.5,4.2),egypt:cm(32.2,30.3,7,4.4),alexa:cm(30.5,30.5,4.4,3),siwa:cm(27.2,30.1,9,5.6),darius10:cm(48,33.2,20,11),tigris:cm(40.5,35.0,20,10.5),babylon:cm(45.7,34.3,12,7)};
+ const CAM={base:cm(30,37,20,11),aegean:cm(23.6,38.9,11,6),persia:cm(47,33.5,34,9),xerxes:cm(25.6,39.0,8.5,5.5),maced:cm(23.0,39.4,7,4.6),chaer:cm(22.8,39.4,5.5,3.8),chaer2:cm(23.1,38.4,3.2,2.4),corinth:cm(23.0,38.2,4.5,3),asia:cm(26.5,39.6,10,6.5),hell:cm(24.8,40.4,6,4),troy:cm(26.5,40.1,2.6,1.8),gran:cm(27.2,39.6,4.5,3),shields:cm(25.6,38.9,7,4.6),ionia:cm(27.5,38.6,5,3.4),news:cm(22.6,39.5,7.5,4.6),revolt:cm(22.3,39.8,8,5),tempe:cm(22.4,40.2,3.6,2.6),corinth2:cm(22.8,38.9,5.5,3.8),sparta:cm(22.6,37.6,4.5,3),north:cm(23.6,42.3,8.5,5.4),rumor:cm(22.2,39.5,7,4.6),march:cm(22.2,39.5,7,4.6),antip:cm(23.2,39.2,8,5),fin:cm(40,34,8,5),ephesus:cm(27.6,38.0,3.4,2.4),lade:cm(27.15,37.5,2.6,1.9),caria:cm(27.6,37.35,3.2,2.2),memsea:cm(24.8,38.2,7.5,5),gorda:cm(29.7,38.5,12,7),gordp:cm(29.7,38.5,12,7),tarsus:cm(33.9,38.5,7.5,4.8),darius7:cm(40.7,34.8,19,10),issus1:cm(35.95,36.72,3.9,2.4),issus2:cm(35.95,36.72,3.9,2.4),phoen:cm(36.4,35.1,9,5.4),tyre:cm(35.7,34.9,5.8,3.8),fleet:cm(34.6,34.1,6,4),gaza:cm(33.8,32.2,6.5,4.2),egypt:cm(32.2,30.3,7,4.4),alexa:cm(30.5,30.5,4.4,3),siwa:cm(27.2,30.1,9,5.6),darius10:cm(48,33.2,20,11),tigris1:cm(34.8,32.8,17,9.5),tigris:cm(40.5,35.0,20,10.5),babylon:cm(45.7,34.3,12,7)};
  const clouds=new THREE.Group(),cbank=[new THREE.Group(),new THREE.Group()],cmat=new THREE.MeshPhongMaterial({color:'#dde4ee',emissive:'#141c2a',shininess:0,transparent:true,opacity:1,flatShading:true});
  {const cg=new THREE.IcosahedronGeometry(1,1);for(let b=0;b<2;b++)for(let i=0;i<80;i++){const c=new THREE.Group(),n=5+Math.floor(rnd()*5);for(let j=0;j<n;j++){const m=new THREE.Mesh(cg,cmat);const r=rr(.5,1.1);m.scale.set(r*rr(1,1.4),r*rr(.6,.9),r);m.position.set(rr(-1.4,1.4),rr(0,.5)-Math.abs(m.position.x)*.2,rr(-.9,.9));c.add(m);}c.position.set(b?rr(-.6,9):rr(-9,.6),rr(-1.5,1.5),rr(-12,12));c.scale.setScalar(rr(1.2,1.9));c.rotation.y=rr(0,6);cbank[b].add(c);}}
  clouds.add(...cbank);clouds.visible=false;g.add(clouds);
@@ -1402,7 +1403,7 @@ function snap(img){
  x.putImageData(id,0,0);return SNAP[img]=cv2.toDataURL('image/jpeg',.82);
 }
 let LASTMAP=null;
-function prevChapMap(){if(CURCH===null)return null;for(let ci=CURCH;ci>=0;ci--){const c=CH[ci];const ls=ci===CURCH?[]:[...(c.pre||[]),...(c.post||[])];for(let i=ls.length-1;i>=0;i--){const b=ls[i].bg;if(b&&b.startsWith('map:')&&b!=='map:'+(SC.map?SC.map.openV:''))return b.split(':')[1];}}return null;}
+function prevChapMap(){if(CURCH===null)return null;if(CH[CURCH].from)return CH[CURCH].from;for(let ci=CURCH;ci>=0;ci--){const c=CH[ci];const ls=ci===CURCH?[]:[...(c.pre||[]),...(c.post||[])];for(let i=ls.length-1;i>=0;i--){const b=ls[i].bg;if(b&&b.startsWith('map:')&&b!=='map:'+(SC.map?SC.map.openV:''))return b.split(':')[1];}}return null;}
 function show(name,variant){
  const key=name==='dusk'?'dusk':name;
  if(curName!==key){
@@ -1803,7 +1804,8 @@ const CH10=[
  {bg:'map:darius10',tag:['紀元前331年 春','バビロン'],ev:'army',t:'そのころ大王ダレイオスは、バビロンに、前よりもさらに大きな軍を集めていた。今度こそ、広い平野で待ちかまえるつもりだった。'}
 ];
 const CH11=[
- {bg:'map:tigris',tag:['紀元前331年 夏','ユーフラテス川'],t:'エジプトからもどったアレクサンドロスは、ユーフラテス川をわたって東へ向かった。ダレイオスは、ティグリス川の向こうで待っていた。'},
+ {bg:'map:tigris1',tag:['紀元前331年 春','エジプト'],t:'春、アレクサンドロスはエジプトを出て、海ぞいの道を北へもどった。'},
+ {bg:'map:tigris',tag:['紀元前331年 夏','ユーフラテス川'],t:'ユーフラテス川をわたって東へ向かう。ダレイオスは、ティグリス川の向こうで待っていた。'},
  {bg:'tigris',tag:['紀元前331年 9月','ティグリス川'],t:'ティグリス川は流れが速く、深かった。橋も船もない。'},
  {bg:'tigris',work:'tigris'},
  {bg:'tigris:cross',ev:'tigrisx',t:'冷たい水が胸までとどいた。それでも全軍が、流されずに向こう岸へたどりついた。'},
@@ -2940,7 +2942,7 @@ const CH=[
   did:'フィリッポスが退くふりをして、アテネ軍をさそい出した。列がみだれたすきに、アレクサンドロスの騎兵がテーベの神聖隊をやぶった。',
   learn:'長い槍の歩兵が敵をおしとどめ、騎兵がつっこむ。フィリッポスがつくったこの戦い方で、マケドニアはギリシアのポリスをしたがえた。',
   next:'つぎの章：王の最初の1年'},
- {short:'第2章',sub:'第2章',name:'王の最初の1年',year:'紀元前336年〜紀元前335年',pre:CH2,battle:null,
+ {short:'第2章',sub:'第2章',name:'王の最初の1年',year:'紀元前336年〜紀元前335年',pre:CH2,from:'maced',battle:null,
   did:'すぐに南へ向かい、オッサ山の岩に段をきざんでテンペの谷をこえた。コリントスで、ペルシアと戦う総大将にえらばれた。',
   learn:'フィリッポスが死ぬと、ギリシアのポリスはすぐにそむこうとした。ギリシアの国々は、心からマケドニアにしたがっていたわけではなかった。',
   next:'つぎの章：テーベの反乱'},
@@ -2948,7 +2950,7 @@ const CH=[
   did:'死んだといううわさで立ち上がったテーベに2週間ほどでかけつけ、2重の柵をやぶって町をおさえた。',
   learn:'テーベの人びとは「ギリシアの自由」をかかげ、ペルシアと手を組もうとした。アレクサンドロスは、ギリシアを力でおさえたまま、うしろに不安をかかえてアジアへ向かうことになった。',
   next:'つぎの章：グラニコス川の戦い'},
- {short:'第4章',sub:'第4章',name:'グラニコス川の戦い',year:'紀元前334年',pre:CH4,battle:'gran',post:POST4,
+ {short:'第4章',sub:'第4章',name:'グラニコス川の戦い',year:'紀元前334年',pre:CH4,from:'maced',battle:'gran',post:POST4,
   did:'日がくれかける中、川をわたってけわしい岸を攻めのぼり、ペルシアの騎兵をやぶった。クレイトスに命をすくわれた。',
   learn:'アジアでの最初の大きな勝利。ペルシア側には、お金でやとわれたギリシア人の兵がいた。アレクサンドロスは、この戦いを「ギリシアの戦い」として見せるため、アテネに盾を送った。',
   next:'つぎの章：ミレトス'},
@@ -2960,23 +2962,23 @@ const CH=[
   did:'堀をうめて攻城塔を城壁に近づけ、夜に打って出た敵から塔を守った。メムノンは町に火をはなち、海へのがれた。',
   learn:'艦隊を手ばなしたアレクサンドロスは、海から助けを受ける町を落とすのに苦しんだ。メムノンはペルシアの艦隊で、エーゲ海からギリシアをゆさぶろうとした。',
   next:'つぎの章：ゴルディオンの結び目'},
- {short:'第7章',sub:'第7章',name:'ゴルディオンの結び目',year:'紀元前334年〜紀元前333年',pre:CH7,battle:null,
+ {short:'第7章',sub:'第7章',name:'ゴルディオンの結び目',year:'紀元前334年〜紀元前333年',pre:CH7,from:'caria',battle:null,
   did:'ゴルディオンで、言い伝えの結び目を剣で断ち切った。タルソスで重い病気になったが、医者のフィリッポスを信じて薬を飲み、治った。',
   learn:'「結び目をといた者はアジアの王になる」という言い伝えを、アレクサンドロスは兵たちの心をまとめるのに使った。強敵メムノンが死に、ペルシアは大王ダレイオスみずからが戦うことになった。',
   next:'つぎの章：イッソスの戦い'},
- {short:'第8章',sub:'第8章',name:'イッソスの戦い',year:'紀元前333年',pre:CH8,battle:'issus',post:POST8,
+ {short:'第8章',sub:'第8章',name:'イッソスの戦い',year:'紀元前333年',pre:CH8,from:'tarsus',battle:'issus',post:POST8,
   did:'うしろにまわったダレイオスを、海と山にはさまれたせまいイッソスでむかえうち、大王をにげさせた。',
   learn:'せまい土地では、大軍もいちどには戦えない。アレクサンドロスは敵の王をねらって一気に勝負をつけ、そのあとはダレイオスを追わずに、ペルシアの艦隊の港をうばいに向かった。',
   next:'つぎの章：テュロスの包囲'},
- {short:'第9章',sub:'第9章',name:'テュロスの包囲',year:'紀元前333年〜紀元前332年',pre:CH9,battle:'tyre',post:POST9,
+ {short:'第9章',sub:'第9章',name:'テュロスの包囲',year:'紀元前333年〜紀元前332年',pre:CH9,from:'issus2',battle:'tyre',post:POST9,
   did:'陸から島まで海をうめて道をきずき、集まった艦隊で港をふさいで、7か月かけて島の町テュロスを落とした。',
   learn:'艦隊を持たないアレクサンドロスは、工事で海をうめて島を攻めた。フェニキアの港をうしなったペルシアの艦隊は、ばらばらになった。',
   next:'つぎの章：アレクサンドリア'},
- {short:'第10章',sub:'第10章',name:'アレクサンドリア',year:'紀元前332年〜紀元前331年',pre:CH10,battle:null,
+ {short:'第10章',sub:'第10章',name:'アレクサンドリア',year:'紀元前332年〜紀元前331年',pre:CH10,from:'gaza',battle:null,
   did:'エジプトに入り、ナイル川の河口に新しい町アレクサンドリアの線を大麦の粉で引いた。シーワのオアシスで神アモンのおつげを聞いた。',
   learn:'アレクサンドロスがつくったアレクサンドリアは、のちにギリシアの学問の中心になった。エジプトはこのあと、ミエザの仲間プトレマイオスとその子孫が治めた。',
   next:'つぎの章：ガウガメラの戦い'},
- {short:'第11章',sub:'第11章',name:'ガウガメラの戦い',year:'紀元前331年',pre:CH11,battle:'gauga',post:POST11,
+ {short:'第11章',sub:'第11章',name:'ガウガメラの戦い',year:'紀元前331年',pre:CH11,from:'alexa',battle:'gauga',post:POST11,
   did:'ティグリス川をわたり、ガウガメラの広い平野で、何倍もの大軍をやぶった。',
   learn:'広い平野では、大軍にかこまれやすい。アレクサンドロスは右へ動いて敵の列を広げさせ、できたすき間から大王をねらった。',
   next:'つぎの章：ペルシアの門（つくっているところ）。'}
