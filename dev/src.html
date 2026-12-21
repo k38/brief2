@@ -577,7 +577,7 @@ function buildMap(){
  const grp=(...xs)=>{const g2=new THREE.Group();g2.userData={parts:[]};xs.forEach(o=>{if(o.userData&&o.userData.parts)g2.userData.parts.push(...o.userData.parts);g2.add(o);});return g2;};
  const R={};
  R.xerxes=grp(route([[28.0,38.45],[27.0,39.4],[26.45,40.2],[25.6,40.85],[23.6,40.7],[22.5,39.9],[22.6,38.8],[23.6,38.1]],red));R.xerxes.add(hring(23.73,37.98,'#ff5a3a'));
- R.maced=grp(pinM(22.52,40.76));
+ R.maced=grp(pinM(22.52,40.76));R.cardia0=grp(pinM(26.68,40.56));
  R.chaer=grp(route([[22.52,40.76],[22.4,40.0],[22.45,39.2],[22.75,38.62]],ym));R.chaer.add(hring(22.84,38.49,'#ffd25a',.8));
  R.chaer2=grp(route([[23.72,37.98],[23.4,38.25],[23.05,38.42]],red),route([[23.32,38.32],[23.1,38.4],[22.98,38.47]],red));R.chaer2.add(hring(22.84,38.49,'#ff5a3a',.8));
  R.corinth=grp(route([[23.72,37.98],[23.3,37.95],[23.0,37.92]],ym,.035),route([[22.4,37.55],[22.7,37.75],[22.85,37.86]],ym,.035),route([[23.3,38.35],[23.1,38.1],[22.95,37.96]],ym,.035),route([[21.8,38.2],[22.3,38.0],[22.75,37.93]],ym,.035));R.corinth.add(hring(22.88,37.91,'#ffd25a',.8));
@@ -648,10 +648,10 @@ const dash=(pts)=>route(pts,wht,.03);
  const routes=R;
  const L=(t,lo,la,cl='',dy=.15,v)=>({t,p:P3(lo,la,dy),cl,v});
  const labels=[
-  L('ギリシア',22.0,38.9,'big',.3,'aegean'),L('エーゲ海',25.3,38.6,'sea',.1,'aegean|xerxes'),L('小アジア',30.5,38.6,'big',.3,'aegean'),L('アテネ',23.73,37.98,'',.2,'aegean|maced|corinth'),L('スパルタ',22.43,37.08,'',.2,'aegean|maced|corinth'),L('テーベ',23.32,38.32,'',.2,'aegean|maced|chaer2|corinth'),L('マケドニア',22.3,41.0,'big',.35,'aegean|maced'),
+  L('ギリシア',22.0,38.9,'big',.3,'aegean'),L('エーゲ海',25.3,38.6,'sea',.1,'aegean|xerxes'),L('小アジア',30.5,38.6,'big',.3,'aegean'),L('アテネ',23.73,37.98,'',.2,'aegean|maced|corinth'),L('スパルタ',22.43,37.08,'',.2,'aegean|maced|corinth'),L('テーベ',23.32,38.32,'',.2,'aegean|maced|chaer2|corinth'),L('マケドニア',22.3,41.0,'big',.35,'aegean|maced|cardia0'),
   L('ペルシア',53.0,33.0,'big',.6,'persia'),L('ペルセポリス',52.89,29.93,'hl',.25,'persia'),L('バビロン',44.42,32.54,'',.25,'persia'),L('スーサ',48.25,32.19,'',.25,'persia'),L('サルディス',28.04,38.48,'',.25,'persia|xerxes'),L('エジプト',30.8,26.6,'',.35,'persia'),L('インダス川',69.6,28.4,'sea',.2,'persia'),L('地中海',24.0,34.2,'sea',.1,'persia'),
   L('アテネ',23.73,37.98,'hl',.2,'xerxes|chaer2|shields'),L('ヘレスポントス',26.4,40.4,'sea',.15,'hell|troy'),L('トロイア',26.24,39.96,'hl',.2,'troy|gran'),L('アジア',28.6,39.4,'big',.3,'hell'),L('グラニコス川',27.3,40.26,'hl',.2,'gran|shields|ionia'),L('ペルシア軍',27.9,39.2,'',.2,'gran'),L('サルディス',28.04,38.48,'hl',.2,'ionia'),L('ミレトス',27.28,37.53,'',.2,'ionia'),L('ハリカルナッソス',27.42,37.04,'',.2,'ionia'),L('エーゲ海',25.5,38.6,'sea',.1,'shields|ionia'),L('ヘレスポントス',26.5,40.25,'sea',.15,'xerxes|asia'),
-  L('ペラ',22.52,40.76,'hl',.25,'maced|chaer|asia'),
+  L('ペラ',22.52,40.76,'hl',.25,'maced|chaer|asia|cardia0'),L('カルディア',26.68,40.56,'hl',.4,'cardia0'),L('サンガラ',73.4,31.7,'',.24,'hyph16'),
   L('カイロネイア',22.84,38.49,'hl',.2,'chaer|chaer2'),
   L('アイガイ',22.32,40.48,'hl',.22,'news'),L('アテネ',23.73,37.98,'',.2,'news|revolt|corinth2|antip'),L('テーベ',23.32,38.32,'',.2,'news|revolt|corinth2'),L('テッサリア',22.2,39.45,'',.25,'news|revolt|tempe|corinth2|antip'),L('北の部族',21.5,42.3,'',.25,'news|revolt'),L('アンブラキア',20.98,39.16,'',.2,'revolt'),
   L('テンペの谷',22.58,39.88,'hl',.2,'tempe'),L('オリュンポス山',22.0,40.1,'',.3,'tempe'),L('ペラ',22.52,40.76,'',.25,'tempe|north|antip'),L('テルモピュライ',22.54,38.8,'',.2,'corinth2|march'),L('コリントス',22.88,37.91,'hl',.2,'corinth2|antip'),L('スパルタ',22.43,37.08,'hl',.2,'sparta|antip'),
@@ -687,7 +687,7 @@ const dash=(pts)=>route(pts,wht,.03);
   L('スーサ',48.25,32.19,'hl',.3,'susa18|opis18'),L('オピス',44.5,33.9,'hl',.3,'opis18|ecba18'),L('ティグリス川',45.4,34.9,'sea',.24,'opis18'),L('マケドニアへ',41.4,36.3,'',.3,'opis18'),
   L('エクバタナ',48.52,34.8,'hl',.3,'ecba18|koss18'),L('コッサイオイ人の山',46.6,33.95,'big',.3,'koss18'),L('バビロン',44.42,32.54,'hl',.3,'koss18')
  ];
- const CAM={base:cm(30,37,20,11),aegean:cm(23.6,38.9,11,6),persia:cm(47,33.5,34,9),xerxes:cm(25.6,39.0,8.5,5.5),maced:cm(23.0,39.4,7,4.6),chaer:cm(22.8,39.4,5.5,3.8),chaer2:cm(23.1,38.4,3.2,2.4),corinth:cm(23.0,38.2,4.5,3),asia:cm(26.5,39.6,10,6.5),hell:cm(24.8,40.4,6,4),troy:cm(26.5,40.1,2.6,1.8),gran:cm(27.2,39.6,4.5,3),shields:cm(25.6,38.9,7,4.6),ionia:cm(27.5,38.6,5,3.4),news:cm(22.6,39.5,7.5,4.6),revolt:cm(22.3,39.8,8,5),tempe:cm(22.4,40.2,3.6,2.6),corinth2:cm(22.8,38.9,5.5,3.8),sparta:cm(22.6,37.6,4.5,3),north:cm(23.6,42.3,8.5,5.4),rumor:cm(22.2,39.5,7,4.6),march:cm(22.2,39.5,7,4.6),antip:cm(23.2,39.2,8,5),fin:cm(40,34,8,5),ephesus:cm(27.6,38.0,3.4,2.4),lade:cm(27.15,37.5,2.6,1.9),caria:cm(27.6,37.35,3.2,2.2),memsea:cm(24.8,38.2,7.5,5),gorda:cm(29.7,38.5,12,7),gordp:cm(29.7,38.5,12,7),tarsus:cm(33.9,38.5,7.5,4.8),darius7:cm(40.7,34.8,19,10),issus1:cm(35.95,36.72,3.9,2.4),issus2:cm(35.95,36.72,3.9,2.4),phoen:cm(36.4,35.1,9,5.4),tyre:cm(35.7,34.9,5.8,3.8),fleet:cm(34.6,34.1,6,4),gaza:cm(33.8,32.2,6.5,4.2),egypt:cm(32.2,30.3,7,4.4),alexa:cm(30.5,30.5,4.4,3),siwa:cm(27.2,30.1,9,5.6),darius10:cm(48,33.2,20,11),tigris1:cm(34.8,32.8,17,9.5),susa:cm(46.3,32.4,12,7),pgate:cm(50.6,31.2,13,7.5),darius12:cm(51.6,33.2,19,10.5),tigris:cm(40.5,35.0,20,10.5),babylon:cm(45.7,34.3,12,7),east13:cm(59.8,33.8,30,14),parm13:cm(55.4,34.6,40,13),hindu13:cm(67.6,34.1,17,9.5),oxus13:cm(67.8,38.6,19,10.5),spit13:cm(67.9,40.0,12,7),sog14:cm(66.3,38.3,15,8.5),rock14:cm(67.2,38.9,10,6),india14:cm(69.6,35.6,24,12.5),taxila15:cm(72.6,33.8,8,5),hydas15:cm(73.3,33.3,8,5),east15:cm(74.6,32.2,12,6.5),hyph16:cm(74.5,32.3,10,6),fleet16:cm(72.4,31.2,16,8.5),indus16:cm(69.8,27.4,22,11),split17:cm(64.0,27.6,40,9),carm17:cm(58.4,27.6,17,7),home17:cm(52.6,31.0,26,10),susa18:cm(48.25,32.5,10,5),opis18:cm(44.0,34.6,24,10),ecba18:cm(46.6,34.6,13,6),koss18:cm(46.4,33.5,14,6.5)};
+ const CAM={base:cm(30,37,20,11),aegean:cm(23.6,38.9,11,6),persia:cm(47,33.5,34,9),xerxes:cm(25.6,39.0,8.5,5.5),maced:cm(23.0,39.4,7,4.6),cardia0:cm(24.6,40.0,15,7),chaer:cm(22.8,39.4,5.5,3.8),chaer2:cm(23.1,38.4,3.2,2.4),corinth:cm(23.0,38.2,4.5,3),asia:cm(26.5,39.6,10,6.5),hell:cm(24.8,40.4,6,4),troy:cm(26.5,40.1,2.6,1.8),gran:cm(27.2,39.6,4.5,3),shields:cm(25.6,38.9,7,4.6),ionia:cm(27.5,38.6,5,3.4),news:cm(22.6,39.5,7.5,4.6),revolt:cm(22.3,39.8,8,5),tempe:cm(22.4,40.2,3.6,2.6),corinth2:cm(22.8,38.9,5.5,3.8),sparta:cm(22.6,37.6,4.5,3),north:cm(23.6,42.3,8.5,5.4),rumor:cm(22.2,39.5,7,4.6),march:cm(22.2,39.5,7,4.6),antip:cm(23.2,39.2,8,5),fin:cm(40,34,8,5),ephesus:cm(27.6,38.0,3.4,2.4),lade:cm(27.15,37.5,2.6,1.9),caria:cm(27.6,37.35,3.2,2.2),memsea:cm(24.8,38.2,7.5,5),gorda:cm(29.7,38.5,12,7),gordp:cm(29.7,38.5,12,7),tarsus:cm(33.9,38.5,7.5,4.8),darius7:cm(40.7,34.8,19,10),issus1:cm(35.95,36.72,3.9,2.4),issus2:cm(35.95,36.72,3.9,2.4),phoen:cm(36.4,35.1,9,5.4),tyre:cm(35.7,34.9,5.8,3.8),fleet:cm(34.6,34.1,6,4),gaza:cm(33.8,32.2,6.5,4.2),egypt:cm(32.2,30.3,7,4.4),alexa:cm(30.5,30.5,4.4,3),siwa:cm(27.2,30.1,9,5.6),darius10:cm(48,33.2,20,11),tigris1:cm(34.8,32.8,17,9.5),susa:cm(46.3,32.4,12,7),pgate:cm(50.6,31.2,13,7.5),darius12:cm(51.6,33.2,19,10.5),tigris:cm(40.5,35.0,20,10.5),babylon:cm(45.7,34.3,12,7),east13:cm(59.8,33.8,30,14),parm13:cm(55.4,34.6,40,13),hindu13:cm(67.6,34.1,17,9.5),oxus13:cm(67.8,38.6,19,10.5),spit13:cm(67.9,40.0,12,7),sog14:cm(66.3,38.3,15,8.5),rock14:cm(67.2,38.9,10,6),india14:cm(69.6,35.6,24,12.5),taxila15:cm(72.6,33.8,8,5),hydas15:cm(73.3,33.3,8,5),east15:cm(74.6,32.2,12,6.5),hyph16:cm(74.5,32.3,10,6),fleet16:cm(72.4,31.2,16,8.5),indus16:cm(69.8,27.4,22,11),split17:cm(64.0,27.6,40,9),carm17:cm(58.4,27.6,17,7),home17:cm(52.6,31.0,26,10),susa18:cm(48.25,32.5,10,5),opis18:cm(44.0,34.6,24,10),ecba18:cm(46.6,34.6,13,6),koss18:cm(46.4,33.5,14,6.5)};
  const clouds=new THREE.Group(),cbank=[new THREE.Group(),new THREE.Group()],cmat=new THREE.MeshPhongMaterial({color:'#dde4ee',emissive:'#141c2a',shininess:0,transparent:true,opacity:1,flatShading:true});
  {const cg=new THREE.IcosahedronGeometry(1,1);for(let b=0;b<2;b++)for(let i=0;i<80;i++){const c=new THREE.Group(),n=5+Math.floor(rnd()*5);for(let j=0;j<n;j++){const m=new THREE.Mesh(cg,cmat);const r=rr(.5,1.1);m.scale.set(r*rr(1,1.4),r*rr(.6,.9),r);m.position.set(rr(-1.4,1.4),rr(0,.5)-Math.abs(m.position.x)*.2,rr(-.9,.9));c.add(m);}c.position.set(b?rr(-.6,9):rr(-9,.6),rr(-1.5,1.5),rr(-12,12));c.scale.setScalar(rr(1.2,1.9));c.rotation.y=rr(0,6);cbank[b].add(c);}}
  clouds.add(...cbank);clouds.visible=false;g.add(clouds);
@@ -1758,7 +1758,7 @@ function scCyrus(){seed=811;const g=new THREE.Group();g.add(sky('#8ab4d8','#f2ea
  return {g,fog:['#f0e8d0',18,70],cams,cam:cams.base,setVariant(v){camV(this,v);},pose(){camGen++;return cams.base;},update(t){}};}
 
 /* スーサの結婚式／借金／後継ぎたち／仲直りの宴 */
-function scWed(){seed=821;const g=new THREE.Group();g.add(sky('#8ab4d8','#f2ead0','#b8a070'));
+function scSwed(){seed=821;const g=new THREE.Group();g.add(sky('#8ab4d8','#f2ead0','#b8a070'));
  lights(g,{hs:'#fff8e8',hg:'#8a7a5a',hi:.68,sc:'#fff0d0',si:.9,sp:[-5,10,6],sr:14});
  g.add(mesh(box(60,.06,60),M('#c8b48a'),0,-.03,-6,false));g.add(mesh(box(12,.04,7),M('#b8402a'),0,.0,-1.6,false));
  const cm=M('#efe6d0'),cp=M('#3a7aa8');for(let i=0;i<7;i++)for(const z of [-4.6,-6.2]){const x=-4.5+i*1.5;g.add(mesh(cyl(.13,.15,2.6,10),cm,x,1.3,z));g.add(mesh(box(.42,.2,.42),cp,x,2.68,z));}
@@ -1823,10 +1823,25 @@ function scKoss(){seed=851;const g=new THREE.Group();g.add(sky('#9ab0c8','#e8eef
  const setV=v=>{v=v||'base';CO.visible=v==='base';SU.visible=v==='surr';};setV('base');
  return {g,fog:['#e8eef4',20,80],cams,cam:cams.base,setVariant(v){setV(v);camV(this,v);},pose(v){setV(v);camGen++;return cams[v||'base']||cams.base;},update(t){}};}
 
+/* エウメネスのテント */
+function scEtent(){seed=861;const g=new THREE.Group();const SD=sky('#8ab4d8','#f2ead0','#7a8a5a'),SN=sky('#1a2040','#5a3a3a','#1a1612');g.add(SD,SN);
+ lights(g,{hs:'#fff8e8',hg:'#6a7a4a',hi:.66,sc:'#fff0d0',si:.9,sp:[-5,10,6],sr:14});const LT=[];g.traverse(o=>{if(o.isLight)LT.push([o,o.intensity]);});
+ g.add(mesh(box(60,.06,60),M('#8a9a5a'),0,-.03,-6,false));for(let i=0;i<6;i++)g.add(place(tent('#e0d4b4'),-5+i*2,0,-6-(i%2),0,1.6));
+ const TN=new THREE.Group();g.add(TN);{const t=place(tent('#efe4c8'),0,0,-2.8,0,4.2);TN.add(t);TN.add(mesh(box(.4,.5,.04),M('#5a4a3a'),0,.25,-1.82,false));}
+ const AS=new THREE.Group();g.add(AS);AS.add(mesh(box(2.2,.03,1.6),M('#3a3430'),0,.01,-2.8,false));for(let i=0;i<5;i++){const b=mesh(box(.08,.04,.5),M('#2a2420'),-.8+i*.4,.04,-2.8+rr(-.4,.4),false);b.rotation.y=rr(0,3);AS.add(b);}
+ const GD=new THREE.Group();g.add(GD);for(let i=0;i<9;i++){const n=mesh(sph(rr(.06,.12),8,6),M(i%3?'#e8c040':'#d8d8d8'),rr(-.6,.6),.04,-2.6+rr(-.4,.4),false);n.scale.y=.45;GD.add(n);}
+ const FI=[];for(let i=0;i<5;i++){const f=addFire(g,-.6+i*.3,.05,-2.7+rr(-.3,.3),.9);FI.push(f);}
+ const al=soldier('a',MT);place(al,.6,0,-1.1,Math.PI-.4,1.55);g.add(al);
+ const eu=himation({c:'#2f6a8a',h:'#2a1a12'});place(eu,-.6,0,-1.1,.4,1.5);g.add(eu);const sc=mesh(cyl(.022,.022,.12,8),M('#efe4c0'),.1,.34,.1,false);sc.rotation.z=Math.PI/2;eu.add(sc);
+ for(let i=0;i<3;i++){const s=soldier(i%2?'mc':'v',MT,true);if(s.userData.pike){s.remove(s.userData.pike);s.userData.pike=null;}place(s,1.4+i*.35,0,-.4-i*.2,Math.PI-.6,1.3);g.add(s);}
+ const cams={base:[0,.7,-2.0,.4,1.9,6.2],fire:[0,.7,-2.0,.4,1.9,6.2],gold:[0,.3,-2.3,.4,2.2,4.4]};
+ const setV=v=>{v=v||'base';TN.visible=v==='base';AS.visible=v!=='base';GD.visible=v==='gold';FI.forEach(f=>f.visible=v==='fire');SD.visible=v!=='fire';SN.visible=v==='fire';LT.forEach(([o,i])=>o.intensity=i*(v==='fire'?.55:1));};setV('base');
+ return {g,fog:['#f0e8d0',18,70],cams,cam:cams.base,setVariant(v){setV(v);camV(this,v);},pose(v){setV(v);camGen++;return cams[v||'base']||cams.base;},update(t){fireTick(g,t);}};}
+
 /* ---------- 景色の切りかえ ---------- */
 const SC={};let cur=null,curName='',curVar='';
 const lbl=$('#lbl');let labelEls=[];
-function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='hill'?scTitle():key==='polis'?scPolis():key==='palace'?scPalace():key==='drill'?scDrill():key==='horse'?scHorse():key==='mieza'?scMieza():key==='march'?scMarch():key==='camp'?scCamp():key==='chaer'?scChaer():key==='theater'?scTheater():key==='court'?scCourt():key==='tempe'?scTempe():key==='diog'?scDiog():key==='thebes'?scThebes():key==='strait'?scStrait():key==='troy'?scTroy():key==='satraps'?scSatraps():key==='gran'?scGran():key==='milet'?scMilet():key==='halic'?scHalic():key==='ada'?scAda():key==='gordion'?scGordion():key==='gknot'?scGknot():key==='tarsus'?scTarsus():key==='issus'?scIssus():key==='tyre'?scTyre():key==='memphis'?scMemphis():key==='alexa'?scAlexa():key==='siwa'?scSiwa():key==='tigris'?scTigris():key==='eclipse'?scEclipse():key==='gauga'?scGauga():key==='babylon'?scBabylon():key==='pgate'?scPgate():key==='persep'?scPersep():key==='dwagon'?scDwagon():key==='phrada'?scPhrada():key==='hindu'?scHindu():key==='oxus'?scOxus():key==='jaxa'?scJaxa():key==='feast'?scFeast():key==='rock'?scRock():key==='wed'?scWed():key==='taxila'?scTaxila():key==='hydas'?scHydas():key==='hyph'?scHyph():key==='malli'?scMalli():key==='gedro'?scGedro():key==='wed'?scWed():key==='opis'?scOpis():key==='heph'?scHeph():key==='koss'?scKoss():key==='carm'?scCarm():key==='cyrus'?scCyrus():key==='dtent'?scDtent():key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):scVoid();return SC[key];}
+function getScene(key){if(!SC[key])SC[key]=key==='map'?buildMap():key==='hill'?scTitle():key==='polis'?scPolis():key==='palace'?scPalace():key==='drill'?scDrill():key==='horse'?scHorse():key==='mieza'?scMieza():key==='march'?scMarch():key==='camp'?scCamp():key==='chaer'?scChaer():key==='theater'?scTheater():key==='court'?scCourt():key==='tempe'?scTempe():key==='diog'?scDiog():key==='thebes'?scThebes():key==='strait'?scStrait():key==='troy'?scTroy():key==='satraps'?scSatraps():key==='gran'?scGran():key==='milet'?scMilet():key==='halic'?scHalic():key==='ada'?scAda():key==='gordion'?scGordion():key==='gknot'?scGknot():key==='tarsus'?scTarsus():key==='issus'?scIssus():key==='tyre'?scTyre():key==='memphis'?scMemphis():key==='alexa'?scAlexa():key==='siwa'?scSiwa():key==='tigris'?scTigris():key==='eclipse'?scEclipse():key==='gauga'?scGauga():key==='babylon'?scBabylon():key==='pgate'?scPgate():key==='persep'?scPersep():key==='dwagon'?scDwagon():key==='phrada'?scPhrada():key==='hindu'?scHindu():key==='oxus'?scOxus():key==='jaxa'?scJaxa():key==='feast'?scFeast():key==='rock'?scRock():key==='wed'?scWed():key==='taxila'?scTaxila():key==='hydas'?scHydas():key==='hyph'?scHyph():key==='malli'?scMalli():key==='gedro'?scGedro():key==='swed'?scSwed():key==='etent'?scEtent():key==='opis'?scOpis():key==='heph'?scHeph():key==='koss'?scKoss():key==='carm'?scCarm():key==='cyrus'?scCyrus():key==='dtent'?scDtent():key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):scVoid();return SC[key];}
 const SW=320,SH=200,snapRT=new THREE.WebGLRenderTarget(SW,SH),snapCam=new THREE.PerspectiveCamera(42,SW/SH,.1,300),snapScene=new THREE.Scene(),SNAP={},snapBuf=new Uint8Array(SW*SH*4);
 function snap(img){
  if(SNAP[img])return SNAP[img];
@@ -1961,6 +1976,8 @@ POR.cyrus=`<svg viewBox="0 0 140 170">${body('#7a1a2a','#d9b04a')}${face('#d8a47
 Object.assign(NAMES,{cyrus:'キュロス大王'});
 POR.stateira=`<svg viewBox="0 0 140 170">${body('#5a2a7a','#d9b04a')}<path d="M40 170 C44 130 52 112 70 112 C88 112 96 130 100 170" fill="#7a3a9a" opacity=".5"/>${face('#e8bc96')}<path d="M38 98 C30 56 46 30 70 30 C94 30 110 56 102 98 C98 80 96 64 92 58 C84 48 56 48 48 58 C44 64 42 80 38 98Z" fill="#1a1210"/><path d="M33 108 C24 50 46 18 70 18 C94 18 116 50 107 108 C104 84 100 60 96 50 C86 38 54 38 44 50 C40 60 36 84 33 108Z" fill="#6a2a8a" opacity=".92"/><path d="M48 46 L54 32 L62 42 L70 28 L78 42 L86 32 L92 46Z" fill="#d9b04a"/><circle cx="70" cy="40" r="3.5" fill="#c83a3a"/>${eyes(77)}<path d="M56 70 q6 -3 11 0 M73 70 q6 -3 11 0" stroke="#1a1210" stroke-width="2.2" fill="none"/>${nose()}<path d="M63 98 q7 3 14 0" stroke="#b8505a" stroke-width="2.4" fill="none"/><circle cx="44" cy="92" r="3" fill="#d9b04a"/><circle cx="96" cy="92" r="3" fill="#d9b04a"/></svg>`;
 Object.assign(NAMES,{stateira:'スタテイラ'});
+POR.eumenes=`<svg viewBox="0 0 140 170">${body('#2f6a8a','#ece4cc')}<path d="M56 134h28M54 148h32" stroke="#c8c0a8" stroke-width="2"/>${face('#e2b48c')}<path d="M42 70 C38 34 102 34 98 70 C94 56 86 50 70 50 C54 50 46 56 42 70Z" fill="#3a2414"/><circle cx="48" cy="52" r="6" fill="#3a2414"/><circle cx="60" cy="44" r="6" fill="#3a2414"/><circle cx="74" cy="42" r="6" fill="#3a2414"/><circle cx="88" cy="46" r="6" fill="#3a2414"/><path d="M98 54 L116 40" stroke="#c8a060" stroke-width="3"/>${eyes(75)}<path d="M55 65 q6 -3 12 0 M73 65 q6 -3 12 0" stroke="#3a2414" stroke-width="2.4" fill="none"/>${nose()}<path d="M62 97 q8 4 16 -1" stroke="#7a4434" stroke-width="2" fill="none"/></svg>`;
+Object.assign(NAMES,{eumenes:'エウメネス'});
 
 /* ================= 台本 ================= */
 const PRO=[
@@ -1985,6 +2002,8 @@ const PRO=[
  {bg:'mieza',sp:'aristotle',t:'人はみな、生まれつき、知ることを求めるものだ。'},
  {bg:'mieza',ev:'mieza2',pp:['heph','ptolemy'],t:'生涯の親友となるヘファイスティオン。のちに将軍として遠征を支えるプトレマイオス。ここで学んだ仲間たちが、のちにアレクサンドロスとともにアジアへ向かう。'},
  {bg:'mieza',pp:['cleitus'],t:'もうひとり、幼いころからそばにいたのがクレイトスだった。アレクサンドロスを育てた乳母ラニケの弟で、年上の頼れる仲間だった。'},
+ {bg:'map:cardia0',tag:['紀元前342年ごろ','カルディア'],ev:'eumenes0',pp:['eumenes'],t:'フィリッポスは、ギリシア人の町カルディアをおとずれたとき、少年たちの力くらべを見た。その中に、すばしこく、かしこい少年がいた。エウメネスである。'},
+ {bg:'map:cardia0',t:'フィリッポスはこの少年をそばにおき、王の手紙や記録をあつかう書記にしたといわれる。マケドニア人ではないエウメネスは、のちにアレクサンドロスにも仕え、遠征のあいだずっと、王のそばで書きつづけることになる。'},
  {bg:'mieza',t:'アレクサンドロスは、トロイア戦争をうたったホメロスの『イリアス』を愛し、英雄アキレウスにあこがれた。'},
  {bg:'march',tag:['紀元前338年','マケドニア'],hero:'alex',t:'――ここから始まるのは、紀元前338年、18歳になったマケドニアの王子、アレクサンドロスの物語。'}
 ];
@@ -2429,6 +2448,7 @@ const POST15=[
 ];
 
 const CH16=[
+ {bg:'map:hyph16',tag:['紀元前326年 夏','サンガラ'],ev:'sangala',pp:['eumenes'],t:'インドを東へ進むとちゅう、サンガラという町のあたりで、アレクサンドロスは書記のエウメネスに騎兵300をあずけた。近くの町々に「降伏すれば命は助ける」と伝えに行かせたのだ。けれども町の人びとは、それを聞くとにげだしてしまった。'},
  {bg:'map:hyph16',tag:['紀元前326年 夏','ヒュファシス川'],t:'アレクサンドロスは、ヒュファシス川（いまのビアス川）まで進んだ。その向こうには、さらに大きな国々と、ガンジス川があるという。'},
  {bg:'hyph:base',ev:'refuse',pp:['troops'],t:'けれども、兵たちはもう進もうとしなかった。マケドニアを出てから8年。長い雨の中を歩きつづけ、よろいはさび、服はぼろぼろだった。'},
  {bg:'hyph:speech',pp:['coenus'],sp:'coenus',t:'王よ、兵たちは、ふるさとの家族にもう一度会いたいと願っています。どうか、ここで引き返してください。'},
@@ -2436,6 +2456,9 @@ const CH16=[
  {bg:'hyph:tent',work:'altars'},
  {bg:'hyph:altar',ev:'altars',t:'アレクサンドロスは引き返すことを決め、ここまで来たしるしに、神々のための12の大きな祭壇をきずいた。兵たちは、よろこんで泣いたという。'},
  {bg:'map:fleet16',tag:['紀元前326年 秋','ヒュダスペス川'],ev:'fleet',pp:['nearchus'],t:'ヒュダスペス川にもどると、たくさんの船をつくらせ、川をくだって南の海をめざした。船隊をまかされたのは、子どものころからの友ネアルコスだ。'},
+ {bg:'etent',pp:['eumenes'],t:'船をつくるには、たくさんのお金がいる。アレクサンドロスは仲間たちにもお金を出させた。書記のエウメネスには1000タラントンを求めたが、エウメネスは「300タラントンしか出せません」と答えた。'},
+ {bg:'etent',work:'tentfire'},
+ {bg:'etent:gold',ev:'tentfire',t:'これは、プルタルコスという昔の作家が書き残した話である。エウメネスも船長のひとりとして船隊にくわわり、遠征の記録は、また書きつがれていった。'},
  {bg:'map:fleet16',ev:'coenusd',t:'このころ、兵たちの思いを王に伝えたコイノスが、病気で死んだ。'},
  {bg:'malli:base',tag:['紀元前325年','マッロイ人の町'],t:'川ぞいのマッロイ人は、降伏しなかった。アレクサンドロスはその町を攻めたが、はしごがなかなか城壁にかからない。'},
  {bg:'malli:base',t:'いらだったアレクサンドロスは、自分ではしごを登り、ひとり城壁の上に立った。'},
@@ -2489,14 +2512,15 @@ const POST17=[
 
 const CH18=[
  {bg:'map:susa18',tag:['紀元前324年 春','スーサ'],t:'アレクサンドロスは、ペルシアの都スーサにもどった。'},
- {bg:'wed',ev:'wed',pp:['stateira'],t:'スーサで、5日間にわたる大きな結婚式が開かれた。アレクサンドロスは、ダレイオスの娘スタテイラと結婚した。'},
- {bg:'wed',pp:['heph'],t:'親友ヘファイスティオンは、スタテイラの妹ドリュペティスと結婚した。ふたりの子どもが、いとこどうしになるようにと考えたのだ。'},
- {bg:'wed',t:'さらに、仲間の将軍たち80人あまりが、ペルシアの身分の高い娘たちと、ペルシア風の式をあげた。アジアの女性と結婚していた1万人の兵たちにも、お祝いの品が配られた。'},
- {bg:'wed:debt',t:'このころ、多くの兵が借金をかかえていた。アレクサンドロスは、兵たちの借金を代わりに払ってやることにした。'},
- {bg:'wed:debt',work:'debt'},
- {bg:'wed:debt',ev:'debt',t:'名前を書かなくてよいと聞いて、兵たちは安心して証文を持ってきた。王が払った借金は、ぜんぶで2万タラントンにもなったといわれる。'},
- {bg:'wed:epig',ev:'epig',t:'そこへ、マケドニア風の戦い方を学んだペルシアの若者たち3万人がやってきた。アレクサンドロスは彼らを「後継ぎたち」とよんで、ほめた。'},
- {bg:'wed:epig',t:'マケドニアの兵たちは、おもしろくなかった。「王は、もうわれわれがいらなくなったのか」。'},
+ {bg:'swed',ev:'swedd',pp:['stateira'],t:'スーサで、5日間にわたる大きな結婚式が開かれた。アレクサンドロスは、ダレイオスの娘スタテイラと結婚した。'},
+ {bg:'swed',pp:['heph'],t:'親友ヘファイスティオンは、スタテイラの妹ドリュペティスと結婚した。ふたりの子どもが、いとこどうしになるようにと考えたのだ。'},
+ {bg:'swed',t:'さらに、仲間の将軍たち80人あまりが、ペルシアの身分の高い娘たちと、ペルシア風の式をあげた。アジアの女性と結婚していた1万人の兵たちにも、お祝いの品が配られた。'},
+ {bg:'swed',pp:['eumenes'],t:'書記のエウメネスも、ペルシアの貴族の娘アルトニスと結婚した。'},
+ {bg:'swed:debt',t:'このころ、多くの兵が借金をかかえていた。アレクサンドロスは、兵たちの借金を代わりに払ってやることにした。'},
+ {bg:'swed:debt',work:'debt'},
+ {bg:'swed:debt',ev:'debt',t:'名前を書かなくてよいと聞いて、兵たちは安心して証文を持ってきた。王が払った借金は、ぜんぶで2万タラントンにもなったといわれる。'},
+ {bg:'swed:epig',ev:'epig',t:'そこへ、マケドニア風の戦い方を学んだペルシアの若者たち3万人がやってきた。アレクサンドロスは彼らを「後継ぎたち」とよんで、ほめた。'},
+ {bg:'swed:epig',t:'マケドニアの兵たちは、おもしろくなかった。「王は、もうわれわれがいらなくなったのか」。'},
  {bg:'map:opis18',tag:['紀元前324年 夏','オピス'],t:'夏、ティグリス川ぞいの町オピスで、アレクサンドロスは、年をとった兵やけがをした兵を、ほうびをつけて故郷へ帰すと伝えた。'},
  {bg:'opis:angry',ev:'opis',t:'ところが、兵たちはおこりだした。「それなら、みんな帰らせろ！ あとは、父親のアモン神とふたりで戦えばいい！」'},
  {bg:'opis:angry',sp:'alex',t:'わたしの父フィリッポスは、山で羊を飼っていたおまえたちを、町に住む人にした。わたしは、そのうえにアジアの宝をあたえた。帰りたい者は帰るがいい！'},
@@ -2504,11 +2528,13 @@ const CH18=[
  {bg:'opis:tears',ev:'recon',pp:['troops'],t:'これを聞いた兵たちは、王宮の門の前に武器をおいて、泣きながら「中に入れてほしい」とたのんだ。'},
  {bg:'opis:tears',t:'年をとった兵のひとりが言った。「王はペルシア人を親せきとよんでいる。でも、マケドニア人はだれも、そうよばれていない」。'},
  {bg:'opis:tears',sp:'alex',t:'おまえたちみんなを、わたしの親せきとしよう。'},
- {bg:'wed:feast',t:'仲直りの宴が開かれた。アレクサンドロスは、マケドニア人とペルシア人が心をひとつにして、ともに国をおさめられるよう、神々にいのった。'},
+ {bg:'swed:feast',t:'仲直りの宴が開かれた。アレクサンドロスは、マケドニア人とペルシア人が心をひとつにして、ともに国をおさめられるよう、神々にいのった。'},
  {bg:'map:opis18',ev:'home',pp:['craterus'],t:'1万人の古参兵は、クラテロスにつれられて、故郷マケドニアへ帰っていった。'},
  {bg:'map:ecba18',tag:['紀元前324年 秋','エクバタナ'],t:'秋、アレクサンドロスはエクバタナで、お祭りや競技会を開いた。'},
+ {bg:'map:ecba18',pp:['eumenes'],t:'このころ、エウメネスとヘファイスティオンは仲が悪かった。ヘファイスティオンが、エウメネスの泊まるはずだった宿を、笛吹きにゆずってしまったことがある。エウメネスがおこって王にうったえると、王ははじめヘファイスティオンをしかったが、のちにはエウメネスにも腹を立てたという。'},
  {bg:'heph',ev:'hephD',t:'ところがそのさなか、親友ヘファイスティオンが熱を出してたおれ、そのまま亡くなってしまった。'},
  {bg:'heph',t:'アレクサンドロスは深く悲しみ、なきがらのそばをはなれず、何日も食べ物を口にしなかったという。'},
+ {bg:'heph',ev:'eumQ',t:'ヘファイスティオンと仲の悪かったエウメネスは、うたがわれるのをおそれて、葬儀のために進んでお金を出したという。'},
  {bg:'map:koss18',tag:['紀元前324年 冬','ザグロスの山々'],t:'冬になると、アレクサンドロスは、山に住むコッサイオイ人をせめることにした。コッサイオイ人は、山の上の村ににげこんでは、旅人や商人をおそっていたのだ。'}
 ];
 const B18=[
@@ -2546,6 +2572,7 @@ const PEOPLE={
  antipater:{n:'アンティパトロス',k:'マケドニアの将軍',t:'フィリッポスの代からの古い将軍。アレクサンドロスがアジアにいるあいだ、マケドニアとギリシアを守った。',ch:3,col:'#3b8cff'},
  parmenion:{n:'パルメニオン',k:'マケドニアの将軍',t:'フィリッポスの代からの古い将軍。慎重な意見を言うことが多かった。グラニコス川では、明日の朝まで待つよう進言した。',ch:4,col:'#3b8cff'},
  cleitus:{n:'クレイトス',k:'乳母の弟・王の騎兵の隊長',t:'「黒いクレイトス」とよばれた。アレクサンドロスを育てた乳母ラニケの弟で、幼いころからの仲間。のちに王の騎兵をひきいた。',ch:0,col:'#3b8cff'},
+ eumenes:{n:'エウメネス',k:'王の書記',t:'ギリシア人の町カルディアの出身。マケドニア人ではないが、フィリッポスとアレクサンドロスの書記として、王の手紙や記録をあつかった。インドでは兵をひきいることもあった。',ch:0,col:'#3aa0c8'},
  memnon:{n:'メムノン',k:'ペルシアの将軍（ギリシア人）',t:'ロドス島出身のギリシア人。ペルシアにやとわれ、焼きはらって敵を飢えさせる作戦を出したが、聞き入れられなかった。',ch:4,col:'#ff7a3c'},
  arsites:{n:'アルシテス',k:'ペルシアの総督',t:'ヘレスポントスに近い土地の総督。自分の国の家を焼かせないと言い、正面から戦うことを決めた。',ch:4,col:'#ff7a3c'},
  ada:{n:'アダ',k:'カリアの女王',t:'カリアの王家の女性。弟に国をうばわれ、小さな町アリンダだけを守っていた。アレクサンドロスを養子にし、カリアをまかされた。',ch:6,col:'#4caf6a'},
@@ -2587,12 +2614,13 @@ const PEOPLE={
  sacred:{n:'神聖隊',k:'テーベの部隊',t:'テーベのえりぬきの300人。ギリシアでいちばん強いと言われた。カイロネイアで、さいごまで退かなかった。',ch:1,grp:1}
 };
 const CHART=[
- {h:800,nodes:{persia:[70,70],greece:[290,70],xerxes:[70,210],maced:[290,230],philip:[180,350],aristotle:[60,480],alex:[180,500],heph:[300,480],cleitus:[60,650],ptolemy:[300,650],bucephalas:[180,720]},rels:[
+ {h:800,nodes:{persia:[70,70],greece:[290,70],xerxes:[70,210],maced:[290,230],philip:[130,350],eumenes:[320,350],aristotle:[60,480],alex:[180,500],heph:[300,480],cleitus:[60,650],ptolemy:[300,650],bucephalas:[180,720]},rels:[
   {a:'xerxes',b:'persia',l:'大王',t:'クセルクセスは、ペルシアの大王。'},
   {a:'xerxes',b:'greece',l:'アテネを焼く',ev:'xerxes',t:'紀元前480年、ギリシアに攻めこみ、アテネの町と神殿を焼いた。ポリスは力を合わせて追い返した。'},
   {a:'greece',b:'maced',l:'見下す',t:'南のポリスの人びとは、マケドニアをいなかの国だと見下していた。'},
   {a:'philip',b:'maced',l:'王',t:'フィリッポスは、マケドニアの王。長い槍の歩兵で、国を強くした。'},
   {a:'philip',b:'alex',l:'父と子',t:'フィリッポスは「マケドニアは、おまえには小さすぎる」と言った。'},
+  {a:'philip',b:'eumenes',l:'書記にとりたてる',ev:'eumenes0',t:'カルディアで見いだした少年を、そばにおいて書記にしたといわれる。'},
   {a:'aristotle',b:'alex',l:'先生',ev:'aris',t:'13歳ごろから、ミエザの学校でアリストテレスに学んだ。'},
   {a:'heph',b:'alex',l:'親友',ev:'mieza2',t:'ミエザでともに学んだ仲間。生涯の親友になる。'},
   {a:'ptolemy',b:'alex',l:'ともに学ぶ',ev:'mieza2',t:'ミエザでともに学んだといわれる仲間。のちに将軍として遠征を支える。'},
@@ -2689,7 +2717,8 @@ const CHART=[
   {a:'craterus',b:'alex',l:'本陣を守る',ev:'storm',t:'本陣にのこって敵の目を引きつけ、戦いの終わりに川をわたってかけつけた。'},
   {a:'coenus',b:'porus',l:'うしろへまわる',ev:'hydab',t:'騎兵をひきいて、ポロスの軍のうしろへまわりこんだ。'},
   {a:'alex',b:'bucephalas',l:'別れ',m:.62,ev:'buce',t:'少年の日から共に戦った愛馬が死んだ。その名をとって町をつくった。'}]},
- {h:700,nodes:{troops:[70,70],coenus:[290,70],alex:[180,320],nearchus:[60,560],peucestas:[300,560]},rels:[
+ {h:700,nodes:{troops:[70,70],coenus:[290,70],alex:[180,320],eumenes:[320,250],nearchus:[60,560],peucestas:[300,560]},rels:[
+  {a:'alex',b:'eumenes',l:'テントに火',ev:'tentfire',t:'船の費用を出しおしみしたエウメネスのテントに火をつけさせ、本当はお金を持っていることを見ぬいたといわれる。'},
   {a:'troops',b:'alex',l:'もう進まない',ev:'refuse',t:'8年の旅につかれ、ヒュファシス川でこれ以上進むことをこばんだ。'},
   {a:'coenus',b:'troops',l:'思いを伝える',ev:'refuse',t:'兵たちの気持ちを、王に伝えた。'},
   {a:'coenus',b:'alex',l:'引き返してください',ev:'refuse',t:'「どうか、ここで引き返してください」とたのんだ。'},
@@ -2700,8 +2729,9 @@ const CHART=[
   {a:'nearchus',b:'alex',l:'海から再会',ev:'nearchusR',t:'海の旅を終えて、カルマニアで王と再会した。'},
   {a:'craterus',b:'alex',l:'北の道から合流',ev:'carm',t:'象と年をとった兵をつれて北の道を進み、カルマニアで合流した。'},
   {a:'alex',b:'cyrus',l:'墓を直す',ev:'cyrus',t:'あらされたキュロス大王の墓を、元通りに直させた。'}]},
- {h:780,nodes:{heph:[60,70],stateira:[300,70],alex:[180,320],troops:[60,540],craterus:[160,710],ptolemy:[300,540]},rels:[
-  {a:'alex',b:'stateira',l:'結婚',ev:'wed',t:'スーサの結婚式で、ダレイオスの娘スタテイラと結婚した。'},
+ {h:780,nodes:{heph:[60,70],stateira:[300,70],alex:[180,320],eumenes:[40,420],troops:[60,560],craterus:[160,710],ptolemy:[300,540]},rels:[
+  {a:'eumenes',b:'heph',l:'宿をめぐるけんか',ev:'eumQ',t:'宿を笛吹きにゆずられて、エウメネスがおこった。仲が悪かったが、ヘファイスティオンの死後は葬儀にお金を出した。'},
+  {a:'alex',b:'stateira',l:'結婚',ev:'swedd',t:'スーサの結婚式で、ダレイオスの娘スタテイラと結婚した。'},
   {a:'heph',b:'alex',l:'親友の死',ev:'hephD',t:'エクバタナで熱を出して亡くなった。アレクサンドロスは深く悲しんだ。'},
   {a:'troops',b:'alex',l:'騒ぎと仲直り',ev:'recon',t:'オピスで王に反発したが、泣いてあやまり、「みんな親せきだ」と仲直りした。'},
   {a:'craterus',b:'troops',l:'故郷へつれて帰る',ev:'home',t:'1万人の古参兵をつれて、マケドニアへ帰った。'},
@@ -2715,6 +2745,7 @@ const EVENTS=[
  {id:'buce',ch:0,y:'紀元前344年ごろ',n:'ブケファラス',img:'horse',t:'だれも乗りこなせなかった黒い馬を、12歳ほどのアレクサンドロスが乗りこなした。'},
  {id:'aris',ch:0,y:'紀元前343年ごろ',n:'アリストテレスに学ぶ',img:'mieza',t:'ミエザの森の学校で、仲間たちとともに学んだ。'},
  {id:'mieza2',ch:0,y:'紀元前343年ごろ',n:'ミエザの仲間たち',img:'mieza',t:'ヘファイスティオンやプトレマイオスたち、のちに遠征を支える若者たちがともに学んだ。'},
+ {id:'eumenes0',ch:0,y:'紀元前342年ごろ',n:'書記エウメネス',img:'map:cardia0',t:'フィリッポスが、カルディアの少年エウメネスを見いだし、書記にしたといわれる。'},
  {id:'demos',ch:1,y:'紀元前338年',n:'デモステネスのうったえ',img:'polis:assembly',t:'アテネの弁論家デモステネスが、フィリッポスに立ち向かおうとうったえた。'},
  {id:'ally',ch:1,y:'紀元前338年',n:'アテネとテーベが手を結ぶ',img:'map:chaer2',t:'長く争ってきた2つのポリスが手を結び、カイロネイアでマケドニア軍と向かい合った。'},
  {id:'chaer',ch:1,y:'紀元前338年',n:'カイロネイアの戦い',img:'chaer:charge',b:1,t:'フィリッポスが退くふりでアテネ軍をさそい出し、アレクサンドロスの騎兵がテーベの神聖隊をやぶった。'},
@@ -2822,9 +2853,11 @@ const EVENTS=[
  {id:'hydab',ch:15,y:'紀元前326年 夏',n:'ヒュダスペス川の戦い',img:'hydas:fight',b:1,t:'矢と槍で傷ついた象があばれ出し、ポロスの軍はくずれた。'},
  {id:'porusm',ch:15,y:'紀元前326年 夏',n:'王としてあつかう',img:'hydas:porus',t:'「王としてあつかってほしい」と答えたポロスに、国を返した。'},
  {id:'buce',ch:15,y:'紀元前326年 夏',n:'ブケファラスの死',img:'hydas:buce',t:'少年の日から共に戦った愛馬が死んだ。その名をとって町「ブケファラ」をつくった。'},
+ {id:'sangala',ch:16,y:'紀元前326年 夏',n:'サンガラの町々',img:'map:hyph16',t:'書記のエウメネスが騎兵300をひきいて、近くの町々に降伏をすすめに行った。'},
  {id:'refuse',ch:16,y:'紀元前326年 夏',n:'もう進まない',img:'hyph',t:'ヒュファシス川で、兵たちはこれ以上進むことをこばんだ。'},
  {id:'altars',ch:16,y:'紀元前326年 夏',n:'12の祭壇',img:'hyph:altar',t:'引き返すことを決め、ここまで来たしるしに12の祭壇をきずいた。'},
  {id:'fleet',ch:16,y:'紀元前326年 秋',n:'川をくだる船隊',img:'map:fleet16',t:'たくさんの船をつくり、ネアルコスに船隊をまかせて川をくだった。'},
+ {id:'tentfire',ch:16,y:'紀元前326年 秋',n:'エウメネスのテント',img:'etent:fire',t:'船の費用を出しおしみしたエウメネスのテントに火がつけられ、とけた金銀が出てきたといわれる。'},
  {id:'coenusd',ch:16,y:'紀元前326年 秋',n:'コイノスの死',img:'hyph:speech',t:'兵たちの思いを王に伝えたコイノスが、病気で死んだ。'},
  {id:'malliB',ch:16,y:'紀元前325年',n:'マッロイ人の町の戦い',img:'malli:inside',b:1,t:'城壁の内側にとびおり、胸に矢を受けた。ペウケスタスが聖なる盾で守った。'},
  {id:'alive',ch:16,y:'紀元前325年',n:'王は生きていた',img:'malli:ship',t:'船の上から手をふって、生きていることを兵たちに見せた。'},
@@ -2837,13 +2870,14 @@ const EVENTS=[
  {id:'carm',ch:17,y:'紀元前325年 冬',n:'カルマニアで合流',img:'map:carm17',t:'北の道を来たクラテロスの軍と合流した。'},
  {id:'nearchusR',ch:17,y:'紀元前325年 冬',n:'ネアルコスとの再会',img:'carm',t:'海の旅を終えたネアルコスと再会した。「船隊の無事は、アジアを手に入れたことよりうれしい」。'},
  {id:'cyrus',ch:17,y:'紀元前324年 春',n:'キュロス大王の墓',img:'cyrus',t:'パサルガダエで、あらされたキュロス大王の墓を直させた。'},
- {id:'wed',ch:18,y:'紀元前324年 春',n:'スーサの結婚式',img:'wed',t:'アレクサンドロスはスタテイラと、将軍たち80人あまりもペルシアの娘たちと結婚した。'},
- {id:'debt',ch:18,y:'紀元前324年 春',n:'兵の借金を払う',img:'wed:debt',t:'名前を聞かずに、証文を持ってきた兵の借金を払った。'},
- {id:'epig',ch:18,y:'紀元前324年 春',n:'後継ぎたち',img:'wed:epig',t:'マケドニア風の戦い方を学んだペルシアの若者3万人がやってきた。'},
+ {id:'swedd',ch:18,y:'紀元前324年 春',n:'スーサの結婚式',img:'swed',t:'アレクサンドロスはスタテイラと、将軍たち80人あまりもペルシアの娘たちと結婚した。'},
+ {id:'debt',ch:18,y:'紀元前324年 春',n:'兵の借金を払う',img:'swed:debt',t:'名前を聞かずに、証文を持ってきた兵の借金を払った。'},
+ {id:'epig',ch:18,y:'紀元前324年 春',n:'後継ぎたち',img:'swed:epig',t:'マケドニア風の戦い方を学んだペルシアの若者3万人がやってきた。'},
  {id:'opis',ch:18,y:'紀元前324年 夏',n:'オピスの騒ぎ',img:'opis:angry',t:'故郷に帰す話をきっかけに、兵たちが王に反発した。'},
  {id:'recon',ch:18,y:'紀元前324年 夏',n:'仲直り',img:'opis:tears',t:'兵たちは武器をおいて泣いてたのみ、王は「みんな親せきだ」と答えた。'},
  {id:'home',ch:18,y:'紀元前324年 夏',n:'古参兵の帰国',img:'map:opis18',t:'1万人の古参兵が、クラテロスにつれられてマケドニアへ帰った。'},
  {id:'hephD',ch:18,y:'紀元前324年 秋',n:'ヘファイスティオンの死',img:'heph',t:'エクバタナで、親友ヘファイスティオンが亡くなった。'},
+ {id:'eumQ',ch:18,y:'紀元前324年 秋',n:'エウメネスとヘファイスティオン',img:'heph',t:'仲の悪かったエウメネスは、うたがわれるのをおそれ、葬儀に進んでお金を出したといわれる。'},
  {id:'kossB',ch:18,y:'紀元前324年 冬',n:'冬の山の戦い',img:'koss',b:1,t:'冬の山で、かくれたコッサイオイ人の村を攻めた。'},
  {id:'kossS',ch:18,y:'紀元前323年 春',n:'コッサイオイ人の降参',img:'koss:surr',t:'40日ほどで、コッサイオイ人はすべて降参した。'}
 ];
@@ -3206,6 +3240,29 @@ WORKS.helmet=async function(){
   const v=await wkWait('.opt');if(v==='ok')break;wkFx('だめだ…',false);wkSet(`${D()}<p class="ng">${NG[v]}</p><button class="wkgo" data-v="1">考え直す</button>`);await wkWait('button');}
  wkFx('よし！',true);show('gedro','helmet');
  wkSet(`${D()}<b class="t">「みんなと同じに、がまんする」</b><p>王が水を飲まずにすてたのを見て、兵たちは、まるで自分が水を飲んだように元気が出た。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');
+ W.classList.remove('on');
+};
+WORKS.tentfire=async function(){
+ const W=$('#wk');W.classList.add('on');const D=t=>`<div class="wkday">ヒュダスペス川${t?'　'+t:''}</div>`;
+ const BG=i=>`<svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#cfe0ea"/><rect y="46" width="100" height="24" fill="#8a9a5a"/><path d="M34 48 L50 22 L66 48Z" fill="#efe4c8"/>${i}</svg>`;
+ const O1=[{k:'spy',n:'家来に、こっそりテントの中を調べさせた',svg:BG('<circle cx="72" cy="40" r="4" fill="#e2b48c"/><rect x="69" y="44" width="6" height="8" fill="#a8231d"/><circle cx="66" cy="38" r="3" fill="none" stroke="#333"/>')},
+  {k:'ask',n:'ほかの仲間に、エウメネスの財産を聞いて回った',svg:BG('<circle cx="20" cy="38" r="4" fill="#e2b48c"/><circle cx="82" cy="38" r="4" fill="#e2b48c"/><path d="M26 34 q6 -6 12 0" stroke="#555" fill="none"/>')},
+  {k:'ok',n:'テントに火をつけさせた',svg:BG('<path d="M42 48 q4 -14 8 -4 q4 -14 8 4z" fill="#ff8a2a"/><path d="M46 48 q3 -8 6 -2 q3 -6 4 2z" fill="#ffd25a"/>')}];
+ const N1={spy:'そうではなかったらしい。王は、もっと思い切ったことをした。',ask:'そうではなかったらしい。王は、エウメネスが自分からお金を運び出すようにしむけた。'};
+ for(;;){wkSet(`${D()}<b class="t">王は、どうやってためした？</b><p>「300タラントンしか出せません」と答えたエウメネス。本当にお金がないのか、王はためしてみることにした。どうしたといわれる？</p><div class="opts">${O1.map(o=>`<button class="opt" data-v="${o.k}">${o.svg}${o.n}</button>`).join('')}</div>`);
+  const v=await wkWait('.opt');if(v==='ok')break;wkFx('ちがうみたい…',false);wkSet(`${D()}<p class="ng">${N1[v]}</p><button class="wkgo" data-v="1">考え直す</button>`);await wkWait('button');}
+ wkFx('そのとおり！',true);show('etent','fire');
+ wkSet(`${D()}<b class="t">テントが燃えた！</b><p>王は、エウメネスがあわててお金を運び出すと思ったのだ。ところが火はあっというまに広がり、テントは焼けおちた。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');
+ show('etent','gold');
+ const B2=i=>`<svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#d8d0c0"/><rect x="20" y="20" width="60" height="36" fill="#efe4c0" stroke="#7a5a3a"/>${i}</svg>`;
+ const O2=[{k:'mem',n:'覚えていることを思い出して、書き直す',svg:B2('<path d="M28 30h40M28 38h30M28 46h36" stroke="#999" stroke-dasharray="3 3"/>')},
+  {k:'give',n:'しかたがないので、あきらめる',svg:B2('<path d="M30 26 L70 50 M70 26 L30 50" stroke="#c83a3a" stroke-width="3"/>')},
+  {k:'ok',n:'各地の総督や将軍に、書類の写しを送り直させる',svg:B2('<path d="M28 30h40M28 38h40M28 46h40" stroke="#5a4a3a"/><path d="M84 30 l10 -6 M84 40 h12 M84 50 l10 6" stroke="#3b8cff" stroke-width="2"/>')}];
+ const N2={mem:'何年分もの手紙や記録を、思い出して書くのはむりだ。',give:'書類がなければ、広い国をおさめる仕事が止まってしまう。'};
+ for(;;){wkSet(`${D('焼けあと')}<b class="t">燃えた書類をどうする？</b><p>焼けあとからは、1000タラントンをこえる金銀が、とけて出てきた。けれども火事で、王の手紙や記録の書類も燃えてしまった。どうする？</p><div class="opts">${O2.map(o=>`<button class="opt" data-v="${o.k}">${o.svg}${o.n}</button>`).join('')}</div>`);
+  const v=await wkWait('.opt');if(v==='ok')break;wkFx('だめだ…',false);wkSet(`${D('焼けあと')}<p class="ng">${N2[v]}</p><button class="wkgo" data-v="1">考え直す</button>`);await wkWait('button');}
+ wkFx('よし！',true);
+ wkSet(`${D('焼けあと')}<b class="t">書類は集め直された</b><p>アレクサンドロスは、各地の総督や将軍に書類の写しを送らせた。そして、エウメネスの金には手をつけなかったという。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');
  W.classList.remove('on');
 };
 WORKS.debt=async function(){
