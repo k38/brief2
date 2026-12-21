@@ -3781,7 +3781,7 @@ let U=[],F={},S={phase:'x',mode:'idle'},lastPoke=Date.now();
 const unitAt=(x,y)=>U.find(u=>!u.gone&&u.x===x&&u.y===y);
 const hidE=o=>!!(o&&o.lurk&&!o.seen&&!o.gone);
 const foes=u=>U.filter(o=>!o.gone&&o.side!==u.side&&!(u.side==='e'&&hidCliff(o))&&!(u.side==='r'&&hidE(o)));
-function spotL(){if(!BD||!BD.lurk)return;for(const e of U)if(hidE(e)&&U.some(r=>r.side==='r'&&!r.gone&&Math.abs(r.x-e.x)+Math.abs(r.y-e.y)<=(r.scout?3:2))){e.seen=true;pop(e,'見つけた！','s');}}
+function spotL(){if(!BD||!BD.lurk)return;for(const e of U)if(hidE(e)&&U.some(r=>r.side==='r'&&!r.gone&&Math.abs(r.x-e.x)+Math.abs(r.y-e.y)<=(r.scout?3:2))){e.seen=true;pop(e,'見つけた！','s');if(S.phase==='p'&&S.sel)S.noUndo=true;}}
 const alive=g=>U.filter(u=>!u.gone&&u.kind===g);
 let BT=null;
 let STK={},TILES=[];
@@ -3967,7 +3967,7 @@ function panel(){
  if(S.phase==='e')h='<div class="pm">敵が動いている…</div>';
  else if(S.phase!=='p')h='';
  else if(S.mode==='act'){const u=S.sel,adj=foes(u).some(e=>md(e,u)===1),pr=u.pila>0&&foes(u).some(e=>BD.kama&&!u.sling?md(e,u)===1&&e.shield:md(e,u)<=(u.rng||2));
-  h=info(u)+`<div class="ab">${adj?'<button data-a="atk">攻撃</button>':''}${pr?`<button data-a="pila" class="go2">${u.cata?'石を飛ばす':u.sling?'投石と矢':BD.kama?'鎌で綱を切る':'ピルム'}（残り${u.pila}）</button>`:''}${BD.rally&&u.id==='cae'&&!F.rallied&&U.some(o=>o.side==='r'&&!o.gone&&o!==u&&md(o,u)===1)?`<button data-a="rally" class="go2">${BD.rallyLabel||'名を呼んで励ます'}</button>`:''}${BD.sally&&u.id==='cae'&&!F.sallied?'<button data-a="sally" class="go2">門を開いて打って出る</button>':''}${BD.feint&&u.id===(BD.feintBy||'cae')&&!F.feinted?'<button data-a="feint" class="go2">退くふりをする</button>':''}${BD.stakes&&adjStk(u).length?'<button data-a="stake" class="go2">'+(BD.stakeN||'杭を抜く')+'</button>':''}<button data-a="wait">待機</button><button data-a="undo">もどる</button></div>`;}
+  h=info(u)+`<div class="ab">${adj?'<button data-a="atk">攻撃</button>':''}${pr?`<button data-a="pila" class="go2">${u.cata?'石を飛ばす':u.sling?'投石と矢':BD.kama?'鎌で綱を切る':'ピルム'}（残り${u.pila}）</button>`:''}${BD.rally&&u.id==='cae'&&!F.rallied&&U.some(o=>o.side==='r'&&!o.gone&&o!==u&&md(o,u)===1)?`<button data-a="rally" class="go2">${BD.rallyLabel||'名を呼んで励ます'}</button>`:''}${BD.sally&&u.id==='cae'&&!F.sallied?'<button data-a="sally" class="go2">門を開いて打って出る</button>':''}${BD.feint&&u.id===(BD.feintBy||'cae')&&!F.feinted?'<button data-a="feint" class="go2">退くふりをする</button>':''}${BD.stakes&&adjStk(u).length?'<button data-a="stake" class="go2">'+(BD.stakeN||'杭を抜く')+'</button>':''}<button data-a="wait">待機</button>${S.noUndo?'':'<button data-a="undo">もどる</button>'}</div>`;}
  else if(S.mode==='tgt')h=(S.tgt?fc(S.sel,S.tgt,S.act):info(S.sel)+'<div class="pm">ねらう敵をタップ</div>')+`<div class="ab">${S.tgt?'<button data-a="ok">決定</button>':''}<button data-a="back">もどる</button></div>`;
  else if(S.mode==='sel')h=info(S.sel)+'<div class="ab"><button data-a="cancel">えらび直す</button></div>';
  else if(S.look)h=S.look.u?info(S.look.u):`<div class="ti"><b>${tr(S.look.x,S.look.y).n}</b><span>${TX[MAP[S.look.y][S.look.x]]}</span></div>`;
@@ -4039,10 +4039,11 @@ async function moveU(u,x,y,R){
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
 cv.addEventListener('click',e=>{
  if(!curName.startsWith('battle')||!BT)return;const r=cv.getBoundingClientRect();ptr.x=(e.clientX-r.left)/r.width*2-1;ptr.y=-(e.clientY-r.top)/r.height*2+1;ray.setFromCamera(ptr,cam);
- const objs=[...BT.tiles,...U.filter(u=>!u.gone&&u.obj).map(u=>u.obj)];const cs=[],seen=new Set();
- for(const q of ray.intersectObjects(objs,true)){if(q.object.userData.noPick)continue;let o=q.object;while(o&&!o.userData.tile&&!o.userData.unit)o=o.parent;if(!o)continue;const xy=o.userData.unit?[o.userData.unit.x,o.userData.unit.y]:o.userData.tile,k=key(...xy);if(!seen.has(k)){seen.add(k);cs.push(xy);}}
+ const objs=[...BT.tiles,...U.filter(u=>!u.gone&&u.obj&&!hidE(u)).map(u=>u.obj)];const cs=[],seen=new Set();let first=null;
+ for(const q of ray.intersectObjects(objs,true)){if(q.object.userData.noPick)continue;let o=q.object;while(o&&!o.userData.tile&&!o.userData.unit)o=o.parent;if(!o)continue;if(!first){first=o;first.hy=o.userData.unit?q.point.y-o.position.y:9;}const xy=o.userData.unit?[o.userData.unit.x,o.userData.unit.y]:o.userData.tile,k=key(...xy);if(!seen.has(k)){seen.add(k);cs.push(xy);}}
  if(!cs.length)return;const ok=([x,y])=>{const u=unitAt(x,y);if(S.mode==='sel')return S.R&&S.R.has(key(x,y));if(S.mode==='act')return !!(u&&u.side==='e'&&md(u,S.sel)===1);if(S.mode==='tgt')return !!(u&&S.targets&&S.targets.includes(u));return !!(u&&u.side==='r'&&!u.done);};
  const own=([x,y])=>S.mode==='sel'&&S.sel&&x===S.sel.x&&y===S.sel.y;
+ if(S.mode==='sel'&&S.sel&&first&&first.userData.unit===S.sel&&first.hy<.42){onTile(S.sel.x,S.sel.y);return;}
  onTile(...(cs.find(c=>ok(c)&&!own(c))||cs.find(ok)||cs[0]));
 });
 function poke(){lastPoke=Date.now();if(S.hint){const u=U.find(v=>v.id===S.hint);S.hint=null;if(u)paint(u);}}
@@ -4059,7 +4060,7 @@ async function onTile(x,y){
   if(u&&S.targets.includes(u)){if(S.tgt===u){await doAttack();return;}S.tgt=u;render();}
   return;
  }
- if(u&&u.side==='r'&&!u.done){S.mode='sel';S.sel=u;S.R=reach(u);S.marks=marks(u);S.look=null;S.danger=null;}
+ if(u&&u.side==='r'&&!u.done){S.noUndo=false;S.mode='sel';S.sel=u;S.R=reach(u);S.marks=marks(u);S.look=null;S.danger=null;}
  else{S.look={u,x,y};S.danger=u&&u.side==='e'?reach(u):null;}
  render();
 }
