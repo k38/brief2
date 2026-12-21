@@ -625,6 +625,7 @@ const dash=(pts)=>route(pts,wht,.03);
  R.pgate=grp(route([[48.25,32.15],[49.4,31.6],[50.6,31.0],[51.65,30.45]],ym),route([[51.75,30.4],[52.3,30.15],[52.85,29.95]],ym));[[51.7,30.42],[52.89,29.93]].forEach(([lo,la],i)=>{const r=hring(lo,la,i?'#ffd25a':'#ff5a3a',.4);r.userData.at=i+1;R.pgate.add(r);});R.pgate.userData.seq=1;
  R.darius12=grp(route([[52.89,29.93],[51.5,31.5],[49.8,33.3],[48.6,34.7]],ym),route([[48.6,34.85],[50.3,35.3],[52.0,35.5],[53.6,35.9],[54.2,36.15]],ym),route([[48.7,35.0],[50.6,35.5],[52.4,35.7],[54.0,36.1],[55.0,36.3]],red,.03));[[48.5,34.8],[54.3,36.2]].forEach(([lo,la],i)=>{const r=hring(lo,la,'#ffd25a',.45);r.userData.at=i+1;R.darius12.add(r);});R.darius12.userData.seq=1;
  R.east13=grp(route([[54.3,36.2],[56.4,36.5],[58.6,36.4],[60.6,35.3],[62.1,34.45]],ym),route([[62.15,34.3],[62.25,33.4],[62.12,32.5]],ym),route([[62.2,32.35],[63.6,31.9],[65.55,31.62]],ym));[[62.2,34.35],[62.1,32.4],[65.7,31.6]].forEach(([lo,la],i)=>{const r=hring(lo,la,i===1?'#ff5a3a':'#ffd25a',.45);r.userData.at=i+1;R.east13.add(r);});R.east13.userData.seq=1;
+ R.parm13=grp(route([[62.0,32.55],[59.0,32.9],[55.6,33.3],[52.0,34.0],[48.65,34.75]],red));{const r0=hring(62.1,32.4,'#ffd25a',.45);r0.userData.at=0;R.parm13.add(r0);const r=hring(48.5,34.8,'#ff5a3a',.5);r.userData.at=1;R.parm13.add(r);}R.parm13.userData.seq=1;
  R.hindu13=grp(route([[65.7,31.65],[66.8,32.6],[68.0,33.6],[69.1,34.4]],ym),route([[69.15,34.6],[68.8,35.2],[68.2,35.8],[67.5,36.4],[67.0,36.7]],ym));[[69.2,34.5],[66.9,36.76]].forEach(([lo,la],i)=>{const r=hring(lo,la,'#ffd25a',.45);r.userData.at=i+1;R.hindu13.add(r);});R.hindu13.userData.seq=1;
  R.oxus13=grp(route([[66.9,36.8],[67.1,37.1],[67.25,37.3]],ym),route([[67.2,37.4],[66.9,38.2],[66.95,39.0],[66.97,39.55]],ym),route([[67.1,39.7],[68.0,39.9],[68.9,40.15],[69.5,40.27]],ym));[[67.25,37.3],[66.97,39.65],[69.6,40.28]].forEach(([lo,la],i)=>{const r=hring(lo,la,i===2?'#ff5a3a':'#ffd25a',.4);r.userData.at=i+1;R.oxus13.add(r);});R.oxus13.userData.seq=1;
  R.spit13=grp(route([[68.3,40.9],[67.7,40.3],[67.1,39.75]],red));{const r=hring(66.97,39.65,'#ff5a3a',.45);r.userData.at=1;R.spit13.add(r);}R.spit13.userData.seq=1;
@@ -655,14 +656,14 @@ const dash=(pts)=>route(pts,wht,.03);
   L('テュロス',35.2,33.27,'',.25,'tigris|tigris1'),L('メンフィス',31.25,29.85,'',.22,'tigris1'),L('エジプト',30.8,28.4,'big',.35,'tigris1'),L('タプサコス',38.3,35.9,'',.22,'tigris1'),L('タプサコス',38.3,35.9,'',.25,'tigris'),L('ユーフラテス川',39.6,35.0,'',.22,'tigris'),L('ティグリス川',42.2,35.7,'',.22,'tigris'),L('ガウガメラ',43.45,36.36,'hl',.3,'tigris|babylon'),L('バビロン',44.42,32.54,'hl',.3,'tigris|babylon'),L('アルベラ',44.6,36.05,'',.22,'babylon'),L('エクバタナ',48.5,34.8,'',.25,'babylon'),L('スーサ',48.25,32.19,'',.25,'babylon'),L('（ダレイオス）',46.5,35.9,'',.2,'babylon'),
   L('バビロン',44.42,32.54,'hl',.25,'susa'),L('スーサ',48.25,32.19,'hl',.25,'susa|pgate'),L('ペルシアの門',51.7,30.42,'hl',.22,'pgate'),L('ペルセポリス',52.89,29.93,'hl',.25,'pgate|darius12'),L('ザグロス山脈',50.0,32.6,'',.22,'pgate'),
   L('エクバタナ',48.5,34.8,'hl',.3,'darius12'),L('カスピの門',52.0,35.5,'',.25,'darius12'),L('ダレイオスの最期',54.3,36.2,'hl',.25,'darius12'),L('カスピ海',51.0,38.5,'sea',.2,'darius12'),
-  L('ダレイオスの最期',55.2,36.2,'',.22,'east13'),L('カスピ海',51.5,38.8,'sea',.2,'east13'),L('ヘラート',62.2,34.35,'',.25,'east13'),L('フラダ',62.1,32.4,'hl',.25,'east13'),L('カンダハル',65.7,31.6,'hl',.25,'east13|hindu13'),
+  L('ダレイオスの最期',55.2,36.2,'',.22,'east13'),L('エクバタナ',48.5,34.8,'hl',.3,'parm13'),L('フラダ',62.1,32.4,'hl',.3,'parm13'),L('カスピ海',51.0,38.6,'sea',.22,'parm13'),L('パルメニオンへの使い',55.4,32.6,'',.24,'parm13'),L('カスピ海',51.5,38.8,'sea',.2,'east13'),L('ヘラート',62.2,34.35,'',.25,'east13'),L('フラダ',62.1,32.4,'hl',.25,'east13'),L('カンダハル',65.7,31.6,'hl',.25,'east13|hindu13'),
   L('カーブル',69.2,34.5,'',.25,'hindu13'),L('ヒンドゥークシュ山脈',68.3,35.4,'',.3,'hindu13'),L('バクトラ',66.9,36.76,'hl',.25,'hindu13|oxus13'),L('バクトリア',65.4,36.0,'big',.35,'hindu13'),
   L('オクソス川',66.2,37.6,'',.22,'oxus13'),L('ソグディアナ',65.5,38.6,'big',.35,'oxus13'),L('マラカンダ',66.97,39.65,'hl',.25,'oxus13|spit13'),L('ヤクサルテス川',68.2,41.1,'',.22,'oxus13|spit13'),L('はてのアレクサンドリア',69.6,40.28,'hl',.22,'oxus13|spit13'),L('スピタメネス',66.4,40.5,'',.22,'spit13'),
   L('バクトラ',66.9,36.76,'hl',.22,'sog14|india14'),L('マラカンダ',66.97,39.65,'hl',.22,'sog14|rock14'),L('ソグディアナ',66.0,38.3,'big',.3,'sog14'),L('ガバイ',65.3,38.9,'',.22,'sog14'),
   L('ソグディアナの岩山',67.5,38.4,'hl',.22,'rock14'),
   L('カーブル',69.2,34.5,'',.25,'india14'),L('ヒンドゥークシュ山脈',67.4,35.5,'',.26,'india14'),L('インダス川',72.4,33.2,'',.25,'india14'),L('インド',72.9,31.6,'big',.4,'india14')
  ];
- const CAM={base:cm(30,37,20,11),aegean:cm(23.6,38.9,11,6),persia:cm(47,33.5,34,9),xerxes:cm(25.6,39.0,8.5,5.5),maced:cm(23.0,39.4,7,4.6),chaer:cm(22.8,39.4,5.5,3.8),chaer2:cm(23.1,38.4,3.2,2.4),corinth:cm(23.0,38.2,4.5,3),asia:cm(26.5,39.6,10,6.5),hell:cm(24.8,40.4,6,4),troy:cm(26.5,40.1,2.6,1.8),gran:cm(27.2,39.6,4.5,3),shields:cm(25.6,38.9,7,4.6),ionia:cm(27.5,38.6,5,3.4),news:cm(22.6,39.5,7.5,4.6),revolt:cm(22.3,39.8,8,5),tempe:cm(22.4,40.2,3.6,2.6),corinth2:cm(22.8,38.9,5.5,3.8),sparta:cm(22.6,37.6,4.5,3),north:cm(23.6,42.3,8.5,5.4),rumor:cm(22.2,39.5,7,4.6),march:cm(22.2,39.5,7,4.6),antip:cm(23.2,39.2,8,5),fin:cm(40,34,8,5),ephesus:cm(27.6,38.0,3.4,2.4),lade:cm(27.15,37.5,2.6,1.9),caria:cm(27.6,37.35,3.2,2.2),memsea:cm(24.8,38.2,7.5,5),gorda:cm(29.7,38.5,12,7),gordp:cm(29.7,38.5,12,7),tarsus:cm(33.9,38.5,7.5,4.8),darius7:cm(40.7,34.8,19,10),issus1:cm(35.95,36.72,3.9,2.4),issus2:cm(35.95,36.72,3.9,2.4),phoen:cm(36.4,35.1,9,5.4),tyre:cm(35.7,34.9,5.8,3.8),fleet:cm(34.6,34.1,6,4),gaza:cm(33.8,32.2,6.5,4.2),egypt:cm(32.2,30.3,7,4.4),alexa:cm(30.5,30.5,4.4,3),siwa:cm(27.2,30.1,9,5.6),darius10:cm(48,33.2,20,11),tigris1:cm(34.8,32.8,17,9.5),susa:cm(46.3,32.4,12,7),pgate:cm(50.6,31.2,13,7.5),darius12:cm(51.6,33.2,19,10.5),tigris:cm(40.5,35.0,20,10.5),babylon:cm(45.7,34.3,12,7),east13:cm(59.8,33.8,30,14),hindu13:cm(67.6,34.1,17,9.5),oxus13:cm(67.8,38.6,19,10.5),spit13:cm(67.9,40.0,12,7),sog14:cm(66.3,38.3,15,8.5),rock14:cm(67.2,38.9,10,6),india14:cm(69.6,35.6,24,12.5)};
+ const CAM={base:cm(30,37,20,11),aegean:cm(23.6,38.9,11,6),persia:cm(47,33.5,34,9),xerxes:cm(25.6,39.0,8.5,5.5),maced:cm(23.0,39.4,7,4.6),chaer:cm(22.8,39.4,5.5,3.8),chaer2:cm(23.1,38.4,3.2,2.4),corinth:cm(23.0,38.2,4.5,3),asia:cm(26.5,39.6,10,6.5),hell:cm(24.8,40.4,6,4),troy:cm(26.5,40.1,2.6,1.8),gran:cm(27.2,39.6,4.5,3),shields:cm(25.6,38.9,7,4.6),ionia:cm(27.5,38.6,5,3.4),news:cm(22.6,39.5,7.5,4.6),revolt:cm(22.3,39.8,8,5),tempe:cm(22.4,40.2,3.6,2.6),corinth2:cm(22.8,38.9,5.5,3.8),sparta:cm(22.6,37.6,4.5,3),north:cm(23.6,42.3,8.5,5.4),rumor:cm(22.2,39.5,7,4.6),march:cm(22.2,39.5,7,4.6),antip:cm(23.2,39.2,8,5),fin:cm(40,34,8,5),ephesus:cm(27.6,38.0,3.4,2.4),lade:cm(27.15,37.5,2.6,1.9),caria:cm(27.6,37.35,3.2,2.2),memsea:cm(24.8,38.2,7.5,5),gorda:cm(29.7,38.5,12,7),gordp:cm(29.7,38.5,12,7),tarsus:cm(33.9,38.5,7.5,4.8),darius7:cm(40.7,34.8,19,10),issus1:cm(35.95,36.72,3.9,2.4),issus2:cm(35.95,36.72,3.9,2.4),phoen:cm(36.4,35.1,9,5.4),tyre:cm(35.7,34.9,5.8,3.8),fleet:cm(34.6,34.1,6,4),gaza:cm(33.8,32.2,6.5,4.2),egypt:cm(32.2,30.3,7,4.4),alexa:cm(30.5,30.5,4.4,3),siwa:cm(27.2,30.1,9,5.6),darius10:cm(48,33.2,20,11),tigris1:cm(34.8,32.8,17,9.5),susa:cm(46.3,32.4,12,7),pgate:cm(50.6,31.2,13,7.5),darius12:cm(51.6,33.2,19,10.5),tigris:cm(40.5,35.0,20,10.5),babylon:cm(45.7,34.3,12,7),east13:cm(59.8,33.8,30,14),parm13:cm(55.4,34.6,40,13),hindu13:cm(67.6,34.1,17,9.5),oxus13:cm(67.8,38.6,19,10.5),spit13:cm(67.9,40.0,12,7),sog14:cm(66.3,38.3,15,8.5),rock14:cm(67.2,38.9,10,6),india14:cm(69.6,35.6,24,12.5)};
  const clouds=new THREE.Group(),cbank=[new THREE.Group(),new THREE.Group()],cmat=new THREE.MeshPhongMaterial({color:'#dde4ee',emissive:'#141c2a',shininess:0,transparent:true,opacity:1,flatShading:true});
  {const cg=new THREE.IcosahedronGeometry(1,1);for(let b=0;b<2;b++)for(let i=0;i<80;i++){const c=new THREE.Group(),n=5+Math.floor(rnd()*5);for(let j=0;j<n;j++){const m=new THREE.Mesh(cg,cmat);const r=rr(.5,1.1);m.scale.set(r*rr(1,1.4),r*rr(.6,.9),r);m.position.set(rr(-1.4,1.4),rr(0,.5)-Math.abs(m.position.x)*.2,rr(-.9,.9));c.add(m);}c.position.set(b?rr(-.6,9):rr(-9,.6),rr(-1.5,1.5),rr(-12,12));c.scale.setScalar(rr(1.2,1.9));c.rotation.y=rr(0,6);cbank[b].add(c);}}
  clouds.add(...cbank);clouds.visible=false;g.add(clouds);
@@ -1568,7 +1569,7 @@ function scRock(){seed=721;const g=new THREE.Group();
  const rc=M('#7a7880'),rc2=M('#6a6870'),sn=M('#eef2f6');
  g.add(mesh(box(9,6.4,7),rc,0,3.2,-6));g.add(mesh(box(7.4,1.2,6),rc2,-.4,6.9,-6.3));
  {const a=mesh(box(3.4,4.6,5),rc2,-5.4,2.3,-5.6);a.rotation.y=.35;g.add(a);const b=mesh(box(3.4,5.2,5),rc2,5.4,2.6,-5.8);b.rotation.y=-.3;g.add(b);}
- for(let i=0;i<18;i++)g.add(mesh(box(rr(.5,1.6),.08,.22),sn,rr(-4.2,4.2),rr(.8,6.2),-2.44,false));for(let i=0;i<14;i++)g.add(mesh(box(rr(.3,.9),rr(1.5,4.5),.12),i%2?M('#6a6870'):M('#86848c'),rr(-4.3,4.3),rr(1.2,4.5),-2.47,false));
+ for(let i=0;i<14;i++)g.add(mesh(box(rr(.3,.9),rr(1.5,4.5),.12),i%2?M('#6a6870'):M('#86848c'),rr(-4.3,4.3),rr(1.2,4.5),-2.47+i*.006,false));for(let i=0;i<18;i++)g.add(mesh(box(rr(.5,1.6),.08,.22),sn,rr(-4.2,4.2),rr(.8,6.2),-2.36+i*.005,false));
  g.add(mesh(box(7.6,.12,6.2),sn,-.4,7.56,-6.3,false));
  const wl=M('#a89a80');g.add(mesh(box(5.6,.6,.3),wl,.4,7.9,-3.6));for(const x of [-2.4,.4,3.2])g.add(mesh(box(.6,1.0,.6),wl,x,8.1,-3.6));
  for(let i=0;i<8;i++)g.add(mesh(box(.7,.1,.8),M('#b8b0a0'),3.7-(i%2)*.5,.4+i*.9,-2.1,false));
@@ -2098,7 +2099,7 @@ const CH13=[
  {bg:'phrada',tag:['紀元前330年 秋','フラダ'],ev:'philotas',pp:['philotas'],t:'フラダという町で、王の命をねらう計画が見つかった。パルメニオンの息子で、仲間の騎兵をひきいるフィロタスは、その話を聞いていながら、王に知らせなかった。'},
  {bg:'phrada',sp:'philotas',t:'ただのうわさ話だと思ったのです。王をうらぎるつもりなど、ありませんでした。'},
  {bg:'phrada',t:'マケドニアの兵たちが集まってフィロタスをさばき、フィロタスは死刑になった。'},
- {bg:'map:east13',ev:'parm',pp:['parmenion'],t:'さらに、遠いエクバタナにいた父パルメニオンのもとへも使いが送られ、パルメニオンは殺された。父王フィリッポスのころから戦ってきた、いちばん古い将だった。'},
+ {bg:'map:parm13',ev:'parm',pp:['parmenion'],t:'さらに、遠いエクバタナにいた父パルメニオンのもとへも使いが送られ、パルメニオンは殺された。父王フィリッポスのころから戦ってきた、いちばん古い将だった。'},
  {bg:'map:hindu13',tag:['紀元前329年 春','ヒンドゥークシュ山脈'],t:'春、軍は北へ向きを変え、雪ののこるヒンドゥークシュ山脈をこえた。'},
  {bg:'hindu',ev:'hindu',t:'山の上は寒く、食べ物も足りなかった。兵たちは、荷物を運ぶ動物を食べて、飢えをしのいだ。'},
  {bg:'map:oxus13',tag:['紀元前329年 春','バクトラ'],t:'山をおりると、バクトリアの町バクトラ。ベッソスは戦わずに、北のオクソス川の向こうへにげていた。'},
@@ -2113,7 +2114,7 @@ const CH13=[
  {bg:'jaxa:base',sp:'scythians',t:'川をこえてみろ！ 草原の民と、町にこもる者とのちがいを見せてやる！'},
  {bg:'jaxa:base',pp:['aristander'],t:'アリスタンドロスがうらなうと、「わるいしるしが出た」という。けれどもアレクサンドロスは、川をわたると決めた。'},
  {bg:'jaxa:base',sp:'alex',t:'スキタイにばかにされたまま引き下がっては、ここまで来た意味がない。'},
- {bg:'jaxa:cata',work:'cata'},
+ {bg:'jaxa:base',work:'cata'},
  {bg:'jaxa:cata',ev:'cata',t:'投石機から、石や大きな矢が川をこえて飛んでいった。スキタイの騎兵は岸から下がり、そのすきに、いかだが川へおし出された。'}
 ];
 const B13=[
@@ -2405,7 +2406,7 @@ const EVENTS=[
  {id:'fire',ch:12,y:'紀元前330年 春',n:'宮殿が焼ける',img:'persep:fire',t:'アテネが焼かれた仕返しとも、宴会のさわぎとも言われる。いまも焼けた柱がのこる。'},
  {id:'dend',ch:12,y:'紀元前330年 7月',n:'ダレイオスの死',img:'dwagon:cloak',t:'家来のベッソスに裏切られて死んだ。アケメネス朝ペルシアはほろびた。'},
  {id:'philotas',ch:13,y:'紀元前330年 秋',n:'フィロタスの事件',img:'phrada',t:'王の命をねらう計画を知らせなかったとして、騎兵の隊長フィロタスが死刑になった。'},
- {id:'parm',ch:13,y:'紀元前330年 秋',n:'パルメニオンの死',img:'map:east13',t:'父王のころからの古い将パルメニオンも、エクバタナで殺された。'},
+ {id:'parm',ch:13,y:'紀元前330年 秋',n:'パルメニオンの死',img:'map:parm13',t:'父王のころからの古い将パルメニオンも、エクバタナで殺された。'},
  {id:'hindu',ch:13,y:'紀元前329年 春',n:'雪の山をこえる',img:'hindu',t:'雪のヒンドゥークシュ山脈をこえた。食べ物が足りず、荷物を運ぶ動物を食べた。'},
  {id:'oxus',ch:13,y:'紀元前329年 春',n:'革のいかだ',img:'oxus:cross',t:'テントの革に干し草をつめたいかだで、オクソス川をわたった。'},
  {id:'bessus',ch:13,y:'紀元前329年',n:'ベッソスをとらえる',img:'oxus:bessus',t:'仲間に見すてられたベッソスを、プトレマイオスがとらえた。'},
@@ -2739,7 +2740,7 @@ WORKS.climb=async function(){
  wkSet(`${D()}<b class="t">準備ができた！</b><p>くいと綱を背負って、兵たちは夜を待った。夜が明けるまでに、てっぺんまで登りきらなくてはならない。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');
  W.classList.remove('on');
 };
-function talk(lines){return new Promise(res=>{tl={lines,i:-1,res,typing:null,full:'',bg:false};$('#dtag').hidden=true;$('#dtx').textContent='';$('#dpor').innerHTML='';$('#dnm').hidden=true;$('#dnote').hidden=true;$('#hero').className='hero';$('#hero').innerHTML='';dlg.classList.add('on');nextLine();});}
+function talk(lines){return new Promise(res=>{tl={lines,i:-1,res,typing:null,full:'',bg:false};$('#dtag').hidden=true;$('#dtx').textContent='';$('#dpor').innerHTML='';$('#dpor').style.display='none';$('#dnm').hidden=true;$('#dnote').hidden=true;$('#hero').className='hero';$('#hero').innerHTML='';dlg.classList.add('on');nextLine();});}
 let FB=false;function setFB(v){FB=v;document.body.classList.toggle('fb',v);}
 function nextLine(){
  tl.i++;const L=tl.lines;
@@ -2751,7 +2752,7 @@ function nextLine(){
  if(l.work){dlg.classList.remove('on');const T=tl;T.fading=true;WORKS[l.work]().then(()=>{T.fading=false;dlg.classList.add('on');nextLine();});return;}
  dlg.classList.toggle('nobg',!tl.bg);
  if(l.tag){$('#dtag').innerHTML=`<small>${l.tag[0]}</small><b>${l.tag[1]}</b>`;$('#dtag').hidden=false;}
- const p=$('#dpor');p.innerHTML=(l.sp||l.por)?POR[l.sp||l.por]:'';p.className='dpor'+(l.right?' r':'');
+ const p=$('#dpor'),ph=(l.sp||l.por)?POR[l.sp||l.por]:'';p.innerHTML=ph;p.className='dpor'+(l.right?' r':'');p.style.display=ph?'':'none';
  $('#dnm').textContent=l.sp?(l.nm||NAMES[l.sp]):(l.nm||'');$('#dnm').hidden=!(l.sp||l.nm);
  {const tr=$('#trio'),key=(l.trio||[]).join(',');if(key!==tr.dataset.k){tr.dataset.k=key;tr.innerHTML=(l.trio||[]).map((k,i)=>`<div class="tf${k==='caesar'?' c':''}" style="animation-delay:${l.trio.length>1?.3+i*.7:.2}s">${POR[k].replace(/viewBox="[^"]*"/,'viewBox="24 26 92 92" preserveAspectRatio="xMidYMid slice"')}<span>${(PEOPLE[k]||{}).n||NAMES[k]||''}</span></div>`).join('');}}
  $('#dnote').textContent=l.note||'';$('#dnote').hidden=!l.note;
@@ -3196,7 +3197,7 @@ function makeUnit3D(u){
  pos.forEach(([x,z],i)=>{const s=soldier(u.sk||(u.kind==='caesar'?'c':u.kind==='ario'?'k':kind),mat);if(s.userData.pike)pikeSet(s,.5);s.position.set(x,0,z);s.scale.setScalar(LD?1.75:1.38);g.add(s);sol.push(s);if(s.userData.shield)shields.push(s.userData.shield);});
  const st=standard(u,mat);st.position.set(LD?.3:.33,0,LD?.22:.3);st.scale.setScalar(1.12);g.add(st);
  const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:(u.ld||u.kind==='caesar'||u.id==='aq')?'#f2c94c':(u.kind==='ario'||u.kind==='bodu'||u.kind==='pompL')?'#ff9a3c':u.side==='r'?'#3b8cff':'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);
- if(u.chariot){const c=chariotM(mat);c.position.set(0,0,0);c.scale.setScalar(1.1);g.add(c);}if(u.ram){const r=ramM(mat);r.position.set(.02,0,-.08);r.scale.setScalar(1.25);g.add(r);}if(u.cata){const c=cataM(mat);c.position.set(.04,0,-.12);c.scale.setScalar(1.15);g.add(c);}g.userData={unit:u,mc,shields,st,sol,ring};
+ if(u.chariot){const c=chariotM(mat);c.position.set(0,0,0);c.scale.setScalar(1.1);g.add(c);}if(u.ram){const r=ramM(mat);r.position.set(.02,0,-.08);r.scale.setScalar(1.25);g.add(r);}if(u.cata){const c=cataM(mat);c.position.set(.04,0,-.12);c.scale.setScalar(1.15);g.add(c);u.cataArm=c.userData.arm;}g.userData={unit:u,mc,shields,st,sol,ring};
  return g;
 }
 const defFace=u=>u.face!==undefined?u.face:(u.side==='r'?0:Math.PI);
@@ -3319,7 +3320,11 @@ function javelin(a,d,off,delay){return new Promise(res=>setTimeout(async()=>{
  const s=a.obj.position.clone().add(V3(off,.5,0)),e=d.obj.position.clone().add(V3(off*.6,.3,0)),up=V3(0,1,0),pv2=V3(),pt=V3();
  await tween(.48,k=>{pt.lerpVectors(s,e,k);pt.y+=Math.sin(Math.PI*k)*1.4;pv2.lerpVectors(s,e,Math.min(1,k+.02));pv2.y+=Math.sin(Math.PI*Math.min(1,k+.02))*1.4;j.position.copy(pt);const dir=pv2.sub(pt);if(dir.lengthSq()>1e-6)j.quaternion.setFromUnitVectors(up,dir.normalize());});
  setTimeout(()=>BT.fx.remove(j),300);res();},delay));}
-async function volley(a,d){faceTo(a,d.x,d.y);await Promise.all([-.15,0,.15].map((o,i)=>javelin(a,d,o,i*90)));}
+function stoneT(a,d,off,delay){return new Promise(res=>setTimeout(async()=>{
+ const st=mesh(sph(.085,7,6),M('#6a6258'),0,0,0);BT.fx.add(st);const s=a.obj.position.clone().add(V3(off,.62,-.1)),e=d.obj.position.clone().add(V3(off*.6,.25,0)),pt=V3();
+ await tween(.75,k=>{pt.lerpVectors(s,e,k);pt.y+=Math.sin(Math.PI*k)*2.3;st.position.copy(pt);st.rotation.x+=.25;});
+ setTimeout(()=>BT.fx.remove(st),250);res();},delay));}
+async function volley(a,d){faceTo(a,d.x,d.y);if(a.cata){const arm=a.cataArm;if(arm)tween(.18,k=>arm.rotation.x=-.35-1.4*k).then(()=>tween(.6,k=>arm.rotation.x=-1.75+1.4*k));await Promise.all([stoneT(a,d,-.08,60),stoneT(a,d,.1,260)]);return;}await Promise.all([-.15,0,.15].map((o,i)=>javelin(a,d,o,i*90)));}
 async function rout(u){
  u.gone=true;pop(u,isShip(u)?'戦えない':'敗走','r');const st=u.obj.userData.st,ms=Object.values(u.obj.userData.mc);
  await tween(.5,k=>st.rotation.z=-1.35*ease(k));
