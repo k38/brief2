@@ -3670,7 +3670,8 @@ cv.addEventListener('click',e=>{
  const objs=[...BT.tiles,...U.filter(u=>!u.gone&&u.obj).map(u=>u.obj)];const cs=[],seen=new Set();
  for(const q of ray.intersectObjects(objs,true)){if(q.object.userData.noPick)continue;let o=q.object;while(o&&!o.userData.tile&&!o.userData.unit)o=o.parent;if(!o)continue;const xy=o.userData.unit?[o.userData.unit.x,o.userData.unit.y]:o.userData.tile,k=key(...xy);if(!seen.has(k)){seen.add(k);cs.push(xy);}}
  if(!cs.length)return;const ok=([x,y])=>{const u=unitAt(x,y);if(S.mode==='sel')return S.R&&S.R.has(key(x,y));if(S.mode==='act')return !!(u&&u.side==='e'&&md(u,S.sel)===1);if(S.mode==='tgt')return !!(u&&S.targets&&S.targets.includes(u));return !!(u&&u.side==='r'&&!u.done);};
- onTile(...(cs.find(ok)||cs[0]));
+ const own=([x,y])=>S.mode==='sel'&&S.sel&&x===S.sel.x&&y===S.sel.y;
+ onTile(...(cs.find(c=>ok(c)&&!own(c))||cs.find(ok)||cs[0]));
 });
 function poke(){lastPoke=Date.now();if(S.hint){const u=U.find(v=>v.id===S.hint);S.hint=null;if(u)paint(u);}}
 async function onTile(x,y){
@@ -3747,7 +3748,7 @@ const adjStk=u=>(BD&&BD.ramOnly&&!u.ram)?[]:[[1,0],[-1,0],[0,1],[0,-1]].map(([dx
 async function doStake(u){
  S.busy=true;u.done=true;S.mode='busy';render();
  for(const [x,y] of adjStk(u)){const c=MAP[y][x],nc=c==='X'?'T':BD.ladder?'j':BD.wallY?'g':'P';MAP[y]=MAP[y].slice(0,x)+nc+MAP[y].slice(x+1);const sg=STK[key(x,y)];
-  if(sg&&BD.ladder){const {wb,L,crn}=sg.userData;crn.forEach(o=>o.visible=false);const r0=L.rotation.x;await tween(.6,k=>{L.rotation.x=r0+(-.32-r0)*k;L.position.z=.38-.08*k;wb.scale.y=1-.37*k;wb.position.y=.67*(1-.37*k);});delete STK[key(x,y)];continue;}
+  if(sg&&BD.ladder){const {wb,L,crn}=sg.userData;crn.forEach(o=>o.visible=false);const r0=L.rotation.x;await tween(.6,k=>{L.rotation.x=r0+(-.32-r0)*k;L.position.z=.38+.17*k;wb.scale.y=1-.37*k;wb.position.y=.67*(1-.37*k);});delete STK[key(x,y)];continue;}
   if(sg){await tween(.45,k=>{sg.position.y=-.5*k;sg.rotation.z=.4*k;});sg.parent&&sg.parent.remove(sg);delete STK[key(x,y)];}
   const t=TILES[y*W+x];if(t){const top=nc==='T'?((x+y)%2?'#447fa5':'#3f7aa0'):nc==='g'?((x+y)%2?'#9e8e6e':'#9a8a6a'):((x+y)%2?'#74a04c':'#6f9a48');t.material=t.material.slice();t.material[2]=M(top);}}
  pop(u,BD.stakeP||(BD.stakeN?'柵を引きぬいた':'杭を抜いた'),'s');await wait(350);reset();S.busy=false;render();await after();
