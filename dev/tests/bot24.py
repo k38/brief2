@@ -3,13 +3,13 @@ import asyncio,sys
 from playwright.async_api import async_playwright
 PICK="""()=>{const {U}=window.__gal();const rs=U.filter(u=>u.side==='r'&&!u.gone&&!u.done);const o=['ar1','ar2','i1','i2','sp1','sp2','hp','de'];for(const id of o){const r=rs.find(u=>u.id===id);if(r)return [r.x,r.y];}return null}"""
 DEST="""()=>{const {U,S,MAP}=window.__gal();if(!S.R)return null;const u=S.sel;const tw=U.find(o=>o.id==='hp');const es=U.filter(e=>!e.gone&&e.side==='e');let best=null;
- const mud=(x,y)=>y<10&&MAP[y]&&MAP[y][x]==='e';
+ const mud=(x,y)=>y>=0&&y<10&&MAP[y]&&MAP[y][x]==='e';
  for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const dn=es.length?Math.min(...es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y))):9;let s;
-  if(u.id==='hp'){if(mud(x,y)){s=999;}else s=-y*10+(mud(x,y+1)?6:0)+Math.abs(x-3);}
-  else if(u.sap){const ms=[];for(let yy=0;yy<10;yy++)for(let xx=0;xx<8;xx++)if(mud(xx,yy))ms.push([xx,yy]);s=ms.length?Math.min(...ms.map(m=>Math.abs(m[0]-x)+Math.abs(m[1]-y)))*10:Math.abs(Math.abs(x-tw.x)-1)*3+Math.abs(y-Math.min(4,tw.y+2));if(x===tw.x&&y>tw.y)s+=20;if(ms.length&&ms.some(m=>m[0]===x&&m[1]===y))s=999;}
-  else if(u.kind==='arch')s=(dn===2?0:10)+Math.abs(y-4);
-  else if(u.id==='i1'||u.id==='i2'){const tx=tw.x+(u.id==='i1'?0:1);s=(tw.y>=4&&x===tw.x&&y===5)?50:Math.abs(x-tx)+Math.abs(y-5)*2;}
-  else s=dn+Math.abs(y-4);
+  if(u.id==='hp'){if(mud(x,y)){s=999;}else s=y*10+(mud(x,y-1)?6:0)+Math.abs(x-3);}
+  else if(u.sap){const ms=[];for(let yy=0;yy<10;yy++)for(let xx=0;xx<8;xx++)if(mud(xx,yy))ms.push([xx,yy]);s=ms.length?Math.min(...ms.map(m=>Math.abs(m[0]-x)+Math.abs(m[1]-y)))*10:Math.abs(Math.abs(x-tw.x)-1)*3+Math.abs(y-Math.max(5,tw.y-2));if(x===tw.x&&y<tw.y)s+=20;if(ms.length&&ms.some(m=>m[0]===x&&m[1]===y))s=999;}
+  else if(u.kind==='arch')s=(dn===2?0:10)+Math.abs(y-5);
+  else if(u.id==='i1'||u.id==='i2'){const tx=tw.x+(u.id==='i1'?0:1);s=(tw.y<=5&&x===tw.x&&y===4)?50:Math.abs(x-tx)+Math.abs(y-4)*2;}
+  else s=dn+Math.abs(y-5);
   if(!best||s<best.s)best={s,x,y};}return [best.x,best.y]}"""
 async def main():
   async with async_playwright() as p:

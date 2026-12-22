@@ -4404,32 +4404,32 @@ async function turnGB(){
 async function goalGB(e){F.bagLost=true;e.seen=true;paint(e);pop(e,'荷物をうばわれた！','d');await wait(500);await talk(BAG23);e.gone=true;e.left=true;e.obj.visible=false;e.bar.style.opacity=0;render();}
 async function killGB(){U.forEach(u=>{if(u.lurk)u.seen=true;});render();if(!F.bagLost)await talk(GAME23);}
 
-const MAPRH=['PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','jjjjjjjj','PPPPPPPP','PPPPPPPP','PPPPPPPP'];
+const MAPRH=['PPPPPPPP','PPPPPPPP','PPPPPPPP','jjjjjjjj','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP'];
 function mkUnitsRH(){
- const RW=(id,x,o={})=>Object.assign({id,side:'e',kind:'hop',sk:'v',ban:BAN.ally,name:'ロドスの兵',x,y:6,mhp:16,atk:7,def:5,mov:3,pila:0,shield:false,mode:'hold',wall:true},o);
- const a=[{id:'hp',side:'r',kind:'tower',ld:1,name:'ヘレポリス',x:3,y:0,mhp:36,atk:7,def:8,mov:1,pila:0},
-  {id:'de',side:'r',kind:'hyp',sk:'mc',ban:BAN.mac,ld:1,name:'デメトリオス',x:4,y:0,mhp:22,atk:8,def:5,mov:3,pila:0},
-  {id:'sp1',side:'r',kind:'hop',sk:'m',ban:BAN.mac,name:'工兵',x:2,y:1,mhp:14,atk:5,def:3,mov:3,pila:0,sap:true},
-  {id:'sp2',side:'r',kind:'hop',sk:'m',ban:BAN.mac,name:'工兵',x:4,y:1,mhp:14,atk:5,def:3,mov:3,pila:0,sap:true},
-  {id:'i1',side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:'デメトリオスの歩兵',x:1,y:1,mhp:22,atk:8,def:5,mov:3,pila:0},
-  {id:'i2',side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:'デメトリオスの歩兵',x:5,y:1,mhp:22,atk:8,def:5,mov:3,pila:0},
-  {id:'ar1',side:'r',kind:'arch',sk:'ar',ban:BAN.mac,name:'弓兵',x:2,y:0,mhp:14,atk:6,def:2,mov:3,pila:5,sling:true},
-  {id:'ar2',side:'r',kind:'arch',sk:'ar',ban:BAN.mac,name:'投石兵',x:6,y:1,mhp:14,atk:6,def:2,mov:3,pila:5,sling:true},
+ const RW=(id,x,o={})=>Object.assign({id,side:'e',kind:'hop',sk:'v',ban:BAN.ally,name:'ロドスの兵',x,y:3,mhp:16,atk:7,def:5,mov:3,pila:0,shield:false,mode:'hold',wall:true},o);
+ const a=[{id:'hp',side:'r',kind:'tower',ld:1,name:'ヘレポリス',x:3,y:9,mhp:36,atk:7,def:8,mov:1,pila:0},
+  {id:'de',side:'r',kind:'hyp',sk:'mc',ban:BAN.mac,ld:1,name:'デメトリオス',x:4,y:9,mhp:22,atk:8,def:5,mov:3,pila:0},
+  {id:'sp1',side:'r',kind:'hop',sk:'m',ban:BAN.mac,name:'工兵',x:2,y:8,mhp:14,atk:5,def:3,mov:3,pila:0,sap:true},
+  {id:'sp2',side:'r',kind:'hop',sk:'m',ban:BAN.mac,name:'工兵',x:4,y:8,mhp:14,atk:5,def:3,mov:3,pila:0,sap:true},
+  {id:'i1',side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:'デメトリオスの歩兵',x:1,y:8,mhp:22,atk:8,def:5,mov:3,pila:0},
+  {id:'i2',side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:'デメトリオスの歩兵',x:5,y:8,mhp:22,atk:8,def:5,mov:3,pila:0},
+  {id:'ar1',side:'r',kind:'arch',sk:'ar',ban:BAN.mac,name:'弓兵',x:2,y:9,mhp:14,atk:6,def:2,mov:3,pila:5,sling:true},
+  {id:'ar2',side:'r',kind:'arch',sk:'ar',ban:BAN.mac,name:'投石兵',x:6,y:8,mhp:14,atk:6,def:2,mov:3,pila:5,sling:true},
   RW('w1',1,{pour:true,mhp:20,def:6}),RW('w2',3,{pour:true,mhp:20,def:6}),RW('w3',5,{pour:true,mhp:20,def:6}),
   RW('wa1',2,{kind:'arch',sk:'ar',name:'ロドスの弓兵',mhp:12,atk:5,def:2,pila:4,sling:true}),RW('wa2',6,{kind:'arch',sk:'ar',name:'ロドスの弓兵',mhp:12,atk:5,def:2,pila:4,sling:true})];
  a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;if(u.side==='r'&&u.shield===undefined)u.shield=u.kind==='phal';});
  return a;
 }
 function decorRH(g){
- for(let x=0;x<W;x++){const p=wp(x,6);g.add(mesh(box(.3,.22,.3),M('#d8ccb0'),p.x-.3,TH(x,6)+.11,p.z-.34));g.add(mesh(box(.3,.22,.3),M('#d8ccb0'),p.x+.3,TH(x,6)+.11,p.z-.34));}
- for(let y=7;y<H;y++)for(let x=0;x<W;x++)if((x+y)%3===0){const p=wp(x,y);g.add(mesh(box(.32,.3,.3),M(['#ece4d4','#e0d4bc','#d8ccb0'][(x*y)%3]),p.x+.28,.15,p.z+.28));g.add(mesh(box(.34,.04,.32),M('#c86a3a'),p.x+.28,.32,p.z+.28));}
- {const sw=water(W+30,10,'#2f6a98');sw.position.set(0,.01,H/2+5.2);g.add(sw);}
- for(let i=0;i<4;i++)g.add(place(tent('#c8b892'),-2.6+i*1.7,0,-H/2-1.8,0,1.1));
+ for(let x=0;x<W;x++){const p=wp(x,3);g.add(mesh(box(.3,.22,.3),M('#d8ccb0'),p.x-.3,TH(x,3)+.11,p.z+.34));g.add(mesh(box(.3,.22,.3),M('#d8ccb0'),p.x+.3,TH(x,3)+.11,p.z+.34));}
+ for(let y=0;y<3;y++)for(let x=0;x<W;x++)if((x+y)%3===0){const p=wp(x,y);g.add(mesh(box(.32,.3,.3),M(['#ece4d4','#e0d4bc','#d8ccb0'][(x*y)%3]),p.x+.28,.15,p.z-.28));g.add(mesh(box(.34,.04,.32),M('#c86a3a'),p.x+.28,.32,p.z-.28));}
+ {const sw=water(W+30,10,'#2f6a98');sw.position.set(0,.01,-H/2-5.2);g.add(sw);}
+ for(let i=0;i<4;i++)g.add(place(tent('#c8b892'),-2.6+i*1.7,0,H/2+1.8,Math.PI,1.1));
 }
 async function turnRH(){if(F.over||F.turn<2)return;F.rein=F.rein||0;
  const ps=U.filter(u=>u.side==='e'&&!u.gone&&u.pour).length;if(ps>=3||F.rein>=4)return;
- const tw=U.find(u=>u.id==='hp'&&!u.gone);const xs=[0,1,2,3,4,5,6,7].filter(x=>!unitAt(x,6)).sort((a,b)=>Math.abs(b-(tw?tw.x:3))-Math.abs(a-(tw?tw.x:3)));if(!xs.length)return;
- F.rein++;spawnU({id:'wr'+F.rein,side:'e',kind:'hop',sk:'v',ban:BAN.ally,name:'ロドスの兵',x:xs[0],y:6,mhp:18,atk:7,def:5,mov:3,pila:0,shield:false,mode:'hold',wall:true,pour:true,popT:'町からかけつけた！'});await wait(500);render();}
+ const tw=U.find(u=>u.id==='hp'&&!u.gone);const xs=[0,1,2,3,4,5,6,7].filter(x=>!unitAt(x,3)).sort((a,b)=>Math.abs(b-(tw?tw.x:3))-Math.abs(a-(tw?tw.x:3)));if(!xs.length)return;
+ F.rein++;spawnU({id:'wr'+F.rein,side:'e',kind:'hop',sk:'v',ban:BAN.ally,name:'ロドスの兵',x:xs[0],y:3,mhp:18,atk:7,def:5,mov:3,pila:0,shield:false,mode:'hold',wall:true,pour:true,popT:'町からかけつけた！'});await wait(500);render();}
 async function goalRH(e){if(e.kind!=='tower')return;if(MAP[e.y][e.x]==='e'){e.stuck=true;pop(e,'泥にはまった！','s');await wait(600);F.stuck=true;}else{F.breach=true;}}
 
 const MAPIP=['PPPPPPPP','PPPPPPPP','PPPPPPPP','tttPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPHPP','PPPPPPPP'];
@@ -4803,9 +4803,9 @@ async function goalAct(e){if(e.stuck)return;
  if(best&&(best.x!==e.x||best.y!==e.y)&&(Math.abs(best.x-gx)+Math.abs(best.y-gy))<(Math.abs(e.x-gx)+Math.abs(e.y-gy))){await moveU(e,best.x,best.y,R);return;}
  const bb=bestAtk(e,reach(e,0));if(bb){if(hidE(e)){e.seen=true;paint(e);}await fight(e,bb.t,'atk');}}
 async function pourAct(e){const tw=U.find(u=>u.kind==='tower'&&u.side==='r'&&!u.gone);if(!tw)return false;
- const can=()=>Math.abs(tw.x-e.x)<=1&&tw.y>=2&&e.y>0&&MAP[e.y-1][e.x]==='P'&&!unitAt(e.x,e.y-1);
+ const can=()=>Math.abs(tw.x-e.x)<=1&&tw.y<=7&&e.y+1<H&&MAP[e.y+1][e.x]==='P'&&!unitAt(e.x,e.y+1);
  if(!can()&&Math.abs(tw.x-e.x)>1){const R=reach(e);let b=null;for(const [k] of R){const [x,y]=unkey(k);if(MAP[y][x]!=='j')continue;const o=unitAt(x,y);if(o&&o!==e)continue;const d=Math.abs(x-tw.x);if(!b||d<b.d)b={x,y,d};}if(b&&(b.x!==e.x||b.y!==e.y))await moveU(e,b.x,b.y,R);}
- if(can()){setTile(e.x,e.y-1,'e');pop(e,'水と泥を流した','d');await wait(450);return true;}return false;}
+ if(can()){setTile(e.x,e.y+1,'e');pop(e,'水と泥を流した','d');await wait(450);return true;}return false;}
 async function enemyAct(e){
  if(e.pour&&!e.gone&&await pourAct(e))return;
  if(e.mode==='goal'&&!e.gone){await goalAct(e);return;}
@@ -4875,7 +4875,7 @@ async function checkEnd(){
  if(BD.capt&&BD.captN&&!F.rout){const cs=U.filter(u=>u.side==='r'&&!u.gone&&MAP[u.y][u.x]===BD.capt);if(cs.length>(F.capN||0)&&cs.length<BD.captN)pop(cs[cs.length-1],(BD.captPop||'てっぺんに着いた')+' '+cs.length+'/'+BD.captN,'s');F.capN=cs.length;}
  if(BD.capt&&!F.rout&&U.filter(u=>u.side==='r'&&!u.gone&&MAP[u.y][u.x]===BD.capt).length>=(BD.captN||1)&&(BD.needCapt||U.some(u=>u.side==='e'&&!u.gone))){F.rout=true;S.busy=true;await talk(BD.captT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
  if(BD.towerWin&&!F.over&&!F.rout){const tw=U.find(u=>u.kind==='tower'&&u.side==='r'&&!u.gone);if(tw&&MAP[tw.y][tw.x]==='e'){tw.stuck=true;pop(tw,'泥にはまった！','d');await wait(500);await lose(BD.stuckLose||'ヘレポリスが泥にはまった');return true;}
-  if(tw&&tw.y>=BD.towerWin){F.rout=true;S.busy=true;await talk(BD.reachT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}}
+  if(tw&&tw.y<=BD.towerWin){F.rout=true;S.busy=true;await talk(BD.reachT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}}
  if(BD.rescue&&!F.over&&!F.rout){const [a,b]=BD.rescue.map(id=>U.find(u=>u.id===id&&!u.gone));if(a&&b&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<=1){F.rout=true;S.busy=true;await talk(BD.rescueT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}}
  if(F.breach&&!F.over){await lose(BD.breachT||'城壁がくずされた');return true;}
  if(F.stuck&&!F.rout){F.rout=true;S.busy=true;await talk(BD.stuckT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone&&!u.stuck).map(u=>rout(u)));S.busy=false;await win();return true;}
@@ -5002,9 +5002,9 @@ const BATTLES={
   top:{t:['#c8b860','#c4b45c']},
   note:'左下のデメトリオス（金の輪）を、5ターンのうちにアンティゴノス（金の輪）のとなりまでもどせば勝ち。敵の象は、左の印の列にならんで、もどる道をふさごうとする。投げ槍兵の投げ槍で象を弱らせると、象があばれて列からいなくなる。アンティゴノスかデメトリオスが退くか、5ターンをすぎると負け。',
   goal:['デメトリオスを父のとなりまでもどす','アンティゴノスかデメトリオスが退く・5ターンをすぎる']},
- rhod:{id:'rhod',pside:'デメトリオス軍',name:'ロドスの包囲',era:'紀元前305年',par:6,map:MAPRH,pre:B24,units:mkUnitsRH,decor:decorRH,onTurn:turnRH,needCapt:true,fill:true,towerWin:5,reachT:REACH24,stuckLose:'ヘレポリスが泥にはまって、動けなくなった',
+ rhod:{id:'rhod',pside:'デメトリオス軍',name:'ロドスの包囲',era:'紀元前305年',par:6,map:MAPRH,pre:B24,units:mkUnitsRH,decor:decorRH,onTurn:turnRH,needCapt:true,fill:true,towerWin:4,reachT:REACH24,stuckLose:'ヘレポリスが泥にはまって、動けなくなった',
   tn:{j:'ロドスの城壁'},top:{j:['#d8ccb0','#d4c8ac'],e:['#5a4228','#56402a']},
-  note:'ヘレポリス（金の輪）を、城壁のすぐ前の列（上から6列目）までとどければ勝ち。ヘレポリスは1ターンに1マス進む。ロドスの兵は、塔が近づくと、城壁のすぐ前に水と泥を流してくる。たおしても、町から新しい兵がかけつける。泥に入ると、塔は動けなくなって負け。工兵の「泥をうめる」で、となりの泥を消せる。ヘレポリスかデメトリオスが退いても負け。',
+  note:'ヘレポリス（金の輪）を、手前から奥へ進めて、城壁のすぐ前の列までとどければ勝ち。ヘレポリスは1ターンに1マス進む。ロドスの兵は、塔が近づくと、城壁のすぐ前に水と泥を流してくる。たおしても、町から新しい兵がかけつける。泥に入ると、塔は動けなくなって負け。工兵の「泥をうめる」で、となりの泥を消せる。ヘレポリスかデメトリオスが退いても負け。',
   goal:['ヘレポリスを城壁の前までとどける','ヘレポリスが泥にはまる・ヘレポリスかデメトリオスが退く']},
  para:{id:'para',pside:'エウメネス軍',name:'パライタケネの戦い',era:'紀元前317年',par:6,map:MAPPA,pre:B22,units:mkUnitsPA,decor:decorPA,onTurn:turnPA,night:true,nightK:1,holdT:6,holdTalk:HOLD22,
   note:'日がしずむ（6ターン）まで、エウメネスと銀の盾隊（どちらも金の輪）を守りぬけば勝ち。どちらかが退くと負け。敵を全部退けても勝ち。戦象は投げ槍に弱い。ターンがすすむと、だんだん暗くなる。',
