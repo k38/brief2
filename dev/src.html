@@ -97,7 +97,7 @@ body.fb #gl,body.fb .dpor,body.fb #trio{filter:sepia(.9) saturate(.75) contrast(
 .gauge.ok{border-color:#9ee08a;box-shadow:0 0 12px #9ee08a}.gauge.ng{border-color:#ff8a6a;box-shadow:0 0 12px #ff8a6a}.gauge.ng u{background:#ff8a6a;box-shadow:0 0 8px #ff8a6a}.wk.shake{animation:wsh .35s}@keyframes wsh{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 .gauge{position:relative;height:22px;border-radius:11px;background:#0c1224;border:1.5px solid #8a7438;margin:4px 0 10px;overflow:hidden}.gauge i{position:absolute;top:0;bottom:0;right:0;width:22%;background:#3e7a3a}.gauge u{position:absolute;top:2px;bottom:2px;width:14px;margin-left:-7px;border-radius:7px;background:#ffd25a;box-shadow:0 0 8px #ffd25a}
 .hero{position:fixed;left:50%;top:41%;width:min(66vw,300px);aspect-ratio:140/170;transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:1}.hero::before{content:'';position:absolute;inset:-10% -24% 0;background:radial-gradient(closest-side,#fff1c8d0,#f6d58a55 55%,transparent);pointer-events:none}.hero svg{width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}.hero.on{animation:heroIn 1.3s ease 1.5s forwards}
-#trio{position:absolute;left:0;right:0;bottom:calc(100% + 26px);display:flex;justify-content:center;gap:16px;pointer-events:none}#trio .tf{width:92px;text-align:center;opacity:0;animation:trioIn .8s ease forwards}#trio .tf svg{width:64px;height:64px;border-radius:50%;border:3px solid #4a8ad8;background:#3a3028;display:block;margin:0 auto}#trio .tf.c svg{border-color:#e8b84a}#trio .tf span{display:block;margin-top:4px;color:#f0e6d0;font-size:12px;white-space:nowrap;font-weight:700;text-shadow:0 1px 3px #000}@keyframes trioIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.hero.on.now{animation:none;opacity:1}@keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#rsh .later{margin-top:8px;padding:6px 8px;border-left:3px solid #d9a441;background:#ffffff10;font-size:.92em}#rsh .later b{display:block;color:#d9a441;font-size:.85em}#trio.q{gap:4px}#trio.q .tf{width:84px}#trio.q .tf svg{width:56px;height:56px}#trio.q .tf span{font-size:11px}#trio{position:absolute;left:0;right:0;bottom:calc(100% + 26px);display:flex;justify-content:center;gap:16px;pointer-events:none}#trio .tf{width:92px;text-align:center;opacity:0;animation:trioIn .8s ease forwards}#trio .tf svg{width:64px;height:64px;border-radius:50%;border:3px solid #4a8ad8;background:#3a3028;display:block;margin:0 auto}#trio .tf.c svg{border-color:#e8b84a}#trio .tf span{display:block;margin-top:4px;color:#f0e6d0;font-size:12px;white-space:nowrap;font-weight:700;text-shadow:0 1px 3px #000}@keyframes trioIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.hero.on.now{animation:none;opacity:1}@keyframes heroIn{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .dpor{position:absolute;bottom:calc(100% - 8px);left:4px;width:128px;height:156px;filter:drop-shadow(0 4px 6px #000a)}.dpor.r{left:auto;right:4px}.dpor svg{width:100%;height:100%}
 .dbox{position:relative;min-height:150px;padding:20px 18px 28px;background:linear-gradient(#1d2647ee,#111830f4);border:2px solid var(--gold);border-radius:12px;box-shadow:0 0 0 3px #0009}
 .dnm{position:absolute;top:-17px;left:14px;padding:1px 14px;font:800 18px 'Shippori Mincho B1',serif;background:var(--red);border:2px solid var(--gold);border-radius:6px}
@@ -1698,14 +1698,20 @@ function scHydas(){seed=761;const g=new THREE.Group();
  const PO=new THREE.Group();g.add(PO);const po=himation({c:'#f4f0e4',h:'#1a1210'});{const tb=mesh(sph(.072,8,6),M('#f4f0e4'),0,.775,-.01,false);tb.scale.y=.55;po.add(tb);po.add(mesh(sph(.016,6,5),M('#3aa0c8'),0,.79,.06,false));}place(po,.4,0,.6,-.35,1.8);PO.add(po);
  {const al=soldier('a',MT);place(al,-.5,0,.9,Math.PI+.6,1.55);PO.add(al);for(let i=0;i<3;i++){const s=soldier('v',MT,true);if(s.userData.pike){s.remove(s.userData.pike);s.userData.pike=null;}place(s,-1.3-i*.4,0,1.2+i*.2,Math.PI+.9,1.4);PO.add(s);}const e=elephantM(MT);place(e,1.8,0,-.4,-.7,1.3);PO.add(e);}
  const BU=new THREE.Group();g.add(BU);{const h=horse('#1c1612');place(h,.35,.12,1.35,-.4,1.35);h.rotation.z=1.45;BU.add(h);const al=soldier('a',MT);place(al,-.75,0,.75,Math.PI+.9,1.5);BU.add(al);for(let i=0;i<4;i++){const s=soldier(i%2?'mc':'v',MT,true);if(s.userData.pike){s.remove(s.userData.pike);s.userData.pike=null;}place(s,1.3+i*.4,0,.2-(i%2)*.3,Math.PI-.9,1.3);BU.add(s);}}
+ const BO=new THREE.Group();g.add(BO);{const b=new THREE.Group();BO.add(b);b.add(mesh(box(.9,.26,2.6),M('#5a3a22'),0,.1,0));b.add(mesh(box(.96,.06,2.66),M('#3a2414'),0,.24,0));{const bw=mesh(box(.6,.24,.6),M('#5a3a22'),0,.1,-1.45);bw.rotation.y=Math.PI/4;bw.scale.z=.6;b.add(bw);}
+  for(const z of [-.6,.1,.8])for(const x of [-.55,.55]){const o=mesh(box(.9,.03,.05),M('#8a6a44'),x*1.3,.12,z,false);o.rotation.z=x<0?.35:-.35;b.add(o);}
+  const al=soldier('a',MT);place(al,0,.22,-.95,Math.PI,1.05);b.add(al);
+  [['mc',-.25,-.3],['v',.25,-.15],['mc',-.25,.45],['v',.25,.75]].forEach(([k,x,z])=>{const s=soldier(k,MT,true);if(s.userData.pike){s.remove(s.userData.pike);s.userData.pike=null;}place(s,x,.22,z,Math.PI+(x<0?-.5:.5),1.0);b.add(s);});
+  b.position.set(1.6,0,-1.2);b.rotation.y=.35;BO.userData.b=b;}
  const RN=[];for(let i=0;i<150;i++){const r=mesh(box(.008,.3,.008),M('#c8d4e0'),rr(-8,8),rr(0,7),rr(-10,6),false);g.add(r);RN.push(r);}
- const cams={base:[0,.4,-4.6,1.4,2.4,8.6],night:[-2.4,.3,-1.6,2.2,1.8,5.6],fight:[0,.5,-8.6,1.4,2.0,6.0],porus:[0,.9,.7,.6,1.0,4.4],buce:[.1,.35,1.1,.6,1.5,4.4]};
+ const cams={boat:[1.4,.1,-1.4,3.0,2.6,5.8],base:[0,.4,-4.6,1.4,2.4,8.6],night:[-2.4,.3,-1.6,2.2,1.8,5.6],fight:[0,.5,-8.6,1.4,2.0,6.0],porus:[0,.9,.7,.6,1.0,4.4],buce:[.1,.35,1.1,.6,1.5,4.4]};
  let mode='base',fl=0;
- const setV=v=>{v=v||'base';mode=v;SD.visible=v==='base'||v==='fight'||v==='porus';SN.visible=v==='night';SW.visible=v==='buce';PA.visible=v==='base'||v==='night';NT.visible=v==='night';FT.visible=v==='fight';PO.visible=v==='porus';BU.visible=v==='buce';CMP.visible=v==='base';
-  RN.forEach(r=>r.visible=v==='base'||v==='night');LT.forEach(([o,i])=>o.intensity=i*(v==='night'?.35:v==='buce'?.8:1));bts.forEach(b=>b.position.z=b.userData.z0);};setV('base');
+ const setV=v=>{v=v||'base';mode=v;SD.visible=v==='base'||v==='fight'||v==='porus';SN.visible=v==='night'||v==='boat';SW.visible=v==='buce';PA.visible=v==='base'||v==='night';NT.visible=v==='night';BO.visible=v==='boat';FT.visible=v==='fight';PO.visible=v==='porus';BU.visible=v==='buce';CMP.visible=v==='base';
+  RN.forEach(r=>r.visible=v==='base'||v==='night'||v==='boat');LT.forEach(([o,i])=>o.intensity=i*(v==='night'||v==='boat'?.35:v==='buce'?.8:1));bts.forEach(b=>b.position.z=b.userData.z0);};setV('base');
  return {g,fog:['#a8aca4',24,90],cams,cam:cams.base,setVariant(v){setV(v);camV(this,v);},pose(v){setV(v);camGen++;return cams[v]||cams.base;},
   update(t){FW.forEach((f,i)=>{f.position.x+=.03+(i%3)*.01;if(f.position.x>10)f.position.x=-10;});
-   if(mode==='base'||mode==='night')RN.forEach(r=>{r.position.y-=.12;if(r.position.y<0)r.position.y=7;});
+   if(mode==='base'||mode==='night'||mode==='boat')RN.forEach(r=>{r.position.y-=.12;if(r.position.y<0)r.position.y=7;});
+   if(mode==='boat'){const b=BO.userData.b;b.position.y=Math.sin(t*1.6)*.04;b.rotation.z=Math.sin(t*1.2)*.05;b.position.z=-1.2-((t*.06)%.6);const k=(t*.4)%3;const f=k<.08||(k>.16&&k<.22)?1.2:.45;LT.forEach(([o,i])=>o.intensity=i*f);}
    if(mode==='night'){bts.forEach((b,i)=>{b.position.z=b.userData.z0-((t*.15+i*.2)%1.2);});const k=(t*.4)%3;const f=k<.08||(k>.16&&k<.22)?2.2:.35;LT.forEach(([o,i])=>o.intensity=i*f);}
    if(mode==='fight')fe.forEach((e,i)=>{e.rotation.x=-Math.abs(Math.sin(t*2+i))*.25;});}};}
 
@@ -2250,15 +2256,18 @@ const CH3=[
  {bg:'thebes:tower',ev:'call',t:'答えは、町の塔の上からかえってきた。'},
  {bg:'thebes:tower',sp:'thebes',t:'ペルシアの大王とともに、ギリシアの自由のために戦おう！ 心ある者は、テーベに来たれ！'},
  {bg:'thebes:army',sp:'alex',t:'……ギリシアの自由のためと言いながら、ペルシアと手を組むというのか。'},
- {bg:'thebes',t:'町の門の前には、テーベ軍が2重の柵をめぐらせて待ちかまえていた。'}
+ {bg:'thebes',t:'町の門の前には、テーベ軍が2重の柵をめぐらせて待ちかまえていた。'},
+ {bg:'thebes:army',pp:['perdiccas'],t:'マケドニアの陣のいちばん前には、将軍ペルディッカスの長槍の歩兵がいた。'}
 ];
 const B3=[
+ {sp:'perdiccas',t:'王よ、わたしの部隊が、まっ先に柵をやぶってみせましょう！'},
  {sp:'alex',t:'まずは柵をやぶる。門までたどりつけば、カドメイアの味方とも力を合わせられる。'},
  {sp:'phal',t:'柵は、となりから引きぬけば通れるようになります。'}
 ];
 const CAPT3=[{t:'マケドニア軍が門にせまると、テーベ軍はくずれて、町の中へにげこんだ。'},{t:'マケドニア軍は門がしまる前になだれこみ、カドメイアの守備兵も丘から下りてきた。'}];
 const POST3=[
  {bg:'thebes:fall',tag:['紀元前335年','テーベ'],ev:'thebesb',t:'町の中でも、はげしい戦いがつづいた。テーベは、その日のうちにおさえられた。'},
+ {bg:'thebes:fall',ev:'perdT',pp:['perdiccas'],t:'伝えられるところでは、この戦いは、ペルディッカスが命令を待たずに柵へ攻めかかったことからはじまったという。ペルディッカスは、このとき大きな傷を負った。'},
  {bg:'thebes:ruin',ev:'fall',t:'アレクサンドロスは、ほかのポリスへのみせしめに、テーベの町をこわさせた。生きのこった人びとは、どれいとして売られた。'},
  {bg:'thebes:ruin',t:'ただ、むかしの詩人ピンダロスの家だけは、こわさずにのこさせた。'},
  {bg:'polis:assembly',tag:['紀元前335年','アテネ'],t:'ギリシアじゅうが、おそれおののいた。アテネには、デモステネスたちを引きわたすようにという求めがとどいた。'},
@@ -2363,6 +2372,8 @@ const CH7=[
  {bg:'map:gordp',sp:'parmenion',t:'海ぞいの道は、山が海までせまっていてけわしいと聞きます。荷車と馬の多いわが隊は、内陸の平らな道を進みましょう。'},
  {bg:'map:gordp',sp:'alex',t:'たのむ。春になったら、フリュギアの古い都ゴルディオンで会おう。'},
  {bg:'gordion:merge',tag:['紀元前333年 春','ゴルディオン'],ev:'gordmeet',t:'春、ゴルディオンでパルメニオンの軍と合流した。冬のあいだ家に帰っていた兵たちも、新しい兵をつれてもどってきた。'},
+ {bg:'gordion:merge',ev:'antiP',pp:['antigonus'],t:'フリュギアの守りは、父フィリッポスの代からの将軍アンティゴノスにまかされた。戦いで片方の目を失った、年長の将軍だった。'},
+ {bg:'gordion:merge',sp:'antigonus',t:'王よ、うしろはわたしが守りましょう。王は、どうか前へ。'},
  {bg:'gordion',ev:'memdeath',t:'そのころ、知らせがとどいた。エーゲ海の島々を取りもどしていたメムノンが、レスボス島で病気で死んだという。'},
  {bg:'gordion',sp:'alex',t:'……メムノンは、手ごわい敵だった。'},
  {bg:'gordion',t:'ペルシアの艦隊は、ギリシアへわたる力をうしなった。大王ダレイオスは、自分で大軍をひきいて戦うと決めた。'},
@@ -2407,6 +2418,7 @@ const POST8=[
  {bg:'dtent:family',pp:['sisyg'],t:'つぎの日、アレクサンドロスはヘファイスティオンをつれて天幕をたずねた。大王の母シシュガンビスは、背の高いヘファイスティオンを王だと思い、その前にひれふした。'},
  {bg:'dtent:family',sp:'sisyg',t:'……王は、あちらのお方でしたか。どうか、おゆるしください。'},
  {bg:'dtent:family',sp:'alex',t:'母上、まちがいではありません。この者も、アレクサンドロスなのです。'},
+ {bg:'map:gorda',tag:['紀元前332年','小アジア'],ev:'antiW',pp:['antigonus'],t:'そのころ小アジアでは、イッソスからにげたペルシアの兵たちが、うしろから反撃してきた。けれども、フリュギアを守るアンティゴノスが、3度の戦いでこれを打ち破った。'},
  {bg:'map:phoen',tag:['紀元前333年 冬','フェニキア'],ev:'phoen',t:'アレクサンドロスは、東へにげたダレイオスを追わなかった。めざしたのは、南のフェニキアの港町。ペルシアの艦隊のふるさとだった。'},
  {bg:'map:phoen',t:'フェニキアの港をうしなえば、ペルシアの艦隊は帰る場所がなくなる。その中でいちばん強い町が、海にうかぶ島の町テュロスだった。'}
 ];
@@ -2561,6 +2573,9 @@ const POST13=[
 
 const CH14=[
  {bg:'map:sog14',tag:['紀元前328年','ソグディアナ'],t:'スピタメネスは草原の遊牧の人びとと手を組み、あちこちの町をおそっては、すばやく消えた。アレクサンドロスは軍をいくつにも分けて、ソグディアナじゅうを回った。'},
+ {bg:'map:sog14',tag:['紀元前328年','バジラの森'],ev:'lion',pp:['lysimachus'],t:'このころ、王たちは森で大がかりな狩りをした。大きなライオンがとびかかってくると、近衛のリュシマコスが槍をかまえて立ち向かおうとした。'},
+ {bg:'map:sog14',sp:'alex',t:'下がれ、リュシマコス。ライオンなら、わたしひとりで十分だ。'},
+ {bg:'map:sog14',t:'アレクサンドロスは、ひとりでライオンをしとめたという。リュシマコスは、むかしシリアでライオンをしとめたとき、肩に大けがをしていたのだ。'},
  {bg:'feast:base',tag:['紀元前328年 秋','マラカンダ'],t:'秋、マラカンダで大きな宴会が開かれた。酒がすすむと、取り巻きの者たちが「大王は、父のフィリッポス王よりずっとえらい」とほめそやした。'},
  {bg:'feast:clash',ev:'cleitus',pp:['cleitus'],sp:'cleitus',t:'王よ、グラニコス川であなたの命を救ったのは、この手ですぞ。父上やマケドニアの兵たちの手がらを、わすれてはなりません。'},
  {bg:'feast:clash',t:'言い合いになり、酒によったアレクサンドロスは、かっとなって、そばの兵の槍を取り、クレイトスをさしてしまった。'},
@@ -2601,6 +2616,8 @@ const CH15=[
  {bg:'hydas:base',sp:'alex',t:'馬は、象のにおいと鳴き声をこわがる。あの象の前で、騎兵を岸にあがらせることはできない。'},
  {bg:'hydas:base',work:'feint'},
  {bg:'hydas:night',ev:'storm',pp:['craterus','coenus'],t:'クラテロスを本陣にのこし、アレクサンドロスは騎兵をつれて上流へ向かった。嵐の夜、雷と雨の音にまぎれて、島かげから船とわらのいかだで川をわたった。'},
+ {bg:'hydas:boat',ev:'boat',trio:['ptolemy','perdiccas','lysimachus','seleucus'],t:'アレクサンドロスが乗った小舟には、プトレマイオス、ペルディッカス、リュシマコス、そして近衛歩兵の隊長セレウコスがいっしょに乗っていたという。'},
+ {bg:'hydas:boat',pp:['seleucus'],trio:['ptolemy','perdiccas','lysimachus','seleucus'],t:'このときは、まだだれも知らなかった。この舟の仲間のうち3人が、のちにそれぞれ王になることを。'},
  {bg:'hydas:night',t:'わたりきったと思った所は、じつは島だった。兵たちは、胸まで水につかりながら、もう一つの流れをわたった。'},
  {bg:'hydas:base',t:'ポロスの息子が戦車でかけつけたが、雨でぬかるんだ地面に車輪がはまって、やぶれた。ポロスは象を前にならべ、アレクサンドロスを待ちうけた。'}
 ];
@@ -2692,6 +2709,8 @@ const CH18=[
  {bg:'swed',pp:['heph'],t:'親友ヘファイスティオンは、スタテイラの妹ドリュペティスと結婚した。ふたりの子どもが、いとこどうしになるようにと考えたのだ。'},
  {bg:'swed',t:'さらに、仲間の将軍たち80人あまりが、ペルシアの身分の高い娘たちと、ペルシア風の式をあげた。アジアの女性と結婚していた1万人の兵たちにも、お祝いの品が配られた。'},
  {bg:'swed',pp:['eumenes'],t:'書記のエウメネスも、ペルシアの貴族の娘アルトニスと結婚した。'},
+ {bg:'swed',ev:'apama',pp:['seleucus'],t:'近衛歩兵の隊長セレウコスは、ソグディアナの将スピタメネスの娘アパメと結婚した。かつて大王とはげしく戦った敵の将の娘だった。'},
+ {bg:'swed',t:'このとき結婚した将軍たちの多くは、のちにペルシアの妻と別れた。けれどもセレウコスは、最後までアパメを妻として大切にしたといわれる。'},
  {bg:'swed:debt',t:'このころ、多くの兵が借金をかかえていた。アレクサンドロスは、兵たちの借金を代わりに払ってやることにした。'},
  {bg:'swed:debt',work:'debt'},
  {bg:'swed:debt',ev:'debt',t:'名前を書かなくてよいと聞いて、兵たちは安心して証文を持ってきた。王が払った借金は、ぜんぶで2万タラントンにもなったといわれる。'},
@@ -2710,6 +2729,7 @@ const CH18=[
  {bg:'map:ecba18',pp:['eumenes'],t:'このころ、エウメネスとヘファイスティオンは仲が悪かった。ヘファイスティオンが、エウメネスの泊まるはずだった宿を、笛吹きにゆずってしまったことがある。エウメネスがおこって王にうったえると、王ははじめヘファイスティオンをしかったが、のちにはエウメネスにも腹を立てたという。'},
  {bg:'heph',ev:'hephD',t:'ところがそのさなか、親友ヘファイスティオンが熱を出してたおれ、そのまま亡くなってしまった。'},
  {bg:'heph',t:'アレクサンドロスは深く悲しみ、なきがらのそばをはなれず、何日も食べ物を口にしなかったという。'},
+ {bg:'heph',ev:'perdH',pp:['perdiccas'],t:'ヘファイスティオンがついていた、王のすぐ下の役目は、将軍ペルディッカスがつぐことになった。'},
  {bg:'heph',ev:'eumQ',t:'ヘファイスティオンと仲の悪かったエウメネスは、うたがわれるのをおそれて、葬儀のために進んでお金を出したという。'},
  {bg:'map:koss18',tag:['紀元前324年 冬','ザグロスの山々'],t:'冬になると、アレクサンドロスは、山に住むコッサイオイ人をせめることにした。コッサイオイ人は、山の上の村ににげこんでは、旅人や商人をおそっていたのだ。'}
 ];
@@ -2732,6 +2752,8 @@ const CH19=[
  {bg:'baby:gate',sp:'alex',t:'いちばんの予言者とは、うまく当てる者のことだ。'},
  {bg:'baby:gate',t:'アレクサンドロスは、神官たちのすすめる西の側から入ろうとしたが、沼地にはばまれた。そして結局、いつもの道から町に入った。'},
  {bg:'baby:court',ev:'envoys',t:'バビロンには、世界じゅうから使いが集まってきた。リビアやイタリア、エチオピアや、北のスキタイ……。人びとには、アレクサンドロスが、陸と海すべての王のように見えた。'},
+ {bg:'baby:court',ev:'cassL',pp:['cassander'],t:'マケドニアからは、アンティパトロスの息子カッサンドロスが、父の使いとしてやってきた。カッサンドロスは、ペルシアの人びとが王の前でひれふすのを見て、思わず笑ってしまった。'},
+ {bg:'baby:court',t:'アレクサンドロスはひどく怒り、カッサンドロスの頭をつかんで壁に打ちつけたという。何年もたってからも、カッサンドロスは大王の像を見ると、体がふるえたといわれる。'},
  {bg:'baby:court',pp:['heph'],t:'亡くなったヘファイスティオンのためには、目もくらむほど大きな火葬の台がつくられた。'},
  {bg:'map:arab19',ev:'arab',pp:['nearchus'],t:'アレクサンドロスは、つぎの遠征の準備をはじめた。船でアラビア半島をまわる計画だ。バビロンには大きな港がほられ、たくさんの船が集められた。'},
  {bg:'baby:river',ev:'diadem',t:'ある日、王は船で、川ぞいの沼地を見回っていた。強い風がふいて、王の頭の帯（ディアデム）が飛ばされ、葦にひっかかった。'},
@@ -2742,10 +2764,13 @@ const CH19=[
  {bg:'baby:diary',t:'――王はもう、声を出せなくなった。'},
  {bg:'baby:bed',ev:'farewell',pp:['troops'],t:'「王が死んだのでは」と心配した兵たちは、部屋に入れてほしいとうったえた。兵たちはひとりずつ、王のベッドの前を通りすぎた。王はもう話せなかったが、頭を少し上げ、目でひとりひとりにあいさつしたという。'},
  {bg:'baby:bed',work:'heir'},
+ {bg:'baby:bed',ev:'ring',pp:['perdiccas'],t:'そして王は、自分の指輪をはずして、ペルディッカスにわたしたといわれる。'},
  {bg:'baby:bed',ev:'death',t:'紀元前323年6月、アレクサンドロスは亡くなった。32歳だった。マケドニアを出てから、11年がたっていた。'},
  {bg:'map:all19',tag:['紀元前334年〜紀元前323年','東征のあしあと'],ev:'allroute',t:'ギリシアからエジプトへ、ペルシアをこえて、中央アジアとインダス川まで。アレクサンドロスは、行く先々に「アレクサンドリア」という名の町をつくった。'},
  {bg:'map:all19',t:'赤いピンが、アレクサンドリアのあった場所だ。エジプトのアレクサンドリアのほか、いまのアフガニスタンのヘラートやカンダハール、タジキスタンのホジェンドも、もとはアレクサンドリアだったといわれる。'},
  {bg:'map:succ19',tag:['紀元前323年〜','後継者たち'],ev:'succ',t:'アレクサンドロスが亡くなると、将軍たちは広い国をめぐって争いはじめた。「いちばん強い者」を決める争いは、40年あまりも続いた。'},
+ {bg:'map:succ19',trio:['ptolemy','perdiccas','lysimachus','seleucus'],t:'あの嵐の夜、ヒュダスペス川を大王と同じ舟でわたった仲間たちも、たがいに争うことになる。'},
+ {bg:'map:succ19',trio:['antigonus','cassander'],t:'小アジアを守りつづけた片目のアンティゴノスも、バビロンで大王を怒らせたカッサンドロスも、その争いにくわわっていく。'},
  {bg:'map:succ19',pp:['eumenes'],t:'ギリシア人のエウメネスは、最後まで王家に忠実な将軍として戦いつづけた。'},
  {bg:'map:succ19',pp:['ptolemy'],t:'やがて国は、大きく3つに分かれた。プトレマイオスはエジプトの王に、セレウコスはアジアの王に、アンティゴノスの一族はマケドニアの王になった。'},
  {bg:'map:succ19',t:'アレクサンドロスのなきがらは、プトレマイオスがエジプトへ運んだ。アレクサンドリアには大きな図書館がつくられ、世界じゅうから学問が集まった。'},
@@ -2846,7 +2871,7 @@ const CH24=[
  {bg:'map:kings24',tag:['紀元前316年〜','のこされた者たち'],sp:'hieronymus',t:'わたしはヒエロニュモス。友エウメネスを失ったあと、わたしはアンティゴノス様に仕えることになった。ここからは、わたしが見たことを語ろう。'},
  {bg:'map:kings24',pp:['antigonus'],t:'エウメネスがいなくなると、アジアではアンティゴノス様がいちばん強くなった。ほかの将軍たちは、それをおそれて手を組んだ。'},
  {bg:'map:kings24',tag:['紀元前316年〜','マケドニア'],pp:['cassander'],t:'大王のふるさとマケドニアは、カッサンドロスがおさめていた。カッサンドロスは大王の妹テッサロニケを妻にむかえ、その名をとった町テッサロニキをつくった。いまもギリシアで2番目に大きな町だ。'},
- {bg:'map:kings24',ev:'family',t:'けれども大王の家の人びとは、争いのなかで次々に命を落とした。大王の母オリュンピアスも、妻ロクサネも、そして大王の息子アレクサンドロス4世も、大人になる前に命をうばわれた。'},
+ {bg:'map:kings24',ev:'famend',t:'けれども大王の家の人びとは、争いのなかで次々に命を落とした。大王の母オリュンピアスも、妻ロクサネも、そして大王の息子アレクサンドロス4世も、大人になる前に命をうばわれた。'},
  {bg:'map:kings24',tag:['紀元前306年','王の年'],ev:'kings',pp:['demetrius'],t:'こうして、大王の家の王はだれもいなくなった。紀元前306年、アンティゴノス様と息子デメトリオス様は、自分たちから「王」を名のった。ほかの将軍たちも、次々に王を名のった。'},
  {bg:'map:kings24',sp:'hieronymus',t:'マケドニアは、大王の生まれた国だ。いつかマケドニアを手に入れる。それが、アンティゴノス家の願いだった。'},
  {bg:'map:rhodes24',tag:['紀元前305年','ロドス島'],pp:['rhodians'],t:'ロドス島は、東の海の商売でさかえた町だった。ロドスの人びとはエジプトのプトレマイオスと仲がよく、わたしたちの味方になることをことわった。'},
@@ -2875,6 +2900,7 @@ const CH25=[
  {bg:'map:ipsus25',tag:['紀元前302年','小アジア'],sp:'hieronymus',t:'イプソスの戦いの日のことは、いまも忘れられない。'},
  {bg:'map:ipsus25',pp:['lysimachus'],t:'王たちは、アンティゴノス様をたおすために手を組んだ。トラキアのリュシマコスは海をわたって小アジアに入り、マケドニアのカッサンドロスも兵を送った。'},
  {bg:'map:ipsus25',ev:'india',pp:['seleucus'],t:'東からは、バビロンのセレウコスがやってきた。セレウコスは、インドの王チャンドラグプタに東の土地をゆずるかわりに、500頭ともいわれる戦象を手に入れていた。'},
+ {bg:'map:ipsus25',trio:['lysimachus','seleucus'],t:'リュシマコスとセレウコスは、むかし、ヒュダスペス川を大王と同じ舟でわたった仲間だった。'},
  {bg:'map:ipsus25',pp:['demetrius'],t:'アンティゴノス様は、ギリシアで戦っていた息子デメトリオス様をよびもどした。'},
  {bg:'ipsus',tag:['紀元前301年','イプソス'],ev:'ipsus',pp:['antigonus'],t:'両軍は、小アジアのイプソスという土地で向かい合った。アンティゴノス様は、80歳をこえていた。'},
  {bg:'ipsus:ele',t:'敵には、何百頭もの象がいた。'},
@@ -2957,16 +2983,16 @@ const PEOPLE={
  porus:{n:'ポロス',k:'インドの王',t:'ヒュダスペス川の東を治めた王。象をならべて戦った。とらえられたとき「王としてあつかってほしい」と答え、国を返された。',ch:15,col:'#ff7a3c'},
  coenus:{n:'コイノス',k:'マケドニアの将',t:'父王フィリッポスのころからの将。スピタメネスをやぶり、ヒュダスペス川の戦いでは敵のうしろへまわりこんだ。',ch:15,col:'#4caf6a'},
  chaldeans:{n:'カルデア人の神官たち',k:'バビロンの神官',t:'バビロンの神官たち。星を観察して暦をつくり、うらないにもくわしかった。アレクサンドロスに「いまバビロンに入ってはならない」と告げた。',ch:19,grp:1},
- perdiccas:{n:'ペルディッカス',k:'国のまとめ役',t:'大王の将軍。大王の死後、ふたりの王にかわって国をまとめる役についた。エジプトに攻めこんだが、自分の将軍たちに殺された。',ch:20,col:'#c83a3a'},
+ perdiccas:{n:'ペルディッカス',k:'マケドニアの将',t:'マケドニアの王家に近い家の生まれの将軍。長槍の歩兵の部隊をひきい、いつも先頭に立って戦った。ヘファイスティオンの死後、その役目をついだ。',later:'大王の死のとき、王の指輪をわたされた。大王の死後、ふたりの王にかわって国をまとめる役についた。エジプトに攻めこんだが、自分の将軍たちに殺された。',ch:3,col:'#c83a3a'},
  neoptolemus:{n:'ネオプトレモス',k:'裏切った将軍',t:'エウメネスの味方だったが、裏切ってクラテロスの側についた。エウメネスとの一騎打ちでたおれた。',ch:20,col:'#7a7a9a'},
- antigonus:{n:'アンティゴノス',k:'片目の老将軍',t:'フィリッポスの時代から戦ってきた片目の将軍。大王の死後、アジアで大きな力をもち、エウメネスの最大の敵となった。',ch:21,col:'#9a5ac8'},
+ antigonus:{n:'アンティゴノス',k:'片目の将軍',t:'フィリッポスの時代から戦ってきた片目の将軍。大王が東へ進むあいだ、小アジアのフリュギアをまかされ、うしろを守りつづけた。',later:'大王の死後、アジアでいちばん強い将軍になり、エウメネスの最大の敵となった。息子デメトリオスとともに王を名のり、イプソスの戦いでたおれた。',ch:7,col:'#9a5ac8'},
  hieronymus:{n:'ヒエロニュモス',k:'カルディアの歴史家',t:'エウメネスと同じカルディア出身で、エウメネスの友。のちに後継者たちの時代の歴史を書いた。その本は、いまの歴史学者がこの時代を知る大事な手がかりになっている。',ch:21,col:'#3aa08a'},
  argyraspides:{n:'銀の盾隊',k:'大王の古参兵',t:'アレクサンドロスとともに戦ってきた古参の歩兵。銀でかざった盾を持っていた。60歳をこえる兵も多かったが、だれよりも強かった。',ch:22,grp:1},
  demetrius:{n:'デメトリオス',k:'アンティゴノスの息子',t:'アンティゴノスの息子で、父とともに王を名のった。町を攻める戦いが得意で「ポリオルケテス（町を攻め落とす者）」とよばれた。',ch:24,col:'#a85ac8'},
- cassander:{n:'カッサンドロス',k:'マケドニアの王',t:'将軍アンティパトロスの息子。マケドニアをおさめ、のちに王を名のった。大王の家の人びとの死にかかわった。',ch:24,col:'#5a7a5a'},
+ cassander:{n:'カッサンドロス',k:'アンティパトロスの息子',t:'マケドニアを守る将軍アンティパトロスの息子。父の使いとしてバビロンに来たが、大王をひどく怒らせた。',later:'大王の死後、マケドニアをおさめ、王を名のった。大王の家の人びとの死にかかわった。大王の妹の名をとって、町テッサロニキをつくった。',ch:19,col:'#5a7a5a'},
  rhodians:{n:'ロドスの人びと',k:'海の商人の町',t:'東の海の商売でさかえたロドス島の人びと。デメトリオスに1年近く囲まれても、町を守りぬいた。',ch:24,grp:1},
- seleucus:{n:'セレウコス',k:'バビロンの王',t:'大王の将軍のひとり。バビロンを中心に東の国々をおさめ、インドの王チャンドラグプタから多くの戦象を手に入れた。のちにシリアにアンティオキアの町をつくった。',ch:25,col:'#c85a3a'},
- lysimachus:{n:'リュシマコス',k:'トラキアの王',t:'大王の護衛の将軍のひとり。トラキアをおさめ、イプソスの戦いのあと小アジアの多くを手に入れた。',ch:25,col:'#c9a23a'},
+ seleucus:{n:'セレウコス',k:'近衛歩兵の隊長',t:'大王の近衛の歩兵をひきいた将。ヒュダスペス川を大王と同じ舟でわたった。スーサの結婚式でスピタメネスの娘アパメと結婚し、最後まで妻とともにいた。',later:'大王の死後、バビロンを中心に東の国々をおさめ、アジアの王になった。インドの王チャンドラグプタから多くの戦象を手に入れ、シリアにアンティオキアの町をつくった。',ch:15,col:'#c85a3a'},
+ lysimachus:{n:'リュシマコス',k:'近衛の将',t:'大王のそばで王を守る近衛のひとり。狩りでライオンに立ち向かおうとして、大王に止められたという。ヒュダスペス川を大王と同じ舟でわたった。',later:'大王の死後、トラキアの王になった。イプソスの戦いのあと、小アジアの多くを手に入れた。',ch:14,col:'#c9a23a'},
  troops:{n:'マケドニアの兵たち',k:'8年歩きつづけた兵',t:'マケドニアを出てから8年。ヒュファシス川で、もうこれ以上は進まないと言った。',ch:16,grp:1},
  nearchus:{n:'ネアルコス',k:'船隊の長',t:'アレクサンドロスの子どものころからの友。インダス川をくだる船隊をまかされた。',ch:16,col:'#4caf6a'},
  peucestas:{n:'ペウケスタス',k:'近衛の兵',t:'マッロイ人の町で、トロイアから持ってきた聖なる盾をかざし、傷ついたアレクサンドロスを守った。',ch:16,col:'#4caf6a'},
@@ -3000,7 +3026,8 @@ const CHART=[
   {a:'greece',b:'alex',l:'総大将にみとめる',ev:'league2',t:'コリントスに集まったポリスの代表が、ペルシアと戦う総大将としてみとめた。'},
   {a:'sparta',b:'alex',l:'くわわらない',ev:'league2',t:'「人の先に立つのが、スパルタのならわしだ」と答え、したがわなかった。'},
   {a:'diogenes',b:'alex',l:'どいてくれ',ev:'diog',t:'「日かげになる」と言われ、アレクサンドロスは「アレクサンドロスでなかったら、ディオゲネスになりたい」と言った。'}]},
- {h:620,nodes:{darius:[70,70],demos:[290,70],thebes:[180,230],alex:[180,400],antipater:[70,560]},rels:[
+ {h:620,nodes:{darius:[70,70],demos:[290,70],thebes:[180,230],alex:[180,400],antipater:[70,560],perdiccas:[300,560]},rels:[
+  {a:'perdiccas',b:'thebes',l:'まっ先に攻める',ev:'perdT',t:'命令を待たずにテーベの柵へ攻めかかり、大きな傷を負ったと伝えられる。'},
   {a:'darius',b:'demos',l:'お金を送る',ev:'gold',t:'ペルシアのお金で、アテネはテーベに武器を送った。'},
   {a:'demos',b:'thebes',l:'武器を送らせる',ev:'gold',t:'デモステネスは、テーベを助けるようにうったえた。'},
   {a:'thebes',b:'alex',l:'そむく',ev:'rumor',t:'アレクサンドロスが死んだといううわさを信じて立ち上がり、「ペルシアの大王とともに戦おう」とよびかけた。',ev2:'fall',t2:'うわさを信じて立ち上がったが、町はおさえられ、こわされた。'},
@@ -3021,13 +3048,15 @@ const CHART=[
   {a:'memnon',b:'alex',l:'町を守る',ev:'halicb',t:'ハリカルナッソスに立てこもり、海から兵と食べ物を受け取って戦った。',ev2:'burn',t2:'ハリカルナッソスを守りきれず、町に火をはなって海へのがれた。'},
   {a:'ephialtes',b:'alex',l:'夜に打って出る',ev:'halicb',t:'夜に城門から打って出て、攻城塔を焼こうとした。'},
   {a:'ada',b:'alex',l:'母と子',ev:'ada',t:'子のいないアダは、アレクサンドロスを養子にした。戦いのあと、カリアはアダにまかされた。'}]},
- {h:760,nodes:{memnon:[70,70],darius:[290,70],alex:[180,320],knot:[60,520],parmenion:[300,520],doctor:[180,690]},rels:[
+ {h:760,nodes:{memnon:[70,70],darius:[290,70],alex:[180,320],knot:[60,520],parmenion:[300,520],doctor:[180,690],antigonus:[320,200]},rels:[
+  {a:'alex',b:'antigonus',l:'フリュギアをまかせる',ev:'antiP',t:'大王が東へ進むあいだ、小アジアのフリュギアを守らせた。'},
   {a:'memnon',b:'darius',l:'病気で死ぬ',ev:'memdeath',t:'大王から艦隊をまかされ、エーゲ海で戦いを広げていたが、レスボス島で病気で死んだ。'},
   {a:'darius',b:'alex',l:'みずから大軍で',ev:'dariusmarch',t:'メムノンの死のあと、大王みずから大軍をひきいて、シリアまで来た。'},
   {a:'knot',b:'alex',l:'断ち切る',ev:'knot',t:'「といた者はアジアの王になる」という結び目を、剣で断ち切った。'},
   {a:'parmenion',b:'alex',l:'手紙で知らせる',ev:'letter',t:'「医者のフィリッポスが毒を飲ませようとしている」と手紙で知らせた。'},
   {a:'doctor',b:'alex',l:'命をあずける',ev:'drink',t:'手紙をわたし、その目の前で薬を飲みほした。王は数日で治った。'}]},
- {h:640,nodes:{amyntas:[70,70],darius:[290,70],alex:[180,320],heph:[60,540],sisyg:[300,540]},rels:[
+ {h:760,nodes:{amyntas:[70,70],darius:[290,70],alex:[180,320],heph:[60,540],sisyg:[300,540],antigonus:[180,700]},rels:[
+  {a:'antigonus',b:'darius',l:'反撃を打ち破る',m:.35,ev:'antiW',t:'イッソスからにげたペルシアの兵が小アジアで反撃してきたが、アンティゴノスが打ち破った。'},
   {a:'amyntas',b:'darius',l:'平野で待ちましょう',ev:'amyntas',t:'広い平野なら大軍の力を使えると、待つようにすすめた。ダレイオスは聞き入れず、せまいイッソスへ出ていった。'},
   {a:'darius',b:'alex',l:'イッソスでにげる',ev:'issusb',t:'戦車でせまられると向きを変えてにげ、弓と盾と王の上着をのこしていった。'},
   {a:'alex',b:'sisyg',l:'王の家族として',ev:'family',t:'のこされた大王の母や妻、子どもたちを、王の家族としてたいせつにあつかった。'},
@@ -3065,13 +3094,16 @@ const CHART=[
   {a:'ptolemy',b:'bessus',l:'とらえる',ev:'bessus',t:'兵をひきいて行き、ベッソスをとらえて連れてきた。'},
   {a:'spitamenes',b:'alex',l:'そむく',ev:'spit',t:'アレクサンドロスがヤクサルテス川にいるあいだに、マラカンダをかこんだ。'},
   {a:'scythians',b:'alex',l:'川をはさんで戦う',m:.25,ev:'jaxab',t:'向こう岸から矢をいかけたが、投石機とおとりの作戦でやぶれた。'}]},
- {h:790,nodes:{cleitus:[70,70],callisthenes:[290,70],alex:[180,320],spitamenes:[60,540],ariamazes:[300,540],roxana:[180,720]},rels:[
+ {h:790,nodes:{cleitus:[70,70],callisthenes:[290,70],alex:[180,320],spitamenes:[60,540],ariamazes:[300,540],roxana:[180,720],lysimachus:[310,220]},rels:[
+  {a:'alex',b:'lysimachus',l:'下がれ',ev:'lion',t:'ライオンに立ち向かおうとしたリュシマコスを止めて、ひとりでしとめた。'},
   {a:'cleitus',b:'alex',l:'宴会で言い合う',ev:'cleitus',t:'グラニコス川で王の命を救った。宴会での言い合いのすえ、アレクサンドロスにさされて死んだ。'},
   {a:'callisthenes',b:'alex',l:'ひれふす礼に反対',ev:'prosk',t:'ペルシア風に王の前でひれふす礼に、反対した。'},
   {a:'spitamenes',b:'alex',l:'にげまわる',ev:'spit2',t:'各地をおそったが、コイノスにやぶれ、仲間の遊牧の人びとに殺された。'},
   {a:'ariamazes',b:'alex',l:'翼のある兵',ev:'srockb',t:'「翼のある兵でも連れてこい」とあざけったが、崖を登った兵を見て降伏した。'},
   {a:'alex',b:'roxana',l:'結婚',m:.62,ev:'roxana',t:'ソグディアナの岩山でとらえられたロクサネを、妻にむかえた。'}]},
- {h:790,nodes:{taxiles:[70,70],porus:[290,70],alex:[180,320],craterus:[60,540],coenus:[300,540],bucephalas:[180,720]},rels:[
+ {h:860,nodes:{taxiles:[70,70],porus:[290,70],alex:[180,320],craterus:[60,540],coenus:[300,540],bucephalas:[180,720],seleucus:[50,790],lysimachus:[310,790]},rels:[
+  {a:'seleucus',b:'alex',l:'同じ舟でわたる',m:.3,ev:'boat',t:'嵐の夜、大王と同じ小舟で川をわたった。近衛の歩兵をひきいて戦った。'},
+  {a:'alex',b:'lysimachus',l:'同じ舟でわたる',m:.7,ev:'boat',t:'嵐の夜、大王と同じ小舟で川をわたった。'},
   {a:'taxiles',b:'porus',l:'敵どうし',t:'となりあう国の王どうしで、仲がわるかった。'},
   {a:'taxiles',b:'alex',l:'仲間になる',ev:'taxila',t:'贈り物と象を連れてむかえ、仲間になった。'},
   {a:'alex',b:'porus',l:'王としてあつかう',ev:'porusm',t:'「王としてあつかってほしい」と答えたポロスに、国を返した。'},
@@ -3090,14 +3122,18 @@ const CHART=[
   {a:'nearchus',b:'alex',l:'海から再会',ev:'nearchusR',t:'海の旅を終えて、カルマニアで王と再会した。'},
   {a:'craterus',b:'alex',l:'北の道から合流',ev:'carm',t:'象と年をとった兵をつれて北の道を進み、カルマニアで合流した。'},
   {a:'alex',b:'cyrus',l:'墓を直す',ev:'cyrus',t:'あらされたキュロス大王の墓を、元通りに直させた。'}]},
- {h:780,nodes:{heph:[60,70],stateira:[300,70],alex:[180,320],eumenes:[40,420],troops:[60,560],craterus:[160,710],ptolemy:[300,540]},rels:[
+ {h:880,nodes:{heph:[60,70],stateira:[300,70],alex:[180,320],eumenes:[40,420],troops:[60,560],craterus:[160,710],ptolemy:[300,540],seleucus:[310,190],perdiccas:[300,820]},rels:[
+  {a:'seleucus',b:'alex',l:'スーサで結婚',ev:'apama',t:'スーサの結婚式で、スピタメネスの娘アパメと結婚した。最後まで妻として大切にした。'},
+  {a:'alex',b:'perdiccas',l:'親友の役目をまかせる',m:.75,ev:'perdH',t:'ヘファイスティオンの死後、王のすぐ下の役目を、ペルディッカスにまかせた。'},
   {a:'eumenes',b:'heph',l:'宿をめぐるけんか',ev:'eumQ',t:'宿を笛吹きにゆずられて、エウメネスがおこった。仲が悪かったが、ヘファイスティオンの死後は葬儀にお金を出した。'},
   {a:'alex',b:'stateira',l:'結婚',ev:'swedd',t:'スーサの結婚式で、ダレイオスの娘スタテイラと結婚した。'},
   {a:'heph',b:'alex',l:'親友の死',ev:'hephD',t:'エクバタナで熱を出して亡くなった。アレクサンドロスは深く悲しんだ。'},
   {a:'troops',b:'alex',l:'騒ぎと仲直り',ev:'recon',t:'オピスで王に反発したが、泣いてあやまり、「みんな親せきだ」と仲直りした。'},
   {a:'craterus',b:'troops',l:'故郷へつれて帰る',ev:'home',t:'1万人の古参兵をつれて、マケドニアへ帰った。'},
   {a:'ptolemy',b:'alex',l:'別の道から攻める',ev:'kossB',t:'冬の山で、別の道から回ってコッサイオイ人を攻めた。'}]},
- {h:780,nodes:{troops:[70,70],eumenes:[290,70],alex:[180,320],nearchus:[40,540],ptolemy:[320,540],chaldeans:[180,700]},rels:[
+ {h:780,nodes:{troops:[70,70],eumenes:[290,70],alex:[180,320],nearchus:[40,540],ptolemy:[320,540],chaldeans:[180,700],perdiccas:[40,320],cassander:[320,320]},rels:[
+  {a:'alex',b:'perdiccas',l:'指輪をわたす',ev:'ring',t:'死の床で、自分の指輪をはずしてペルディッカスにわたしたといわれる。'},
+  {a:'cassander',b:'alex',l:'笑って怒らせる',ev:'cassL',t:'ひれふす礼を笑い、大王に頭を壁に打ちつけられたという。'},
   {a:'chaldeans',b:'alex',l:'入ってはならない',m:.4,ev:'omen',t:'バビロンに入る前の王に、神のお告げとして「いま入ってはならない」と告げた。'},
   {a:'troops',b:'alex',l:'目であいさつ',ev:'farewell',t:'話せなくなった王の前を、兵たちがひとりずつ通りすぎた。王は目であいさつしたという。'},
   {a:'eumenes',b:'alex',l:'王の日誌',ev:'diary',t:'王の最後の病のようすは「王の日誌」に書き残されたといわれる。'},
@@ -3127,7 +3163,7 @@ const CHART=[
   {a:'cassander',b:'antigonus',l:'手を組んで対抗',ev:'kings',t:'強くなりすぎたアンティゴノスに、ほかの王たちと手を組んで対抗した。'},
   {a:'demetrius',b:'rhodians',l:'1年近く囲む',ev:'siege',t:'巨大な攻城塔ヘレポリスで攻めたが、町は落ちなかった。'},
   {a:'ptolemy',b:'rhodians',l:'助ける・救い主',ev:'rhodB',t:'海をこえてロドスを助け、「救い主（ソテル）」とよばれた。'}]},
- {h:720,nodes:{seleucus:[60,80],lysimachus:[300,80],antigonus:[180,340],demetrius:[300,600],ptolemy:[60,600]},rels:[
+ {h:720,ev:'ipsus',nodes:{seleucus:[60,80],lysimachus:[300,80],antigonus:[180,340],demetrius:[300,600],ptolemy:[60,600]},rels:[
   {a:'seleucus',b:'antigonus',l:'イプソスで戦う',ev:'ipsus',t:'象の大軍をひきいて、アンティゴノスと戦った。'},
   {a:'lysimachus',b:'seleucus',l:'手を組む',ev:'ipsus',t:'アンティゴノスをたおすため、手を組んだ。'},
   {a:'demetrius',b:'antigonus',l:'助けにもどれなかった',m:.35,ev:'antiD',t:'深追いしたあと、象の壁にはばまれて、父のもとへもどれなかった。'},
@@ -3160,6 +3196,7 @@ const EVENTS=[
  {id:'march',ch:3,y:'紀元前335年',n:'2週間の行軍',img:'map:march',t:'北の山から山道をかけぬけ、2週間ほどでテーベの前にあらわれた。'},
  {id:'call',ch:3,y:'紀元前335年',n:'塔の上からのよびかけ',img:'thebes:tower',t:'テーベの人びとは「ペルシアの大王とともに、ギリシアの自由のために戦おう」とよびかけた。'},
  {id:'thebesb',ch:3,y:'紀元前335年',n:'テーベの戦い',img:'thebes:fall',b:1,t:'2重の柵をやぶり、にげるテーベ軍を追って門からなだれこんだ。'},
+ {id:'perdT',ch:3,y:'紀元前335年',n:'命令を待たずに',img:'thebes:fall',t:'ペルディッカスが命令を待たずに柵へ攻めかかり、戦いがはじまったと伝えられる。'},
  {id:'fall',ch:3,y:'紀元前335年',n:'こわされたテーベ',img:'thebes:ruin',t:'みせしめに町はこわされ、人びとはどれいとして売られた。詩人ピンダロスの家だけはのこされた。'},
  {id:'antip',ch:3,y:'紀元前334年',n:'ギリシアの見張り',img:'map:antip',t:'将軍アンティパトロスに歩兵1万2千と騎兵1500をあずけ、ギリシアを見張らせた。'},
  {id:'cross',ch:4,y:'紀元前334年 春',n:'アジアへわたる',img:'strait:throw',t:'ヘレスポントスをわたり、船の先からアジアの岸へ槍を投げた。'},
@@ -3183,6 +3220,7 @@ const EVENTS=[
  {id:'cooks',ch:6,y:'紀元前334年 冬',n:'アダの料理人',img:'ada:cooks',t:'「朝ごはんの料理人は夜明け前の行軍、夕ごはんの料理人は少なめの朝ごはん」と答えた。'},
  {id:'memsea',ch:6,y:'紀元前333年 春',n:'メムノンの海の反撃',img:'map:memsea',t:'メムノンは艦隊でキオス島やレスボス島を取りもどし、ギリシアをゆさぶろうとした。'},
  {id:'gordmeet',ch:7,y:'紀元前333年 春',n:'ゴルディオンで合流',img:'gordion:merge',t:'パルメニオンの軍と、家から帰ってきた兵たちが、ゴルディオンで合流した。'},
+ {id:'antiP',ch:7,y:'紀元前333年 春',n:'フリュギアの守り',img:'gordion:merge',t:'片目の将軍アンティゴノスが、フリュギアをまかされ、うしろを守ることになった。'},
  {id:'memdeath',ch:7,y:'紀元前333年',n:'メムノンの死',img:'gordion',t:'エーゲ海で戦いを広げていたメムノンが、レスボス島で病気で死んだ。'},
  {id:'knot',ch:7,y:'紀元前333年 春',n:'ゴルディオスの結び目',img:'gknot:after',t:'「といた者はアジアの王になる」という結び目を、剣で断ち切った。'},
  {id:'thunder',ch:7,y:'紀元前333年 春',n:'雷の夜',img:'gordion:storm',t:'その夜の雷と雨は、神々がみとめたしるしだと受けとられた。'},
@@ -3195,6 +3233,7 @@ const EVENTS=[
  {id:'pinarus',ch:8,y:'紀元前333年 秋',n:'ピナロス川',img:'issus',t:'海と山にはさまれたせまい土地で、川をはさんで向かい合った。'},
  {id:'issusb',ch:8,y:'紀元前333年 秋',n:'イッソスの戦い',img:'issus:flee',b:1,t:'大王の戦車にせまり、ダレイオスをにげさせた。'},
  {id:'family',ch:8,y:'紀元前333年 秋',n:'この者もアレクサンドロス',img:'dtent:family',t:'大王の母が、ヘファイスティオンを王とまちがえた。'},
+ {id:'antiW',ch:8,y:'紀元前332年',n:'うしろの守り',img:'map:gorda',t:'イッソスからにげたペルシアの兵の反撃を、アンティゴノスが打ち破った。'},
  {id:'phoen',ch:8,y:'紀元前333年 冬',n:'フェニキアへ',img:'map:phoen',t:'ダレイオスを追わず、ペルシアの艦隊の港があるフェニキアへ向かった。'},
  {id:'letter1',ch:9,y:'紀元前333年 冬',n:'大王の手紙',img:'camp',t:'家族を返してほしいという手紙に、「わたしをアジアの王とよべ」と答えた。'},
  {id:'tyrerefuse',ch:9,y:'紀元前332年 1月',n:'町には入れない',img:'tyre',t:'テュロスは、アレクサンドロスが町に入ることをことわった。'},
@@ -3235,6 +3274,7 @@ const EVENTS=[
  {id:'jaxab',ch:13,y:'紀元前329年 秋',n:'ヤクサルテス川の戦い',img:'jaxa:fight',b:1,t:'おとりの騎兵でスキタイをさそい出し、まわりからかこんでやぶった。'},
  {id:'ill',ch:13,y:'紀元前329年 秋',n:'わるい水',img:'jaxa:won',t:'追いかけるとちゅうで川のわるい水を飲み、アレクサンドロスは病気になった。'},
  {id:'spit',ch:13,y:'紀元前329年 秋',n:'スピタメネスがそむく',img:'map:spit13',t:'スピタメネスがマラカンダをかこみ、助けに来た部隊を待ちぶせしてたおした。'},
+ {id:'lion',ch:14,y:'紀元前328年',n:'ライオン狩り',img:'map:sog14',t:'ライオンに立ち向かおうとしたリュシマコスを止めて、大王がひとりでしとめた。'},
  {id:'cleitus',ch:14,y:'紀元前328年 秋',n:'クレイトスの死',img:'feast:clash',t:'宴会での言い合いから、命の恩人クレイトスをさしてしまった。アレクサンドロスは3日のあいだ悲しみにしずんだ。'},
  {id:'spit2',ch:14,y:'紀元前328年 冬',n:'スピタメネスの最期',img:'map:sog14',t:'コイノスにやぶれたスピタメネスは、仲間だった遊牧の人びとに殺された。'},
  {id:'rock',ch:14,y:'紀元前327年 春',n:'岩山のとりで',img:'rock',t:'切り立った崖の上のとりでに、ソグディアナの人びとがたてこもった。'},
@@ -3246,6 +3286,7 @@ const EVENTS=[
  {id:'taxila',ch:15,y:'紀元前326年 春',n:'タクシラの王',img:'taxila',t:'タクシラの王タクシレスが、贈り物と象を連れてむかえ、仲間になった。'},
  {id:'porusw',ch:15,y:'紀元前326年 夏',n:'川の向こうの象',img:'hydas',t:'雨の季節で水かさのふえたヒュダスペス川の向こうに、ポロスが象をならべて待ちかまえた。'},
  {id:'storm',ch:15,y:'紀元前326年 夏',n:'嵐の夜の川わたり',img:'hydas:night',t:'毎晩さわいで敵をなれさせ、嵐の夜に上流の島かげから川をわたった。'},
+ {id:'boat',ch:15,y:'紀元前326年 夏',n:'同じ舟の仲間',img:'hydas:boat',t:'嵐の夜、大王と同じ舟に、プトレマイオス、ペルディッカス、リュシマコス、セレウコスが乗っていた。'},
  {id:'hydab',ch:15,y:'紀元前326年 夏',n:'ヒュダスペス川の戦い',img:'hydas:fight',b:1,t:'矢と槍で傷ついた象があばれ出し、ポロスの軍はくずれた。'},
  {id:'porusm',ch:15,y:'紀元前326年 夏',n:'王としてあつかう',img:'hydas:porus',t:'「王としてあつかってほしい」と答えたポロスに、国を返した。'},
  {id:'buce',ch:15,y:'紀元前326年 夏',n:'ブケファラスの死',img:'hydas:buce',t:'少年の日から共に戦った愛馬が死んだ。その名をとって町「ブケファラ」をつくった。'},
@@ -3267,21 +3308,25 @@ const EVENTS=[
  {id:'nearchusR',ch:17,y:'紀元前325年 冬',n:'ネアルコスとの再会',img:'carm',t:'海の旅を終えたネアルコスと再会した。「船隊の無事は、アジアを手に入れたことよりうれしい」。'},
  {id:'cyrus',ch:17,y:'紀元前324年 春',n:'キュロス大王の墓',img:'cyrus',t:'パサルガダエで、あらされたキュロス大王の墓を直させた。'},
  {id:'swedd',ch:18,y:'紀元前324年 春',n:'スーサの結婚式',img:'swed',t:'アレクサンドロスはスタテイラと、将軍たち80人あまりもペルシアの娘たちと結婚した。'},
+ {id:'apama',ch:18,y:'紀元前324年 春',n:'セレウコスとアパメ',img:'swed',t:'セレウコスは、スピタメネスの娘アパメと結婚し、最後まで妻とした。'},
  {id:'debt',ch:18,y:'紀元前324年 春',n:'兵の借金を払う',img:'swed:debt',t:'名前を聞かずに、証文を持ってきた兵の借金を払った。'},
  {id:'epig',ch:18,y:'紀元前324年 春',n:'後継ぎたち',img:'swed:epig',t:'マケドニア風の戦い方を学んだペルシアの若者3万人がやってきた。'},
  {id:'opis',ch:18,y:'紀元前324年 夏',n:'オピスの騒ぎ',img:'opis:angry',t:'故郷に帰す話をきっかけに、兵たちが王に反発した。'},
  {id:'recon',ch:18,y:'紀元前324年 夏',n:'仲直り',img:'opis:tears',t:'兵たちは武器をおいて泣いてたのみ、王は「みんな親せきだ」と答えた。'},
  {id:'home',ch:18,y:'紀元前324年 夏',n:'古参兵の帰国',img:'map:opis18',t:'1万人の古参兵が、クラテロスにつれられてマケドニアへ帰った。'},
  {id:'hephD',ch:18,y:'紀元前324年 秋',n:'ヘファイスティオンの死',img:'heph',t:'エクバタナで、親友ヘファイスティオンが亡くなった。'},
+ {id:'perdH',ch:18,y:'紀元前324年 秋',n:'ペルディッカスがつぐ',img:'heph',t:'ヘファイスティオンの役目を、ペルディッカスがついだ。'},
  {id:'eumQ',ch:18,y:'紀元前324年 秋',n:'エウメネスとヘファイスティオン',img:'heph',t:'仲の悪かったエウメネスは、うたがわれるのをおそれ、葬儀に進んでお金を出したといわれる。'},
  {id:'kossB',ch:18,y:'紀元前324年 冬',n:'冬の山の戦い',img:'koss',b:1,t:'冬の山で、かくれたコッサイオイ人の村を攻めた。'},
  {id:'kossS',ch:18,y:'紀元前323年 春',n:'コッサイオイ人の降参',img:'koss:surr',t:'40日ほどで、コッサイオイ人はすべて降参した。'},
  {id:'omen',ch:19,y:'紀元前323年 春',n:'神官のお告げ',img:'baby:gate',t:'バビロンの神官たちが「いま、バビロンに入ってはなりません」と告げた。'},
  {id:'envoys',ch:19,y:'紀元前323年 春',n:'世界じゅうからの使い',img:'baby:court',t:'リビアやイタリア、エチオピアやスキタイから、使いが集まってきた。'},
+ {id:'cassL',ch:19,y:'紀元前323年 春',n:'笑ったカッサンドロス',img:'baby:court',t:'ひれふす礼を笑ったカッサンドロスに、大王はひどく怒った。'},
  {id:'arab',ch:19,y:'紀元前323年 春',n:'アラビア遠征の計画',img:'map:arab19',t:'船でアラビア半島をまわる遠征の準備をはじめた。'},
  {id:'diadem',ch:19,y:'紀元前323年 春',n:'飛ばされた頭の帯',img:'baby:river',t:'沼地で、王の頭の帯が風に飛ばされた。人びとは悪いしるしだとささやいた。'},
  {id:'diary',ch:19,y:'紀元前323年 6月',n:'王の日誌',img:'baby:diary',t:'王の病のようすが、一日ごとに書き残されたといわれる。'},
  {id:'farewell',ch:19,y:'紀元前323年 6月',n:'兵たちとの別れ',img:'baby:bed',t:'話せなくなった王の前を、兵たちがひとりずつ通りすぎた。'},
+ {id:'ring',ch:19,y:'紀元前323年 6月',n:'王の指輪',img:'baby:bed',t:'王は、自分の指輪をペルディッカスにわたしたといわれる。'},
  {id:'death',ch:19,y:'紀元前323年 6月',n:'アレクサンドロスの死',img:'baby:bed',t:'バビロンで、32歳で亡くなった。'},
  {id:'allroute',ch:19,y:'紀元前334年〜323年',n:'東征のあしあと',img:'map:all19',t:'ギリシアからインダス川まで、11年におよぶ遠征だった。'},
  {id:'succ',ch:19,y:'紀元前323年〜',n:'後継者たちの争い',img:'map:succ19',t:'将軍たちが国をめぐって争い、国はやがて3つに分かれた。'},
@@ -3305,7 +3350,7 @@ const EVENTS=[
  {id:'hand',ch:23,y:'紀元前316年',n:'エウメネスの最期',img:'field:hand',t:'銀の盾隊はエウメネスをアンティゴノスにわたし、エウメネスは命をうばわれた。'},
  {id:'hiero',ch:23,y:'紀元前316年〜',n:'ヒエロニュモスの歴史',img:'nora:oath',t:'エウメネスの友ヒエロニュモスが、後継者たちの時代の歴史を書きのこした。'},
  {id:'end2',ch:23,y:'紀元前316年〜',n:'つづく争い',img:'map:succ19',t:'エウメネスの死のあとも、のこされた将軍たちの争いは続いた。'},
- {id:'family',ch:24,y:'紀元前316年〜',n:'大王の家の終わり',img:'map:kings24',t:'大王の母、妻、息子が、争いのなかで命を落とした。'},
+ {id:'famend',ch:24,y:'紀元前316年〜',n:'大王の家の終わり',img:'map:kings24',t:'大王の母、妻、息子が、争いのなかで命を落とした。'},
  {id:'kings',ch:24,y:'紀元前306年',n:'王の年',img:'map:kings24',t:'アンティゴノスとデメトリオスが王を名のり、ほかの将軍たちも次々に王になった。'},
  {id:'siege',ch:24,y:'紀元前305年',n:'ロドスの包囲',img:'rhodes',t:'デメトリオスが、巨大な攻城塔ヘレポリスでロドスの町を囲んだ。'},
  {id:'mud',ch:24,y:'紀元前305年',n:'泥にはまった塔',img:'rhodes:mud',t:'水と泥を流しこんで、ヘレポリスを動けなくしたといわれる。'},
@@ -3374,7 +3419,7 @@ $('#rbody').addEventListener('click',e=>{
  if(cc){recCh=+cc.dataset.c;renderRec();return;}
  if(r){const R2=recRels[+r.dataset.r],a=PEOPLE[R2.a],b=PEOPLE[R2.b];const t=R2.ev2&&evOk(R2.ev2)?R2.t2:R2.t;
   recSheet(`<div class="rpair"><div><div class="rpi">${POR[R2.a]}</div><small>${a.n}</small></div><span>${R2.l}</span><div><div class="rpi">${POR[R2.b]}</div><small>${b.n}</small></div></div><p>${t}</p>`);}
- else if(p){const k=p.dataset.p,q=PEOPLE[k];recSheet(`<div class="rper"><div class="rpimg">${POR[k]}</div><div><small>${q.k}</small><b>${q.n}</b><p>${q.t}</p></div></div>`);}
+ else if(p){const k=p.dataset.p,q=PEOPLE[k];const lt=q.later?(chCleared(19)?`<p class="later"><b>のちに</b>${q.later}</p>`:'<p class="later">この人は、のちに……</p>'):'';recSheet(`<div class="rper"><div class="rpimg">${POR[k]}</div><div><small>${q.k}</small><b>${q.n}</b><p>${q.t}</p>${lt}</div></div>`);}
  else if(ev){evList=EVENTS.map((x,i)=>i).filter(i=>evOk(EVENTS[i].id));showEv(evList.indexOf(+ev.dataset.e));}
 });
 document.querySelectorAll('#rec .tabs button').forEach(b=>b.onclick=()=>{recTab=b.dataset.t;renderRec();});
@@ -3848,7 +3893,7 @@ function nextLine(){
  if(l.tag){$('#dtag').innerHTML=`<small>${l.tag[0]}</small><b>${l.tag[1]}</b>`;$('#dtag').hidden=false;}
  const p=$('#dpor'),ph=(l.sp||l.por)?POR[l.sp||l.por]:'';p.innerHTML=ph;p.className='dpor'+(l.right?' r':'');p.style.display=ph?'':'none';
  $('#dnm').textContent=l.sp?(l.nm||NAMES[l.sp]):(l.nm||'');$('#dnm').hidden=!(l.sp||l.nm);
- {const tr=$('#trio'),key=(l.trio||[]).join(',');if(key!==tr.dataset.k){tr.dataset.k=key;tr.innerHTML=(l.trio||[]).map((k,i)=>`<div class="tf${k==='caesar'?' c':''}" style="animation-delay:${l.trio.length>1?.3+i*.7:.2}s">${POR[k].replace(/viewBox="[^"]*"/,'viewBox="24 26 92 92" preserveAspectRatio="xMidYMid slice"')}<span>${(PEOPLE[k]||{}).n||NAMES[k]||''}</span></div>`).join('');}}
+ {const tr=$('#trio'),key=(l.trio||[]).join(',');if(key!==tr.dataset.k){tr.dataset.k=key;tr.classList.toggle('q',(l.trio||[]).length>3);tr.innerHTML=(l.trio||[]).map((k,i)=>`<div class="tf${k==='caesar'?' c':''}" style="animation-delay:${l.trio.length>1?.3+i*.7:.2}s">${POR[k].replace(/viewBox="[^"]*"/,'viewBox="24 26 92 92" preserveAspectRatio="xMidYMid slice"')}<span>${(PEOPLE[k]||{}).n||NAMES[k]||''}</span></div>`).join('');}}
  $('#dnote').textContent=l.note||'';$('#dnote').hidden=!l.note;
  const hr=$('#hero');hr.className='hero';hr.innerHTML=l.hero?POR[l.hero]:'';if(l.hero){void hr.offsetWidth;hr.className='hero on'+(reduce?' now':'');}
  const el=$('#dtx');clearInterval(tl.typing);tl.full=l.t;
@@ -3915,7 +3960,7 @@ function decorCH(g){
 }
 const MAPTH=['SSQQgQQQ','SSYPPPPP','YYYPPPPP','PPYYYPYY','PPPPPPPP','YYPYYYPY','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP'];
 function mkUnitsTH(){
- const P=(id,x,y)=>({id,side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:'長槍の歩兵',x,y,mhp:22,atk:8,def:5,mov:3,pila:0});
+ const P=(id,x,y)=>({id,side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:id==='p2'?'ペルディッカスの歩兵':'長槍の歩兵',x,y,mhp:22,atk:8,def:5,mov:3,pila:0});
  const HY=(id,x,y)=>({id,side:'r',kind:'hyp',sk:'v',ban:BAN.mac,name:'近衛の歩兵',x,y,mhp:20,atk:8,def:5,mov:3,pila:0});
  const GA=(id,x,y)=>({id,side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:'カドメイアの守備兵',x,y,mhp:20,hp0:16,atk:7,def:4,mov:3,pila:0});
  const T=(id,x,y,o={})=>Object.assign({id,side:'e',kind:'hop',sk:'t',name:'テーベ軍',x,y,mhp:18,atk:7,def:3,mov:3,pila:0,shield:true,mode:'wait',ban:BAN.theb},o);
@@ -4068,7 +4113,7 @@ function decorTY(g){
 }
 const MAPGA=['PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP'];
 function mkUnitsGA(){
- const P=(id,x,y)=>({id,side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:'長槍の歩兵',x,y,mhp:22,atk:8,def:5,mov:3,pila:0});
+ const P=(id,x,y)=>({id,side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:id==='p2'?'ペルディッカスの歩兵':'長槍の歩兵',x,y,mhp:22,atk:8,def:5,mov:3,pila:0});
  const CO=(id,x,y)=>({id,side:'r',kind:'mcav',name:'仲間の騎兵',x,y,mhp:18,atk:8,def:3,mov:5,pila:0});
  const QC=(id,x,y,o={})=>Object.assign({id,side:'e',kind:'qcav',name:'ペルシアの騎兵',x,y,mhp:15,atk:5,def:3,mov:4,pila:0,shield:false,mode:'hold'},o);
  const PE=(id,sk,name,x,y,o={})=>Object.assign({id,side:'e',kind:'hop',sk,name,x,y,mhp:16,atk:5,def:3,mov:3,pila:0,shield:true,mode:'wait',ban:BAN.per},o);
@@ -4207,9 +4252,9 @@ function mkUnitsHY(){
  const EL=(id,x,y,o={})=>Object.assign({id,side:'e',kind:'eleph',sk:'in',name:'戦象',x,y,mhp:18,atk:9,def:4,mov:2,pila:0,shield:false,mode:'atk'},o);
  const IN=(id,x,y,o={})=>Object.assign({id,side:'e',kind:'hop',sk:'in',ban:BAN.ind,name:'インドの歩兵',x,y,mhp:16,atk:6,def:3,mov:2,pila:0,shield:false,mode:'hold'},o);
  const a=[{id:'cae',side:'r',kind:'acav',ld:1,name:'アレクサンドロス',x:6,y:7,mhp:24,atk:9,def:5,mov:5,pila:0},
-  CO('c1',7,7),CO('c2',5,8),CO('coe',1,7,{name:'コイノスの騎兵'}),CO('c3',0,8,{name:'騎馬の槍兵',atk:7,mhp:16}),
+  CO('c1',7,7),CO('c2',5,8,{name:'ペルディッカスの騎兵'}),CO('coe',1,7,{name:'コイノスの騎兵'}),CO('c3',0,8,{name:'騎馬の槍兵',atk:7,mhp:16}),
   P('p1',2,7),P('p2',3,7),P('p3',4,7),
-  {id:'h1',side:'r',kind:'hyp',sk:'v',ban:BAN.mac,name:'おのを持つ近衛の歩兵',x:3,y:8,mhp:20,atk:7,def:4,mov:3,pila:0,antiEle:true},
+  {id:'h1',side:'r',kind:'hyp',sk:'v',ban:BAN.mac,name:'セレウコスの近衛歩兵',x:3,y:8,mhp:20,atk:7,def:4,mov:3,pila:0,antiEle:true},
   {id:'ar1',side:'r',kind:'arch',sk:'ar',ban:BAN.mac,name:'弓兵',x:2,y:8,mhp:14,atk:5,def:2,mov:3,pila:4,sling:true},
   {id:'ag1',side:'r',kind:'arch',sk:'ar',ban:BAN.mac,name:'アグリアネス人の投げ槍兵',x:4,y:8,mhp:14,atk:6,def:2,mov:4,pila:3,sling:true},
   EL('porus',4,1,{name:'ポロス',mhp:30,atk:10,def:5,ld:1,ridge:true,mode:'hold'}),

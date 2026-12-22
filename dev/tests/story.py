@@ -36,7 +36,7 @@ async def main():
       if await pg.locator('#battle.on').count():print(i,'-- battle');await pg.screenshot(path=f'/tmp/st_battle_{i}.png');break
       r=await pg.evaluate("()=>[document.querySelector('#dnm').hidden?'':document.querySelector('#dnm').textContent,document.querySelector('#dtx').textContent.slice(0,40),window.__bgm.want,window.__gal().cur&&0]")
       if r!=last:print(i,r,flush=True);last=r
-      if str(i) in shots:await pg.wait_for_timeout(1500);await pg.screenshot(path=f'/tmp/st_{sys.argv[1]}_{i}.png')
+      if str(i) in shots:await pg.wait_for_timeout(3500);await pg.screenshot(path=f'/tmp/st_{sys.argv[1]}_{i}.png')
       await pg.mouse.click(200,650);await pg.wait_for_timeout(250);await pg.mouse.click(200,650);await pg.wait_for_timeout(1200)
     await b.close()
 asyncio.run(main())
