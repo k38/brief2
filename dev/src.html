@@ -2843,53 +2843,60 @@ const POST23=[
 ];
 
 const CH24=[
- {bg:'map:kings24',tag:['紀元前316年〜','のこされた者たち'],pp:['antigonus'],t:'エウメネスがいなくなると、アジアではアンティゴノスがいちばん強くなった。ほかの将軍たちは、それをおそれて手を組んだ。'},
- {bg:'map:kings24',pp:['cassander'],t:'マケドニアではカッサンドロス、トラキアではリュシマコス、エジプトではプトレマイオス、バビロンではセレウコスが、それぞれ力をもっていた。'},
- {bg:'map:kings24',ev:'family',t:'大王の家の人びとは、争いのなかで次々に命を落とした。大王の母オリュンピアスも、妻ロクサネも、そして大王の息子アレクサンドロス4世も、大人になる前に命をうばわれた。'},
- {bg:'map:kings24',tag:['紀元前306年','王の年'],ev:'kings',pp:['demetrius'],t:'こうして、大王の家の王はだれもいなくなった。紀元前306年、アンティゴノスと息子デメトリオスは、自分たちから「王」を名のった。ほかの将軍たちも、それにならって次々に王を名のった。'},
- {bg:'map:rhodes24',tag:['紀元前305年','ロドス島'],pp:['rhodians'],t:'ロドス島は、東の海の商売でさかえた町だった。ロドスの人びとは、エジプトのプトレマイオスとも仲がよく、アンティゴノスの側について戦うことをことわった。'},
- {bg:'rhodes',ev:'siege',t:'おこったデメトリオスは、大軍と、たくさんの攻城兵器をひきいて、ロドスの町を囲んだ。'},
- {bg:'rhodes',pp:['demetrius'],t:'なかでも目をひいたのが、「ヘレポリス（町を落とすもの）」とよばれる巨大な攻城塔だった。9階建てで、鉄の板でおおわれ、何千人もの兵でおして動かしたという。'},
- {bg:'rhodes',work:'mud'},
- {bg:'rhodes',t:'城壁の内側から穴をあけて、塔の進む道に水と泥を流しこもう。'}
+ {bg:'map:kings24',tag:['紀元前316年〜','のこされた者たち'],sp:'hieronymus',t:'わたしはヒエロニュモス。友エウメネスを失ったあと、わたしはアンティゴノス様に仕えることになった。ここからは、わたしが見たことを語ろう。'},
+ {bg:'map:kings24',pp:['antigonus'],t:'エウメネスがいなくなると、アジアではアンティゴノス様がいちばん強くなった。ほかの将軍たちは、それをおそれて手を組んだ。'},
+ {bg:'map:kings24',tag:['紀元前316年〜','マケドニア'],pp:['cassander'],t:'大王のふるさとマケドニアは、カッサンドロスがおさめていた。カッサンドロスは大王の妹テッサロニケを妻にむかえ、その名をとった町テッサロニキをつくった。いまもギリシアで2番目に大きな町だ。'},
+ {bg:'map:kings24',ev:'family',t:'けれども大王の家の人びとは、争いのなかで次々に命を落とした。大王の母オリュンピアスも、妻ロクサネも、そして大王の息子アレクサンドロス4世も、大人になる前に命をうばわれた。'},
+ {bg:'map:kings24',tag:['紀元前306年','王の年'],ev:'kings',pp:['demetrius'],t:'こうして、大王の家の王はだれもいなくなった。紀元前306年、アンティゴノス様と息子デメトリオス様は、自分たちから「王」を名のった。ほかの将軍たちも、次々に王を名のった。'},
+ {bg:'map:kings24',sp:'hieronymus',t:'マケドニアは、大王の生まれた国だ。いつかマケドニアを手に入れる。それが、アンティゴノス家の願いだった。'},
+ {bg:'map:rhodes24',tag:['紀元前305年','ロドス島'],pp:['rhodians'],t:'ロドス島は、東の海の商売でさかえた町だった。ロドスの人びとはエジプトのプトレマイオスと仲がよく、わたしたちの味方になることをことわった。'},
+ {bg:'rhodes',ev:'siege',t:'デメトリオス様は、大軍と、たくさんの攻城兵器をひきいて、ロドスの町を囲んだ。'},
+ {bg:'rhodes',work:'attack'},
+ {bg:'rhodes',t:'こうしてつくられたのが「ヘレポリス（町を落とすもの）」だ。9階建てで、鉄の板でおおわれ、何千人もの兵でおして動かしたという。'}
 ];
 const B24=[
- {t:'ロドスの守りの兵となって、町を守ろう。'},
- {t:'ヘレポリスは、まん中の列をまっすぐ進んでくる。城壁のすぐ前までたどり着かれたら負け。'},
- {t:'城壁の上の部隊は「水と泥を流す」で、すぐ前のマスを泥にできる。ヘレポリスが泥に入れば、動けなくなって勝ち。敵の工兵は泥をうめにくるので、追いはらおう。'}
+ {sp:'demetrius',t:'ヘレポリスを、城壁の前までおし進めよ！'},
+ {t:'ヘレポリス（金の輪）を、城壁のすぐ前の列までとどければ勝ち。ヘレポリスは1ターンに1マスしか進めない。'},
+ {t:'ロドスの兵は、塔の前に水と泥を流してくる。泥に入ると塔は動けなくなって負け。工兵の「泥をうめる」で、となりの泥を消せる。'}
 ];
+const REACH24=[{t:'ヘレポリスが、ロドスの城壁にとどいた！'},{t:'このゲームでは、塔を城壁までとどけた。けれども史実では……。'}];
 const STUCK24=[{t:'ヘレポリスが、泥にはまって動けなくなった！'},{t:'デメトリオスの兵たちは、塔をおいたまま引きあげていった。'}];
 const POST24=[
- {bg:'rhodes:mud',tag:['紀元前304年','ロドス島'],ev:'mud',t:'ロドスの人びとは、塔が進んでくる地面に水や泥を流しこみ、ヘレポリスを動けなくしたといわれる。'},
+ {bg:'rhodes:mud',tag:['紀元前304年','ロドス島'],ev:'mud',t:'史実では、ロドスの人びとが、塔の進む地面に水や泥を流しこみ、ヘレポリスを動けなくしたといわれる。'},
  {bg:'rhodes:mud',ev:'rhodB',t:'囲みは1年近く続いたが、ロドスの町は、ついに落ちなかった。エジプトのプトレマイオスも、海をこえて食べ物や兵を送り、ロドスを助けた。ロドスの人びとは、プトレマイオスを「救い主（ソテル）」とよんでたたえた。'},
- {bg:'rhodes:mud',pp:['demetrius'],t:'デメトリオスは、とうとうあきらめて引きあげた。それでも、その大がかりな攻め方から、人びとは彼を「ポリオルケテス（町を攻め落とす者）」とよんだ。'},
+ {bg:'rhodes:mud',sp:'hieronymus',t:'敵ながら、ロドスの人びとの守りは見事だった。'},
+ {bg:'rhodes:mud',pp:['demetrius'],t:'デメトリオス様は、とうとうあきらめて引きあげた。それでも、その大がかりな攻め方から、人びとはデメトリオス様を「ポリオルケテス（町を攻め落とす者）」とよんだ。'},
  {bg:'rhodes:colossus',ev:'colossus',t:'ロドスの人びとは、のこされた攻城兵器を売ってお金にかえ、太陽の神ヘリオスの巨大な像をつくったといわれる。高さはおよそ30メートル。「ロドスの巨像」とよばれ、世界の七不思議のひとつにかぞえられた。'},
  {bg:'rhodes:colossus',t:'巨像は、できてから60年ほどで、地震でたおれてしまった。'},
- {bg:'map:kings24',t:'いっぽう、アンティゴノスとデメトリオスの力が大きくなりすぎることを、ほかの王たちはおそれていた。王たちは手を組み、決戦の時がせまっていた……。'}
+ {bg:'map:kings24',t:'いっぽう、アンティゴノス様とデメトリオス様の力が大きくなりすぎることを、ほかの王たちはおそれていた。王たちは手を組み、決戦の時がせまっていた……。'}
 ];
 
 const CH25=[
- {bg:'map:ipsus25',tag:['紀元前302年','小アジア'],pp:['lysimachus'],t:'王たちは手を組んだ。トラキアのリュシマコスは海をわたって小アジアに入り、マケドニアのカッサンドロスも兵を送った。'},
+ {bg:'map:ipsus25',tag:['紀元前302年','小アジア'],sp:'hieronymus',t:'イプソスの戦いの日のことは、いまも忘れられない。'},
+ {bg:'map:ipsus25',pp:['lysimachus'],t:'王たちは、アンティゴノス様をたおすために手を組んだ。トラキアのリュシマコスは海をわたって小アジアに入り、マケドニアのカッサンドロスも兵を送った。'},
  {bg:'map:ipsus25',ev:'india',pp:['seleucus'],t:'東からは、バビロンのセレウコスがやってきた。セレウコスは、インドの王チャンドラグプタに東の土地をゆずるかわりに、500頭ともいわれる戦象を手に入れていた。'},
- {bg:'map:ipsus25',pp:['demetrius'],t:'アンティゴノスは、ギリシアで戦っていた息子デメトリオスをよびもどした。'},
- {bg:'ipsus',tag:['紀元前301年','イプソス'],ev:'ipsus',pp:['antigonus'],t:'両軍は、小アジアのイプソスという土地で向かい合った。アンティゴノスは、80歳をこえていた。'},
- {bg:'ipsus:ele',t:'セレウコスの軍には、何百頭もの象がいた。デメトリオスの騎兵の強さを知っていたセレウコスは、象をつかった作戦を考えた。'},
+ {bg:'map:ipsus25',pp:['demetrius'],t:'アンティゴノス様は、ギリシアで戦っていた息子デメトリオス様をよびもどした。'},
+ {bg:'ipsus',tag:['紀元前301年','イプソス'],ev:'ipsus',pp:['antigonus'],t:'両軍は、小アジアのイプソスという土地で向かい合った。アンティゴノス様は、80歳をこえていた。'},
+ {bg:'ipsus:ele',t:'敵には、何百頭もの象がいた。'},
  {bg:'ipsus:ele',work:'elewall'},
- {bg:'ipsus:ele',ev:'elewall',t:'デメトリオスが深追いしたら、もどってくる道に象をならべて、父のもとへ帰れないようにする。それがセレウコスの作戦だった。'}
+ {bg:'ipsus:ele',ev:'elewall',t:'もしデメトリオス様が深追いすれば、象の壁で、父上のもとへ帰れなくなる。それがセレウコスのねらいだった。'},
+ {bg:'ipsus',t:'戦いがはじまると、デメトリオス様の騎兵は敵の騎兵を打ち破り、そのまま遠くまで追っていってしまった……。'}
 ];
 const B25=[
- {sp:'seleucus',t:'デメトリオスの騎兵は、きっと深追いしてくる。そのあいだに、象を左がわの印のマスにならべて、もどる道をふさげ。'},
- {t:'3ターン目に、デメトリオスは戦場の外へ出ていく。5ターン目のはじめに、象の壁のマス（左の印）に象が2頭以上いれば、デメトリオスはもどれない。'},
- {t:'アンティゴノスを退ければ勝ち。セレウコスかリュシマコスが退くと負け。'}
+ {sp:'antigonus',t:'デメトリオスが来る。きっと助けに来る。'},
+ {t:'左下にいるデメトリオス（金の輪）を、5ターンのうちに、アンティゴノス（金の輪）のとなりまでもどせば勝ち。'},
+ {t:'敵の象が、もどる道（左の印の列）をふさぎにくる。投げ槍を2回ほど当てると、象があばれて、すき間ができる。アンティゴノスかデメトリオスが退くか、5ターンをすぎると負け。'}
 ];
+const RESCUE25=[{t:'デメトリオスが、父のもとにたどり着いた！'},{t:'このゲームでは、間に合った。けれども史実では……。'}];
 const DEMOUT25=[{t:'デメトリオスの騎兵は、アンティオコスの騎兵を追って、戦場の外まで行ってしまった！'}];
 const BLOCK25=[{t:'もどってきたデメトリオスの前に、象の壁が立ちふさがった！'},{t:'デメトリオスは、父のもとへもどれない。'},{t:'アンティゴノスの歩兵の一部が、武器をすてて降参した。'}];
 const RET25=[{t:'デメトリオスの騎兵が、戦場にもどってきた！'}];
 const KILL25=[{t:'アンティゴノスは、投げ槍を受けてたおれた。'},{t:'最後まで「デメトリオスが助けに来る」と信じていたという。'}];
 const POST25=[
- {bg:'ipsus:fall',tag:['紀元前301年','イプソス'],ev:'antiD',pp:['antigonus'],t:'こうして、片目の老将軍アンティゴノスは、81歳でたおれた。大王の国をもう一度ひとつにできたかもしれない、最後の人だった。'},
+ {bg:'ipsus:fall',tag:['紀元前301年','イプソス'],ev:'antiD',pp:['antigonus'],t:'史実では、デメトリオス様は象の壁にはばまれて、もどれなかった。アンティゴノス様は「デメトリオスが助けに来る」と信じたまま、投げ槍を受けてたおれたという。81歳だった。'},
+ {bg:'ipsus:fall',sp:'hieronymus',t:'大王の国をもう一度ひとつにできたかもしれない、最後の人だった。'},
  {bg:'map:after25',ev:'divide',t:'勝った王たちは、アンティゴノスの国を分けあった。小アジアの多くはリュシマコスに、シリアはセレウコスのものになった。セレウコスは、シリアに新しい都アンティオキアをつくった。'},
- {bg:'map:after25',pp:['demetrius'],t:'デメトリオスは、わずかな兵をつれてにげのびた。のちにマケドニアの王になるが、最後はセレウコスにとらえられ、そのまま一生を終えた。'},
+ {bg:'map:after25',pp:['demetrius'],t:'デメトリオス様は、わずかな兵をつれてにげのびた。けれども、あきらめてはいなかった。父の夢だったマケドニアを、こんどこそ手に入れるために……。'},
  {bg:'map:after25',t:'こうして、大王の国は、いくつもの王国に分かれたまま、もう二度とひとつにはならなかった。'}
 ];
 
@@ -3307,7 +3314,7 @@ const EVENTS=[
  {id:'india',ch:25,y:'紀元前303年ごろ',n:'インドの象',img:'map:ipsus25',t:'セレウコスは、インドの王チャンドラグプタから、たくさんの戦象を手に入れた。'},
  {id:'ipsus',ch:25,y:'紀元前301年',n:'イプソスで向かい合う',img:'ipsus',t:'アンティゴノスとデメトリオスの軍と、王たちの連合軍が向かい合った。'},
  {id:'elewall',ch:25,y:'紀元前301年',n:'象の壁',img:'ipsus:ele',t:'深追いしたデメトリオスがもどれないよう、象をならべて道をふさいだ。'},
- {id:'ipsusB',ch:25,y:'紀元前301年',n:'イプソスの戦い',img:'ipsus:ele',b:1,t:'連合軍が勝ち、アンティゴノスがたおれた。'},
+ {id:'ipsusB',ch:25,y:'紀元前301年',n:'イプソスの戦い',img:'ipsus:ele',b:1,t:'史実では、デメトリオスはもどれず、連合軍が勝った。アンティゴノスはたおれた。'},
  {id:'antiD',ch:25,y:'紀元前301年',n:'アンティゴノスの死',img:'ipsus:fall',t:'81歳のアンティゴノスは、最後まで息子が助けに来ると信じていたという。'},
  {id:'divide',ch:25,y:'紀元前301年',n:'分けあわれた国',img:'map:after25',t:'アンティゴノスの国は分けられ、セレウコスはアンティオキアをつくった。'},
 ];
@@ -3713,14 +3720,27 @@ WORKS.oath=async function(){
  wkSet(`${D()}<b class="t">書きなおした誓い</b><p>アンティゴノスだけでなく、大王の母オリュンピアスと、ふたりの王にも忠実であると誓う。これなら、だれの家来にもならず、大王の家に仕えつづけられる。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');
  W.classList.remove('on');
 };
+WORKS.attack=async function(){
+ const W=$('#wk');W.classList.add('on');const D=t=>`<div class="wkday">ロドス${t?'　'+t:''}</div>`;
+ const BG=i=>`<svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#cfe0ea"/><rect y="44" width="100" height="26" fill="#2f6a98"/><rect x="10" y="26" width="80" height="18" fill="#d8ccb0"/>${i}</svg>`;
+ const OPT=[{k:'sea',n:'船だけで、港から攻める',svg:BG('<path d="M20 58 h20 l-4 6 h-12z" fill="#7a5532"/><path d="M60 58 h20 l-4 6 h-12z" fill="#7a5532"/>')},
+  {k:'wait',n:'囲んだまま、食べ物がなくなるのを待つ',svg:BG('<text x="44" y="20" font-size="12" fill="#333">…</text>')},
+  {k:'ok',n:'巨大な攻城塔をつくって、城壁を上からおそう',svg:BG('<rect x="70" y="4" width="16" height="40" fill="#6a4a2e"/><rect x="72" y="10" width="12" height="4" fill="#7a7e86"/><rect x="72" y="22" width="12" height="4" fill="#7a7e86"/>')}];
+ const NG={sea:'ロドスの港は守りがかたく、船での攻撃は、はね返されてしまった。',wait:'ロドスには、エジプトから海をこえて食べ物がとどく。いつまでたっても、まいらない。'};
+ for(;;){wkSet(`${D()}<b class="t">ロドスの町をどう攻める？</b><p>ロドスの町は、高い城壁と、かたい港に守られている。デメトリオス様は、どうしたか？</p><div class="opts">${OPT.map(o=>`<button class="opt" data-v="${o.k}">${o.svg}${o.n}</button>`).join('')}</div>`);
+  const v=await wkWait('.opt');if(v==='ok')break;wkFx('だめだ…',false);wkSet(`${D()}<p class="ng">${NG[v]}</p><button class="wkgo" data-v="1">考え直す</button>`);await wkWait('button');}
+ wkFx('よし！',true);
+ wkSet(`${D()}<b class="t">城壁より高い塔</b><p>城壁より高い塔から、矢や石を打ちこみ、橋をかけて城壁に乗りうつる。それが、デメトリオス様の考えた攻め方だった。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');
+ W.classList.remove('on');
+};
 WORKS.elewall=async function(){
  const W=$('#wk');W.classList.add('on');const D=t=>`<div class="wkday">イプソス${t?'　'+t:''}</div>`;
  const BG=i=>`<svg viewBox="0 0 100 70"><rect width="100" height="70" fill="#cfe0ea"/><rect y="40" width="100" height="30" fill="#a8a868"/><g fill="#a8231d"><rect x="40" y="30" width="20" height="8"/></g><path d="M10 50 l-6 14" stroke="#7a3a8a" stroke-width="4"/>${i}</svg>`;
- const OPT=[{k:'chase',n:'こちらの騎兵も追いかけて、デメトリオスをたおす',svg:BG('<path d="M60 56 l-44 8" stroke="#3b8cff" stroke-width="3"/>')},
+ const OPT=[{k:'chase',n:'象を先頭にして、歩兵に正面からぶつける',svg:BG('<path d="M60 56 l-44 8" stroke="#3b8cff" stroke-width="3"/>')},
   {k:'back',n:'戦いをやめて、いったん引きあげる',svg:BG('<path d="M50 60 l0 8" stroke="#3b8cff" stroke-width="3"/>')},
-  {k:'ok',n:'もどってくる道に、象をならべて壁にする',svg:BG('<g fill="#8a8a8a"><ellipse cx="14" cy="46" rx="6" ry="4"/><ellipse cx="26" cy="46" rx="6" ry="4"/><ellipse cx="38" cy="46" rx="6" ry="4"/></g>')}];
- const NG={chase:'デメトリオスの騎兵は強い。追いかけても、うしろで待つアンティゴノスの本隊がのこってしまう。',back:'せっかく敵の本隊が手うすになるのに、勝つ機会をのがしてしまう。'};
- for(;;){wkSet(`${D()}<b class="t">深追いしたデメトリオスをどうする？</b><p>デメトリオスの騎兵が、こちらの騎兵を追って、戦場の外まで行ってしまったら……。セレウコスは、どうしたか？</p><div class="opts">${OPT.map(o=>`<button class="opt" data-v="${o.k}">${o.svg}${o.n}</button>`).join('')}</div>`);
+  {k:'ok',n:'デメトリオスがもどる道に、象をならべて壁にする',svg:BG('<g fill="#8a8a8a"><ellipse cx="14" cy="46" rx="6" ry="4"/><ellipse cx="26" cy="46" rx="6" ry="4"/><ellipse cx="38" cy="46" rx="6" ry="4"/></g>')}];
+ const NG={chase:'セレウコスのねらいは、もっと手のこんだものだった。',back:'セレウコスは、このときこそ勝つ機会だと考えていた。'};
+ for(;;){wkSet(`${D()}<b class="t">セレウコスの作戦は？</b><p>デメトリオス様の騎兵は強い。もしデメトリオス様が敵を追って、戦場の外まで行ってしまったら……。敵のセレウコスは、象をどうつかうつもりだったか？</p><div class="opts">${OPT.map(o=>`<button class="opt" data-v="${o.k}">${o.svg}${o.n}</button>`).join('')}</div>`);
   const v=await wkWait('.opt');if(v==='ok')break;wkFx('だめだ…',false);wkSet(`${D()}<p class="ng">${NG[v]}</p><button class="wkgo" data-v="1">考え直す</button>`);await wkWait('button');}
  wkFx('よし！',true);
  wkSet(`${D()}<b class="t">象の壁</b><p>馬は、見なれない象をこわがって近づけない。象がならべば、デメトリオスは父のもとへもどれなくなる。</p><button class="wkgo" data-v="1">つぎへ</button>`);await wkWait('button');
@@ -3943,7 +3963,7 @@ function decorGR(g){
  for(let i=0;i<30;i++){const x=rr(-14,14),z=rr(-16,10);if(Math.abs(x)<W/2+1&&z>-H/2-6&&z<H/2+3.4)continue;g.add(place(olive(rr(1,1.5)),x,0,z));}
  for(const [x,z,r,h] of [[-12,-24,8,5],[1,-27,9,6.5],[14,-22,7,4.6]])g.add(place(mountain(r,h,false,'#8a7a8a'),x,0,z));
 }
-function spawnU(o,alt=[]){for(const [x,y] of [[o.x,o.y],...alt]){if(U.some(u=>!u.gone&&u.x===x&&u.y===y))continue;Object.assign(o,{x,y,hp:o.mhp,done:false,gone:false});if(o.side==='r')o.shield=false;U.push(o);mkUnitEl(o);pop(o,o.side==='r'?'かけつけた！':'打って出た！','s');return true;}return false;}
+function spawnU(o,alt=[]){for(const [x,y] of [[o.x,o.y],...alt]){if(U.some(u=>!u.gone&&u.x===x&&u.y===y))continue;Object.assign(o,{x,y,hp:o.mhp,done:false,gone:false});if(o.side==='r')o.shield=false;U.push(o);mkUnitEl(o);pop(o,o.popT||(o.side==='r'?'かけつけた！':'打って出た！'),'s');return true;}return false;}
 const MAPMI=['IIIInnRR','IIIIInRR','IIIIIIRR','QYQYQYQR','PPPPPPPR','PPPPPPPR','PPPPPPPR','PPPPPPPR','PPPPPPPR','PPPPPPPR'];
 function mkUnitsMI(){
  const P=(id,x,y)=>({id,side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:'長槍の歩兵',x,y,mhp:22,atk:8,def:5,mov:3,pila:0});
@@ -4386,18 +4406,18 @@ async function killGB(){U.forEach(u=>{if(u.lurk)u.seen=true;});render();if(!F.ba
 
 const MAPRH=['PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','jjjjjjjj','PPPPPPPP','PPPPPPPP','PPPPPPPP'];
 function mkUnitsRH(){
- const RH=(id,x,y,o={})=>Object.assign({id,side:'r',kind:'hop',sk:'v',ban:BAN.ally,name:'ロドスの重装歩兵',x,y,mhp:18,atk:7,def:5,mov:3,pila:0},o);
- const SP=(id,x,y)=>({id,side:'e',kind:'hop',sk:'m',ban:BAN.mac,name:'デメトリオスの工兵',x,y,mhp:14,atk:5,def:3,mov:3,pila:0,shield:false,mode:'goal',goal:[3,5],sap:true});
- const EI=(id,x,y)=>({id,side:'e',kind:'hop',sk:'m',ban:BAN.mac,name:'デメトリオスの兵',x,y,mhp:18,atk:7,def:4,mov:3,pila:0,shield:true,mode:'atk'});
- const a=[{id:'rc',side:'r',kind:'hyp',sk:'v',ban:BAN.ally,ld:1,name:'ロドスの守りの隊長',x:3,y:7,mhp:22,atk:8,def:5,mov:3,pila:0},
-  RH('h1',2,6),RH('h2',5,6),RH('h3',3,8),
-  {id:'ar1',side:'r',kind:'arch',sk:'ar',ban:BAN.ally,name:'ロドスの弓兵',x:1,y:6,mhp:14,atk:5,def:2,mov:3,pila:5,sling:true},
-  {id:'ar2',side:'r',kind:'arch',sk:'ar',ban:BAN.ally,name:'ロドスの投石兵',x:6,y:6,mhp:14,atk:5,def:2,mov:3,pila:5,sling:true},
-  {id:'ct',side:'r',kind:'cata',sk:'ar',ban:BAN.ally,name:'ロドスの投石機',x:4,y:8,mhp:12,atk:2,def:2,mov:0,pila:4,sling:true,cata:true,rng:4},
-  {id:'hp',side:'e',kind:'tower',name:'ヘレポリス',x:3,y:0,mhp:40,atk:9,def:8,mov:1,pila:0,shield:false,mode:'goal',goal:[3,5],ridge:true},
-  SP('s1',2,1),SP('s2',4,1),SP('s3',3,2),EI('e1',1,2),EI('e2',6,2),EI('e3',0,3),EI('e4',7,3),
-  {id:'ea1',side:'e',kind:'arch',sk:'ar',ban:BAN.mac,name:'デメトリオスの弓兵',x:2,y:0,mhp:12,atk:5,def:2,mov:3,pila:4,sling:true,shield:false,mode:'atk'}];
- a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;if(u.side==='r'&&u.shield===undefined)u.shield=false;});
+ const RW=(id,x,o={})=>Object.assign({id,side:'e',kind:'hop',sk:'v',ban:BAN.ally,name:'ロドスの兵',x,y:6,mhp:16,atk:7,def:5,mov:3,pila:0,shield:false,mode:'hold',wall:true},o);
+ const a=[{id:'hp',side:'r',kind:'tower',ld:1,name:'ヘレポリス',x:3,y:0,mhp:36,atk:7,def:8,mov:1,pila:0},
+  {id:'de',side:'r',kind:'hyp',sk:'mc',ban:BAN.mac,ld:1,name:'デメトリオス',x:4,y:0,mhp:22,atk:8,def:5,mov:3,pila:0},
+  {id:'sp1',side:'r',kind:'hop',sk:'m',ban:BAN.mac,name:'工兵',x:2,y:1,mhp:14,atk:5,def:3,mov:3,pila:0,sap:true},
+  {id:'sp2',side:'r',kind:'hop',sk:'m',ban:BAN.mac,name:'工兵',x:4,y:1,mhp:14,atk:5,def:3,mov:3,pila:0,sap:true},
+  {id:'i1',side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:'デメトリオスの歩兵',x:1,y:1,mhp:22,atk:8,def:5,mov:3,pila:0},
+  {id:'i2',side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:'デメトリオスの歩兵',x:5,y:1,mhp:22,atk:8,def:5,mov:3,pila:0},
+  {id:'ar1',side:'r',kind:'arch',sk:'ar',ban:BAN.mac,name:'弓兵',x:2,y:0,mhp:14,atk:6,def:2,mov:3,pila:5,sling:true},
+  {id:'ar2',side:'r',kind:'arch',sk:'ar',ban:BAN.mac,name:'投石兵',x:6,y:1,mhp:14,atk:6,def:2,mov:3,pila:5,sling:true},
+  RW('w1',1,{pour:true,mhp:20,def:6}),RW('w2',3,{pour:true,mhp:20,def:6}),RW('w3',5,{pour:true,mhp:20,def:6}),
+  RW('wa1',2,{kind:'arch',sk:'ar',name:'ロドスの弓兵',mhp:12,atk:5,def:2,pila:4,sling:true}),RW('wa2',6,{kind:'arch',sk:'ar',name:'ロドスの弓兵',mhp:12,atk:5,def:2,pila:4,sling:true})];
+ a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;if(u.side==='r'&&u.shield===undefined)u.shield=u.kind==='phal';});
  return a;
 }
 function decorRH(g){
@@ -4406,39 +4426,37 @@ function decorRH(g){
  {const sw=water(W+30,10,'#2f6a98');sw.position.set(0,.01,H/2+5.2);g.add(sw);}
  for(let i=0;i<4;i++)g.add(place(tent('#c8b892'),-2.6+i*1.7,0,-H/2-1.8,0,1.1));
 }
+async function turnRH(){if(F.over||F.turn<2)return;F.rein=F.rein||0;
+ const ps=U.filter(u=>u.side==='e'&&!u.gone&&u.pour).length;if(ps>=3||F.rein>=4)return;
+ const tw=U.find(u=>u.id==='hp'&&!u.gone);const xs=[0,1,2,3,4,5,6,7].filter(x=>!unitAt(x,6)).sort((a,b)=>Math.abs(b-(tw?tw.x:3))-Math.abs(a-(tw?tw.x:3)));if(!xs.length)return;
+ F.rein++;spawnU({id:'wr'+F.rein,side:'e',kind:'hop',sk:'v',ban:BAN.ally,name:'ロドスの兵',x:xs[0],y:6,mhp:18,atk:7,def:5,mov:3,pila:0,shield:false,mode:'hold',wall:true,pour:true,popT:'町からかけつけた！'});await wait(500);render();}
 async function goalRH(e){if(e.kind!=='tower')return;if(MAP[e.y][e.x]==='e'){e.stuck=true;pop(e,'泥にはまった！','s');await wait(600);F.stuck=true;}else{F.breach=true;}}
 
-const MAPIP=['PPPPPPPP','PPHPPPPP','PPPPPPPP','ttPPPPPP','ttPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPHPP','PPPPPPPP'];
+const MAPIP=['PPPPPPPP','PPPPPPPP','PPPPPPPP','tttPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPPPP','PPPPPHPP','PPPPPPPP'];
 function mkUnitsIP(){
- const EP=(id,x,y)=>({id,side:'e',kind:'phal',sk:'m',ban:BAN.mac,name:'アンティゴノスの歩兵',x,y,mhp:22,atk:8,def:5,mov:2,pila:0,shield:true,mode:'hold'});
- const RE=(id,x,y)=>({id,side:'r',kind:'eleph',sk:'in',name:'セレウコスの戦象',x,y,mhp:18,atk:9,def:4,mov:2,pila:0});
- const a=[{id:'se',side:'r',kind:'mcav',ld:1,name:'セレウコス',x:5,y:9,mhp:24,atk:8,def:5,mov:5,pila:0},
-  {id:'ly',side:'r',kind:'hyp',sk:'v',ban:BAN.ally,ld:1,name:'リュシマコス',x:3,y:8,mhp:22,atk:8,def:5,mov:3,pila:0},
-  {id:'ac',side:'r',kind:'mcav',name:'アンティオコスの騎兵',x:1,y:8,mhp:18,atk:8,def:3,mov:5,pila:0},
-  RE('el1',4,7),RE('el2',5,7),RE('el3',6,7),RE('el4',7,8),
-  {id:'p1',side:'r',kind:'phal',sk:'m',ban:BAN.ally,name:'連合軍の歩兵',x:2,y:7,mhp:22,atk:8,def:5,mov:3,pila:0},
-  {id:'p2',side:'r',kind:'phal',sk:'m',ban:BAN.ally,name:'連合軍の歩兵',x:3,y:7,mhp:22,atk:8,def:5,mov:3,pila:0},
-  {id:'ar1',side:'r',kind:'arch',sk:'ar',ban:BAN.ally,name:'投げ槍兵',x:4,y:9,mhp:14,atk:6,def:2,mov:3,pila:4,sling:true},
-  {id:'an',side:'e',kind:'mcav',name:'アンティゴノス',x:4,y:0,mhp:22,atk:8,def:4,mov:4,pila:0,mode:'hold',ridge:true},
-  {id:'de',side:'e',kind:'mcav',name:'デメトリオスの騎兵',x:1,y:1,mhp:22,atk:10,def:4,mov:5,pila:0,mode:'atk'},
-  {id:'c1',side:'e',kind:'mcav',name:'アンティゴノスの騎兵',x:7,y:1,mhp:16,atk:8,def:3,mov:4,pila:0,mode:'atk'},
-  EP('g1',2,1),EP('g2',3,1),EP('g3',5,1),EP('g4',6,1),
-  {id:'ee1',side:'e',kind:'eleph',sk:'in',name:'アンティゴノスの戦象',x:3,y:2,mhp:18,atk:9,def:4,mov:2,pila:0,shield:false,mode:'hold'},
-  {id:'ee2',side:'e',kind:'eleph',sk:'in',name:'アンティゴノスの戦象',x:5,y:2,mhp:18,atk:9,def:4,mov:2,pila:0,shield:false,mode:'hold'}];
+ const AP=(id,x,y)=>({id,side:'r',kind:'phal',sk:'m',ban:BAN.mac,name:'アンティゴノスの歩兵',x,y,mhp:22,atk:8,def:5,mov:2,pila:0});
+ const EL=(id,x,y,gx)=>({id,side:'e',kind:'eleph',sk:'in',name:'セレウコスの戦象',x,y,mhp:18,atk:9,def:4,mov:2,pila:0,shield:false,mode:'goal',goal:[gx,3]});
+ const a=[{id:'an',side:'r',kind:'hyp',sk:'v',ban:BAN.mac,ld:1,name:'アンティゴノス',x:4,y:0,mhp:22,atk:8,def:5,mov:2,pila:0},
+  AP('g1',2,1),AP('g2',3,1),AP('g3',5,1),
+  {id:'jv1',side:'r',kind:'arch',sk:'ar',ban:BAN.mac,name:'投げ槍兵',x:1,y:1,mhp:14,atk:6,def:2,mov:3,pila:4,sling:true},
+  {id:'jv2',side:'r',kind:'arch',sk:'ar',ban:BAN.mac,name:'投げ槍兵',x:0,y:0,mhp:14,atk:6,def:2,mov:3,pila:4,sling:true},
+  {id:'de',side:'r',kind:'mcav',ld:1,name:'デメトリオス',x:0,y:9,mhp:26,atk:9,def:5,mov:5,pila:0},
+  {id:'dc',side:'r',kind:'mcav',name:'デメトリオスの騎兵',x:1,y:9,mhp:18,atk:8,def:3,mov:5,pila:0},
+  EL('el1',0,5,0),EL('el2',1,5,1),EL('el3',2,5,2),
+  {id:'ac',side:'e',kind:'mcav',name:'アンティオコスの騎兵',x:3,y:9,mhp:14,atk:7,def:3,mov:4,pila:0,mode:'atk'},
+  {id:'ep1',side:'e',kind:'phal',sk:'m',ban:BAN.ally,name:'連合軍の歩兵',x:3,y:5,mhp:22,atk:8,def:5,mov:2,pila:0,shield:true,mode:'hold'},
+  {id:'ep2',side:'e',kind:'phal',sk:'m',ban:BAN.ally,name:'連合軍の歩兵',x:4,y:5,mhp:22,atk:8,def:5,mov:2,pila:0,shield:true,mode:'hold'},
+  {id:'ep3',side:'e',kind:'phal',sk:'m',ban:BAN.ally,name:'連合軍の歩兵',x:5,y:5,mhp:22,atk:8,def:5,mov:2,pila:0,shield:true,mode:'hold'},
+  {id:'ej',side:'e',kind:'arch',sk:'ar',ban:BAN.ally,name:'連合軍の投げ槍兵',x:6,y:4,mhp:14,atk:6,def:2,mov:3,pila:4,sling:true,shield:false,mode:'hold'},
+  {id:'ly',side:'e',kind:'hyp',sk:'v',ban:BAN.ally,name:'リュシマコス',x:4,y:7,mhp:22,atk:8,def:5,mov:3,pila:0,shield:false,mode:'hold'},
+  {id:'se',side:'e',kind:'mcav',name:'セレウコス',x:6,y:8,mhp:22,atk:8,def:4,mov:4,pila:0,mode:'hold'}];
  a.forEach(u=>{u.hp=u.mhp;u.done=false;u.gone=false;if(u.side==='r'&&u.shield===undefined)u.shield=u.kind==='phal';});
  return a;
 }
-function decorIP(g){for(let i=0;i<5;i++)g.add(place(tent('#d8c8a2'),-3+i*1.5,0,H/2+1.6,0,1.1));for(let i=0;i<5;i++)g.add(place(tent('#c8b892'),-3+i*1.5,0,-H/2-1.8,0,1.1));
+function decorIP(g){for(let i=0;i<5;i++)g.add(place(tent('#d8c8a2'),-3+i*1.5,0,-H/2-1.8,0,1.1));for(let i=0;i<5;i++)g.add(place(tent('#c8b892'),-3+i*1.5,0,H/2+1.6,0,1.1));
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(MAP[y][x]==='t'){const p=wp(x,y);g.add(mesh(box(.7,.02,.06),M('#e8c040'),p.x,.04,p.z,false));const b=mesh(box(.7,.02,.06),M('#e8c040'),p.x,.04,p.z,false);b.rotation.y=Math.PI/2;g.add(b);}}
 const leaveU=async u=>{u.gone=true;u.left=true;await tween(.6,k=>{u.obj.position.y=-.3*k;});u.obj.visible=false;u.bar.style.opacity=0;};
-async function turnIP(){
- if(F.over)return;
- if(F.turn===3&&!F.demOut){const d=U.find(u=>u.id==='de'&&!u.gone);F.demOut=d?1:3;if(d){await talk(DEMOUT25);await leaveU(d);render();}}
- if(F.turn===5&&F.demOut===1){F.demOut=2;const n=U.filter(u=>u.side==='r'&&!u.gone&&u.kind==='eleph'&&MAP[u.y][u.x]==='t').length;
-  if(n>=2){F.blocked=1;await talk(BLOCK25);for(const g of U.filter(u=>u.side==='e'&&!u.gone&&u.kind==='phal').slice(0,2)){pop(g,'降参した','s');await wait(300);await leaveU(g);}render();}
-  else{await talk(RET25);spawnU({id:'de2',side:'e',kind:'mcav',name:'デメトリオスの騎兵',x:0,y:2,mhp:22,atk:10,def:4,mov:5,pila:0,mode:'atk'},[[1,2],[0,1],[1,1],[2,2]]);render();}}
- await checkEnd();
-}
+async function turnIP(){if(F.over)return;if(F.turn===4&&!F.warn4){F.warn4=1;await talk([{sp:'antigonus',t:'デメトリオスはまだか……。'}]);}}
 
 const TER={P:{n:'平地',e:0,c:1,d:0},t:{n:'象の壁を置く場所',e:0,c:1,d:0},e:{n:'泥',e:0,c:2,d:-1},y:{n:'荷物の陣地',e:0,c:1,d:0},x:{n:'山の村',e:1,c:1,d:1},d:{n:'砂漠',e:0,c:1,d:0},i:{n:'オアシス',e:0,c:1,d:1},f:{n:'涸れ川',e:0,c:1,d:0},j:{n:'はしごのかかった城壁',e:2,c:2,d:-1},o:{n:'ぬかるみ',e:0,c:2,d:-1},v:{n:'雪の崖',e:1,c:2,d:-2},p:{n:'岩山の道',e:0,c:1,d:0},a:{n:'岩山のとりで',e:2,c:1,d:0},z:{n:'岩山のてっぺん',e:2,c:1,d:0},m:{n:'雪原',e:0,c:1,d:0},F:{n:'森',e:0,c:2,d:1},H:{n:'丘',e:1,c:1,d:0},S:{n:'丘の上',e:2,c:1,d:0},B:{n:'荷物置き場',e:2,c:1,d:0},h:{n:'向かいの丘',e:1,c:1,d:0},W:{n:'荷車の陣',e:0,c:2,d:2},R:{n:'川',e:0,c:99,d:0},r:{n:'浅い川',e:0,c:2,d:-1},O:{n:'海',e:0,c:1,d:0},W:{n:'陣の壁',e:1,c:99,d:0},G:{n:'門（閉じている）',e:1,c:99,d:0},g:{n:'開いた門',e:0,c:1,d:0},I:{n:'陣の中',e:0,c:1,d:0},T:{n:'テムズ川',e:0,c:2,d:-1},X:{n:'川の中の杭',e:0,c:99,d:0},Y:{n:'柵',e:0,c:99,d:0},D:{n:'深い海',e:0,c:2,d:-2},w:{n:'浅瀬',e:0,c:2,d:-1},K:{n:'岩場',e:0,c:99,d:0},C:{n:'岸の丘',e:2,c:99,d:0},Q:{n:'町の壁',e:2,c:99,d:0},J:{n:'ガリアの陣地',e:1,c:1,d:1},A:{n:'土台',e:2,c:1,d:0},M:{n:'沼地',e:0,c:99,d:0},b:{n:'荷物の列',e:0,c:1,d:0},U:{n:'町の門',e:2,c:99,d:0},L:{n:'ゆり（落とし穴）',e:0,c:2,d:0},V:{n:'泉',e:1,c:99,d:0},Z:{n:'ファロスの灯台',e:2,c:1,d:0},N:{n:'堤防の道',e:0,c:1,d:0},E:{n:'島の家',e:0,c:2,d:1},n:{n:'浜',e:0,c:1,d:-1},s:{n:'砂地',e:0,c:1,d:0},k:{n:'陣の高い所',e:2,c:1,d:0},u:{n:'グナエウスの陣',e:2,c:1,d:0},l:{n:'塩の湖',e:0,c:99,d:0},c:{n:'カエサルの陣',e:0,c:1,d:1},q:{n:'陣のさく',e:1,c:99,d:0}};const TERN={};for(const k in TER)TERN[k]=TER[k].n;
 const TX={t:'象の壁を置く場所。5ターン目のはじめに、ここに象が2頭以上いれば、デメトリオスはもどれない',e:'泥。進むのに2かかり、守-1。ヘレポリスは、泥に入ると動けなくなる',y:'荷物の陣地。兵たちの家族と荷物がある。敵に入られると、荷物をうばわれる',x:'山の村。3つともおさえると勝ち。守+1',d:'砂漠。夜（1・3・5ターン目）は進みやすいが、昼（2・4・6ターン目）は進みにくい。昼にオアシスの外にいると、暑さで体力-3',i:'オアシス。昼も暑くない。ターンの終わりに体力+4。守+1',f:'涸れ川。いつも進みやすい。でも3ターン目の終わりに鉄砲水がくる（体力-10）',j:'はしごで城壁をこえられる。進みにくい・守-1。傷ついた王と敵の兵は登れない',o:'雨でぬかるんだ地面。進みにくい・守-1',v:'崖のぼりの兵だけが入れる。守-2。ターンの終わりに体力-2（寒さ）。夜のあいだは、正面の道に味方がいれば、敵に見つからない',p:'とりでへ続くせまい道。上から石が落ちてくる',a:'高い所から攻めると 攻+2',z:'ここに味方が3部隊着くと勝ち',m:'とくになし',u:'グナエウスの陣。高い所から攻めると 攻+2。',c:'守+1。カエサルとほかの2つの部隊がここに入れば、切りぬけて勝ち',l:'通れない',k:'王の陣のいちばん高い所。高い所から攻めると 攻+2。ここにローマ軍が入ると勝ち',q:'通れない',Z:'灯台の土台。高い所から攻めると 攻+2。ここにローマ軍が入ると勝ち',N:'海の上の長い堤防。はばがせまい',E:'守+1・進みにくい',n:'船の部隊が上陸する浜。守-1',s:'とくになし',P:'とくになし',F:'守+1・進みにくい',H:'高い所から攻めると 攻+2',S:'高い所から攻めると 攻+2',B:'ここに敵が入ると負け',h:'高い所から攻めると 攻+2',W:'守+2・進みにくい',R:'深くてわたれない',r:'進みにくい・守-1',O:'船だけが進める',W:'通れない。壁ごしにピルムは投げられる',G:'閉じた門。カエサルの「打って出る」で開く',g:'通れる',I:'とくになし',T:'首まで水につかる深さ。進みにくい・守-1。ブリタニア人は入ってこない',X:'水にかくれた杭。通れない（となりから「杭を抜く」）',Y:'とがった杭の列。通れない（となりから「杭を抜く」）',D:'足がとどくかどうかの深さ。進みにくい・守-2（船は進める）',w:'進みにくい・守-1',K:'船は入れない',C:'カエサルと陸の軍が見守っている',Q:'町の壁。通れない',J:'さくとテント。守+1',A:'土台。高い所から攻めると 攻+2',M:'沼地。通れない',b:'荷車の列。ここに敵が入ると負け',U:'町の門。通れない。門の前があいていると、町の兵が出てくることがある',L:'落とし穴。敵が入ると3のダメージ。進みにくい',V:'町の泉。通れない'};
@@ -4523,7 +4541,7 @@ function makeUnit3D(u){
   const sol=[];[[-.02,.02]].forEach(([x,z],i)=>{const h=new THREE.Group(),c=hc[i];h.add(mesh(box(.14,.16,.42),mat(c),0,.32,0));const nk=mesh(box(.1,.22,.1),mat(c),0,.46,-.2);nk.rotation.x=-.5;h.add(nk);h.add(mesh(box(.09,.09,.18),mat(c),0,.56,-.3));for(const [lx,lz] of [[-.05,-.15],[.05,-.15],[-.05,.15],[.05,.15]])h.add(mesh(box(.04,.25,.04),mat('#4a3220'),lx,.12,lz));const so=soldier(sk,mat,true);if(so.userData.shield)so.remove(so.userData.shield);so.position.set(0,.27,.03);so.scale.setScalar(.95);h.add(so);h.scale.setScalar(1.3);h.rotation.y=u.side==='r'?-.75:.75;h.position.set(x,0,z);g.add(h);sol.push(h);});
   const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:u.ld&&u.side==='r'?'#f2c94c':u.ridge?'#ff9a3c':u.id==='lab'?'#ff9a3c':u.side==='r'?'#3b8cff':'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);g.userData={unit:u,mc,shields:[],st:g,sol,ring};return g;}
  if(u.kind==='tower'){const g=new THREE.Group(),t=new THREE.Group();g.add(t);const wd=mat('#6a4a2e'),ir=mat('#7a7e86');for(let k=0;k<5;k++){const w=.62-k*.07;t.add(mesh(box(w,.26,w),k%2?ir:wd,0,.16+k*.27,0));t.add(mesh(box(w*.4,.1,.02),mat('#1a1410'),0,.2+k*.27,-w/2-.01,false));}t.add(mesh(box(.3,.12,.3),mat('#a8231d'),0,1.55,0));for(const [x,z] of [[-.3,-.3],[.3,-.3],[-.3,.3],[.3,.3]])t.add(mesh(cyl(.07,.07,.06,10),wd,x,.04,z));
-  const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);g.userData={unit:u,mc,shields:[],st:t,sol:[],ring};return g;}
+  const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:u.side==='r'?(u.ld?'#f2c94c':'#3b8cff'):'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);g.userData={unit:u,mc,shields:[],st:t,sol:[],ring};return g;}
  if(u.kind==='eleph'){const g=new THREE.Group(),e=elephantM(mat);e.scale.setScalar(1.25);g.add(e);const so=soldier(u.sk||'x',mat,true);if(so.userData.shield)so.remove(so.userData.shield);so.scale.setScalar(.8);so.position.set(0,1.0,.06);e.add(so);if(u.ld)e.add(mesh(box(.3,.05,.36),mat('#c9a23a'),0,.68,0,false));
   const ring=new THREE.Mesh(geo('ur',()=>new THREE.RingGeometry(.36,.43,28).rotateX(-Math.PI/2)),new THREE.MeshBasicMaterial({color:u.side==='r'?(u.ld?'#f2c94c':'#3b8cff'):'#e0402f',transparent:true,opacity:.85,depthWrite:false}));ring.position.y=.015;g.add(ring);g.userData={unit:u,mc,shields:[],st:e,sol:[],ring};return g;}
  if(isShip(u)){const g=new THREE.Group(),V=u.kind==='ven',sh=V?vship(mat,true):galley(mat);if(u.kind==='brutus'||u.kind==='cship')sh.scale.setScalar(1.12);g.add(sh);
@@ -4577,7 +4595,7 @@ async function spawnR(b,from){U.push(b);mkUnitEl(b);const to=wp(b.x,b.y);b.obj.p
 const freeAt=(c)=>c.find(([x,y])=>!unitAt(x,y));
 const isShip=u=>u.kind==='gal'||u.kind==='brutus'||u.kind==='ven'||u.kind==='cship';
 const CAV=u=>u.kind==='icav'||u.kind==='scav'||u.kind==='gcav'||u.kind==='rcav'||u.kind==='zcav'||u.kind==='pcav'||u.kind==='ncav'||u.kind==='mcav'||u.kind==='acav'||u.kind==='qcav';
-const tcost=(u,x,y)=>{const t=MAP[y][x];if(u.kind==='tower')return t==='j'?99:1;if(t==='j'&&BD&&BD.wallWalk&&u.side==='r')return 1;if(t==='d'&&BD&&BD.dayNight&&u.side==='r')return F.turn%2?1:3;if(t==='j'&&(u.side==='e'||u.id==='cae'))return 99;if(t==='v')return u.climb?2:99;if(CAV(u)&&t==='F')return 3;if(t==='O')return isShip(u)?1:99;if(t==='T')return u.side==='e'?99:2;if(t==='D')return u.kind==='cship'?99:isShip(u)?1:(u.side==='e'?99:2);return isShip(u)?99:tr(x,y).c;};
+const tcost=(u,x,y)=>{const t=MAP[y][x];if(u.kind==='tower')return t==='j'?99:1;if(u.wall)return t==='j'?1:99;if(t==='j'&&BD&&BD.fill)return 99;if(t==='j'&&BD&&BD.wallWalk&&u.side==='r')return 1;if(t==='d'&&BD&&BD.dayNight&&u.side==='r')return F.turn%2?1:3;if(t==='j'&&(u.side==='e'||u.id==='cae'))return 99;if(t==='v')return u.climb?2:99;if(CAV(u)&&t==='F')return 3;if(t==='O')return isShip(u)?1:99;if(t==='T')return u.side==='e'?99:2;if(t==='D')return u.kind==='cship'?99:isShip(u)?1:(u.side==='e'?99:2);return isShip(u)?99:tr(x,y).c;};
 const zoc=(u,x,y)=>U.some(o=>!o.gone&&o.side!==u.side&&!(u.side==='r'&&hidE(o))&&Math.abs(o.x-x)+Math.abs(o.y-y)===1);
 function reach(u,mov=u.mov){
  const dist=new Map([[key(u.x,u.y),0]]),prev=new Map(),q=[[u.x,u.y]];
@@ -4640,7 +4658,7 @@ function panel(){
  if(S.phase==='e')h='<div class="pm">敵が動いている…</div>';
  else if(S.phase!=='p')h='';
  else if(S.mode==='act'){const u=S.sel,adj=foes(u).some(e=>md(e,u)===1),pr=u.pila>0&&foes(u).some(e=>BD.kama&&!u.sling?md(e,u)===1&&e.shield:md(e,u)<=(u.rng||2));
-  h=info(u)+`<div class="ab">${adj?'<button data-a="atk">攻撃</button>':''}${pr?`<button data-a="pila" class="go2">${u.cata?'石を飛ばす':u.sling?'投石と矢':BD.kama?'鎌で綱を切る':'ピルム'}（残り${u.pila}）</button>`:''}${BD.rally&&u.id==='cae'&&!F.rallied&&U.some(o=>o.side==='r'&&!o.gone&&o!==u&&md(o,u)===1)?`<button data-a="rally" class="go2">${BD.rallyLabel||'名を呼んで励ます'}</button>`:''}${BD.sally&&u.id==='cae'&&!F.sallied?'<button data-a="sally" class="go2">門を開いて打って出る</button>':''}${BD.feint&&u.id===(BD.feintBy||'cae')&&!F.feinted?'<button data-a="feint" class="go2">退くふりをする</button>':''}${BD.stakes&&adjStk(u).length?'<button data-a="stake" class="go2">'+(BD.stakeN||'杭を抜く')+'</button>':''}${mudT(u)?'<button data-a="mud" class="go2">水と泥を流す</button>':''}<button data-a="wait">待機</button>${S.noUndo?'':'<button data-a="undo">もどる</button>'}</div>`;}
+  h=info(u)+`<div class="ab">${adj?'<button data-a="atk">攻撃</button>':''}${pr?`<button data-a="pila" class="go2">${u.cata?'石を飛ばす':u.sling?'投石と矢':BD.kama?'鎌で綱を切る':'ピルム'}（残り${u.pila}）</button>`:''}${BD.rally&&u.id==='cae'&&!F.rallied&&U.some(o=>o.side==='r'&&!o.gone&&o!==u&&md(o,u)===1)?`<button data-a="rally" class="go2">${BD.rallyLabel||'名を呼んで励ます'}</button>`:''}${BD.sally&&u.id==='cae'&&!F.sallied?'<button data-a="sally" class="go2">門を開いて打って出る</button>':''}${BD.feint&&u.id===(BD.feintBy||'cae')&&!F.feinted?'<button data-a="feint" class="go2">退くふりをする</button>':''}${BD.stakes&&adjStk(u).length?'<button data-a="stake" class="go2">'+(BD.stakeN||'杭を抜く')+'</button>':''}${mudT(u)?'<button data-a="mud" class="go2">水と泥を流す</button>':''}${fillT(u)?'<button data-a="fill" class="go2">泥をうめる</button>':''}<button data-a="wait">待機</button>${S.noUndo?'':'<button data-a="undo">もどる</button>'}</div>`;}
  else if(S.mode==='tgt')h=(S.tgt?fc(S.sel,S.tgt,S.act):info(S.sel)+'<div class="pm">ねらう敵をタップ</div>')+`<div class="ab">${S.tgt?'<button data-a="ok">決定</button>':''}<button data-a="back">もどる</button></div>`;
  else if(S.mode==='sel')h=info(S.sel)+'<div class="ab"><button data-a="cancel">えらび直す</button></div>';
  else if(S.look)h=S.look.u?info(S.look.u):`<div class="ti"><b>${tr(S.look.x,S.look.y).n}</b><span>${TX[MAP[S.look.y][S.look.x]]}</span></div>`;
@@ -4747,6 +4765,7 @@ $('#panel').addEventListener('click',async e=>{
  else if(a==='rally'){await doRally(u);return;}
  else if(a==='stake'){await doStake(u);return;}
  else if(a==='mud'){await doMud(u);return;}
+ else if(a==='fill'){await doFill(u);return;}
  else if(a==='sally'){await doSally(u);return;}
  else if(a==='feint'){await doFeint(u);return;}
  else if(a==='atk'||a==='pila'){S.mode='tgt';S.act=a;S.targets=foes(u).filter(o=>a==='atk'?md(o,u)===1:BD.kama&&!u.sling?md(o,u)===1&&o.shield:md(o,u)<=(u.rng||2));S.tgt=S.targets.length===1?S.targets[0]:null;}
@@ -4771,6 +4790,8 @@ function bestAtk(e,R){
  return best;
 }
 function setTile(x,y,c){MAP[y]=MAP[y].slice(0,x)+c+MAP[y].slice(x+1);const t=TILES[y*W+x];if(t){t.material=t.material.slice();t.material[2]=M(((BD.top&&BD.top[c])||(typeof TOP!=='undefined'&&TOP[c])||(c==='P'?['#74a04c','#6f9a48']:['#8a7a5a','#867656']))[(x+y)%2]);}}
+const fillT=u=>{if(!BD||!BD.fill||!u.sap)return null;for(const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]){const x=u.x+dx,y=u.y+dy;if(x>=0&&y>=0&&x<W&&y<H&&MAP[y][x]==='e'&&!unitAt(x,y))return [x,y];}return null;};
+async function doFill(u){const t=fillT(u);if(!t)return;S.busy=true;u.done=true;S.mode='busy';render();setTile(t[0],t[1],'P');pop(u,'泥をうめた','s');await wait(450);reset();S.busy=false;render();await after();}
 const mudT=u=>{if(!BD||!BD.mud||MAP[u.y][u.x]!=='j'||u.y<1)return null;const x=u.x,y=u.y-1;return MAP[y][x]==='P'&&!unitAt(x,y)?[x,y]:null;};
 async function doMud(u){const t=mudT(u);if(!t)return;S.busy=true;u.done=true;S.mode='busy';render();setTile(t[0],t[1],'e');pop(u,'水と泥を流した','s');await wait(450);reset();S.busy=false;render();await after();}
 async function goalAct(e){if(e.stuck)return;
@@ -4781,7 +4802,12 @@ async function goalAct(e){if(e.stuck)return;
  let best=null;for(const [k,c] of R){const [x,y]=unkey(k);const o=unitAt(x,y);if(o&&o!==e)continue;const d=Math.abs(x-gx)+Math.abs(y-gy),sc=d*10+c;if(!best||sc<best.s)best={s:sc,x,y};}
  if(best&&(best.x!==e.x||best.y!==e.y)&&(Math.abs(best.x-gx)+Math.abs(best.y-gy))<(Math.abs(e.x-gx)+Math.abs(e.y-gy))){await moveU(e,best.x,best.y,R);return;}
  const bb=bestAtk(e,reach(e,0));if(bb){if(hidE(e)){e.seen=true;paint(e);}await fight(e,bb.t,'atk');}}
+async function pourAct(e){const tw=U.find(u=>u.kind==='tower'&&u.side==='r'&&!u.gone);if(!tw)return false;
+ const can=()=>Math.abs(tw.x-e.x)<=1&&tw.y>=2&&e.y>0&&MAP[e.y-1][e.x]==='P'&&!unitAt(e.x,e.y-1);
+ if(!can()&&Math.abs(tw.x-e.x)>1){const R=reach(e);let b=null;for(const [k] of R){const [x,y]=unkey(k);if(MAP[y][x]!=='j')continue;const o=unitAt(x,y);if(o&&o!==e)continue;const d=Math.abs(x-tw.x);if(!b||d<b.d)b={x,y,d};}if(b&&(b.x!==e.x||b.y!==e.y))await moveU(e,b.x,b.y,R);}
+ if(can()){setTile(e.x,e.y-1,'e');pop(e,'水と泥を流した','d');await wait(450);return true;}return false;}
 async function enemyAct(e){
+ if(e.pour&&!e.gone&&await pourAct(e))return;
  if(e.mode==='goal'&&!e.gone){await goalAct(e);return;}
  if(hidE(e)){const R=reach(e,e.mode==='wait'?0:1),b=bestAtk(e,R);if(!b)return;e.seen=true;e.amb=1;paint(e);pop(e,'待ちぶせ！','d');await wait(500);if(b.x!==e.x||b.y!==e.y)await moveU(e,b.x,b.y,R);await fight(e,b.t,'atk');e.amb=0;return;}
  if(e.mode==='kite'){await kiteAct(e);return;}
@@ -4800,6 +4826,7 @@ async function enemyPhase(){
  if(F.over)return;
  if(F.skipInc)F.skipInc=false;else F.turn++;U.forEach(u=>u.done=false);if(BD.dawn)dawn();
  if(BD.feint&&F.feinted&&!F.turned)await doTurnAbout();
+ if(BD.limitT&&F.turn>BD.limitT&&!F.over){F.turn=BD.limitT;await lose(BD.limitTxt||'時間切れ');return;}
  if(BD.holdT&&F.turn>BD.holdT&&!F.over){F.turn=BD.holdT;await talk(BD.holdTalk);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));await win();return;}
  if(BD.onTurn)await BD.onTurn();
  S.phase='p';render();await banner((BD.pside||PSIDE)+'のターン'+(BD.dayNight?(F.turn%2?'（夜）':'（昼）'):''),'p');lastPoke=Date.now();
@@ -4847,6 +4874,9 @@ async function checkEnd(){
  if(U.some(u=>u.side==='e'&&!u.gone&&MAP[u.y][u.x]==='B')){await lose(BD.bLose||'荷物置き場に、敵が入った');return true;}
  if(BD.capt&&BD.captN&&!F.rout){const cs=U.filter(u=>u.side==='r'&&!u.gone&&MAP[u.y][u.x]===BD.capt);if(cs.length>(F.capN||0)&&cs.length<BD.captN)pop(cs[cs.length-1],(BD.captPop||'てっぺんに着いた')+' '+cs.length+'/'+BD.captN,'s');F.capN=cs.length;}
  if(BD.capt&&!F.rout&&U.filter(u=>u.side==='r'&&!u.gone&&MAP[u.y][u.x]===BD.capt).length>=(BD.captN||1)&&(BD.needCapt||U.some(u=>u.side==='e'&&!u.gone))){F.rout=true;S.busy=true;await talk(BD.captT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
+ if(BD.towerWin&&!F.over&&!F.rout){const tw=U.find(u=>u.kind==='tower'&&u.side==='r'&&!u.gone);if(tw&&MAP[tw.y][tw.x]==='e'){tw.stuck=true;pop(tw,'泥にはまった！','d');await wait(500);await lose(BD.stuckLose||'ヘレポリスが泥にはまった');return true;}
+  if(tw&&tw.y>=BD.towerWin){F.rout=true;S.busy=true;await talk(BD.reachT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}}
+ if(BD.rescue&&!F.over&&!F.rout){const [a,b]=BD.rescue.map(id=>U.find(u=>u.id===id&&!u.gone));if(a&&b&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<=1){F.rout=true;S.busy=true;await talk(BD.rescueT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}}
  if(F.breach&&!F.over){await lose(BD.breachT||'城壁がくずされた');return true;}
  if(F.stuck&&!F.rout){F.rout=true;S.busy=true;await talk(BD.stuckT||ROUT);await Promise.all(U.filter(u=>u.side==='e'&&!u.gone&&!u.stuck).map(u=>rout(u)));S.busy=false;await win();return true;}
  if(BD.kill&&!F.rout&&BD.kill.every(id=>{const u=U.find(o=>o.id===id);return !u||u.gone;})){F.rout=true;S.busy=true;await talk(BD.killT||ROUT);if(BD.onKill)await BD.onKill();await Promise.all(U.filter(u=>u.side==='e'&&!u.gone).map(u=>rout(u)));S.busy=false;await win();return true;}
@@ -4959,23 +4989,23 @@ const CH=[
   learn:'エウメネスは最後まで大王の家に忠実だったが、マケドニア人でないことや、兵たちの心をつなぎとめる難しさに苦しんだ。友ヒエロニュモスが書いた歴史が、この時代を伝えている。',
   next:'つぎの章：ロドスの包囲'},
  {short:'第24章',sub:'第2部 第5章',name:'ロドスの包囲',year:'紀元前316年〜紀元前304年',pre:CH24,battle:'rhod',post:POST24,
-  did:'大王の家の人びとがいなくなり、将軍たちは自分から王を名のった。デメトリオスは巨大な攻城塔ヘレポリスでロドスを囲んだが、ロドスの人びとは町を守りぬき、のちにロドスの巨像をつくった。',
+  did:'ヒエロニュモスはアンティゴノスに仕えた。大王の家の人びとがいなくなり、将軍たちは自分から王を名のった。デメトリオスは巨大な攻城塔ヘレポリスでロドスを攻めたが、町は落ちず、ロドスの人びとはのちに巨像をつくった。',
   learn:'大王の死から20年ほどで、大王の家は絶え、将軍たちがそれぞれの国の王になった。ロドスの巨像は、世界の七不思議のひとつにかぞえられている。',
   next:'つぎの章：イプソスの戦い'},
  {short:'第25章',sub:'第2部 第6章',name:'イプソスの戦い',year:'紀元前302年〜紀元前301年',pre:CH25,battle:'ipsus',post:POST25,
-  did:'セレウコスとリュシマコスたちの連合軍は、イプソスでアンティゴノスとデメトリオスと戦った。深追いしたデメトリオスを象の壁でふさぎ、アンティゴノスをたおした。',
+  did:'アンティゴノスとデメトリオスは、イプソスで王たちの連合軍と戦った。深追いしたデメトリオスは象の壁にはばまれ、アンティゴノスはたおれた。デメトリオスは、マケドニアをめざしてにげのびた。',
   learn:'イプソスの戦いで、大王の国をもう一度ひとつにしようとする者はいなくなった。インドから来た象が、地中海に近い戦場で勝負を決めた。',
-  next:'つぎの章：最後の後継者たち（つくっているところ）'}
+  next:'つぎの章：デメトリオス、マケドニアの王に（つくっているところ）'}
 ];
 const BATTLES={
- ipsus:{id:'ipsus',pside:'連合軍',name:'イプソスの戦い',era:'紀元前301年',par:7,map:MAPIP,pre:B25,units:mkUnitsIP,decor:decorIP,onTurn:turnIP,kill:['an'],killT:KILL25,
+ ipsus:{id:'ipsus',pside:'アンティゴノス軍',name:'イプソスの戦い',era:'紀元前301年',par:5,map:MAPIP,pre:B25,units:mkUnitsIP,decor:decorIP,onTurn:turnIP,needCapt:true,elePanic:true,rampT:[{t:'象があばれて、壁にすき間ができた！'}],rescue:['de','an'],rescueT:RESCUE25,limitT:5,limitTxt:'デメトリオスは、父のもとへもどれなかった',
   top:{t:['#c8b860','#c4b45c']},
-  note:'アンティゴノス（オレンジの輪）を退ければ勝ち。セレウコスかリュシマコス（金の輪）が退くと負け。3ターン目に、デメトリオスの騎兵は戦場の外へ出ていく。5ターン目のはじめに、左の「象の壁を置く場所」に味方の象が2頭以上いれば、デメトリオスはもどれず、敵の歩兵の一部が降参する。いなければ、デメトリオスがもどってくる。',
-  goal:['アンティゴノスを退ける','セレウコスかリュシマコスが退く']},
- rhod:{id:'rhod',pside:'ロドス軍',name:'ロドスの包囲',era:'紀元前305年',par:6,map:MAPRH,pre:B24,units:mkUnitsRH,decor:decorRH,onGoal:goalRH,mud:true,wallWalk:true,stuckT:STUCK24,breachT:'ヘレポリスが城壁にたどり着いた',
-  tn:{j:'城壁'},top:{j:['#d8ccb0','#d4c8ac'],e:['#5a4228','#56402a']},
-  note:'ヘレポリス（オレンジの輪）は、まん中の列（左から4列目）を1ターンに1マスずつ進んでくる。城壁のすぐ前のマスに入られたら負け。城壁の上の部隊は「水と泥を流す」で、すぐ前のマスを泥にできる（その部隊の行動は終わり）。ヘレポリスが泥に入ると、動けなくなって勝ち。デメトリオスの工兵は、泥の上に立つとうめてしまう。ロドスの守りの隊長（金の輪）が退くと負け。城壁の上は高いので、守りやすい。',
-  goal:['ヘレポリスを泥にはまらせる','ヘレポリスが城壁の前に着く・隊長が退く']},
+  note:'左下のデメトリオス（金の輪）を、5ターンのうちにアンティゴノス（金の輪）のとなりまでもどせば勝ち。敵の象は、左の印の列にならんで、もどる道をふさごうとする。投げ槍兵の投げ槍で象を弱らせると、象があばれて列からいなくなる。アンティゴノスかデメトリオスが退くか、5ターンをすぎると負け。',
+  goal:['デメトリオスを父のとなりまでもどす','アンティゴノスかデメトリオスが退く・5ターンをすぎる']},
+ rhod:{id:'rhod',pside:'デメトリオス軍',name:'ロドスの包囲',era:'紀元前305年',par:6,map:MAPRH,pre:B24,units:mkUnitsRH,decor:decorRH,onTurn:turnRH,needCapt:true,fill:true,towerWin:5,reachT:REACH24,stuckLose:'ヘレポリスが泥にはまって、動けなくなった',
+  tn:{j:'ロドスの城壁'},top:{j:['#d8ccb0','#d4c8ac'],e:['#5a4228','#56402a']},
+  note:'ヘレポリス（金の輪）を、城壁のすぐ前の列（上から6列目）までとどければ勝ち。ヘレポリスは1ターンに1マス進む。ロドスの兵は、塔が近づくと、城壁のすぐ前に水と泥を流してくる。たおしても、町から新しい兵がかけつける。泥に入ると、塔は動けなくなって負け。工兵の「泥をうめる」で、となりの泥を消せる。ヘレポリスかデメトリオスが退いても負け。',
+  goal:['ヘレポリスを城壁の前までとどける','ヘレポリスが泥にはまる・ヘレポリスかデメトリオスが退く']},
  para:{id:'para',pside:'エウメネス軍',name:'パライタケネの戦い',era:'紀元前317年',par:6,map:MAPPA,pre:B22,units:mkUnitsPA,decor:decorPA,onTurn:turnPA,night:true,nightK:1,holdT:6,holdTalk:HOLD22,
   note:'日がしずむ（6ターン）まで、エウメネスと銀の盾隊（どちらも金の輪）を守りぬけば勝ち。どちらかが退くと負け。敵を全部退けても勝ち。戦象は投げ槍に弱い。ターンがすすむと、だんだん暗くなる。',
   goal:['6ターン守りぬく','エウメネスか銀の盾隊が退く']},
@@ -5068,7 +5098,7 @@ const FAIL2={
 const P2=()=>!!(BD&&CH.findIndex(c=>c.battle===BD.id)>=20);
 const LOSEH2='<b>この時代</b>大王が亡くなったあと、将軍たちは国をめぐって争った。将軍がたおれると、その兵たちは、すぐに勝った側へうつっていった。エウメネスも、最後は自分の兵に裏切られた（紀元前316年）。';
 const LOSEH='<b>この時代</b>王や王子が戦場でたおれれば、軍はくずれ、国はみだれた。のちにフィリッポスがなくなったときも、ギリシアのポリスはすぐにそむいた。';
-const LOSETIP={ipsus:'象は動きがおそい。1ターン目から、左の印のマスへ向かわせよう。デメトリオスがいるうちは、騎兵を前に出しすぎないように。',rhod:'泥は、ヘレポリスが来る直前に流してもいい。工兵が泥に近づいたら、城壁の上から弓や投石でねらおう。',para:'銀の盾隊は前に出しすぎず、まわりを味方でかためよう。敵の騎兵には、象や長槍の歩兵をむけよう。',gabi:'銀の盾隊はとても強い。敵の歩兵にまっすぐぶつけよう。陣地を守るなら、左がわに1部隊のこしておこう。',crat:'マケドニア人の歩兵はクラテロスに近づけず、敵の歩兵をおさえる役にしよう。クラテロスは、騎兵2〜3部隊でかこんで攻めよう。',koss:'アグリアネス人の投げ槍兵を先に進ませて、かくれた敵を見つけよう。見つけた敵は、待ちぶせできない。',gedro:'夜のうちに大きく進み、昼はオアシスか、その近くで休もう。涸れ川は速く進めるが、3ターン目の終わりにはそこからはなれておくこと。',malli:'ペウケスタスをアレクサンドロスのとなりからはなさないこと。アレクサンドロスは木を背にして動かず、まわりを近衛兵でかためよう。外の部隊は、1ターン目にはしごをかけて、すぐに中へ入ろう。',hydas:'騎兵で象に向かっていかないこと。象には弓兵と投げ槍兵の矢と槍を2〜3回あびせよう。あばれた象は、となりのインドの兵もまきこむ。騎兵は両はしの敵の騎兵をたおして、うしろのポロスへまわりこもう。',srock:'崖のぼりの兵は、左右2部隊ずつに分けて、まっすぐ上へ。正面の道のとりでに近いマスには、長槍の歩兵をおいて、敵の目を引きつけよう。石が落ちてきても、体力は1より下がらない。',jaxa:'まず投石機で、岸の近くのスキタイの騎兵をうとう。投石機のとどく所には、騎兵は近づかない。川をわたったら、1部隊だけ先に出してみよう。集まってきた騎兵を、まわりの部隊でかこんでたおそう。',pgate:'下のクラテロスたちは、すぐに壁へ近づかないようにしよう。まず上のアレクサンドロスたちが、崖の上の石を落とす兵をたおす。石が止まったら、上と下からはさんでアリオバルザネスをめざそう。',gauga:'まず弓兵と投げ槍兵で鎌のついた戦車をたおそう。アレクサンドロスと騎兵は右へまわり、中央にすき間ができたら一気に大王へ。左はパルメニオンたちでかためておこう。',tyre:'城壁の下で止まらないようにしよう。くずれた所のうしろの敵を、弓兵と2つの部隊でかこんでたおし、一気に町へ入ろう。',issus:'左はパルメニオンとテッサリアの騎兵で守りをかため、アレクサンドロスと仲間の騎兵は右から川をわたって、まっすぐ大王をめざそう。',milet:'破城槌が城壁にたどりつく前にたおされないよう、まわりを部隊でかこんで守ろう。城壁がくずれたら、すぐに部隊を入れて港をめざそう。',halic:'まず攻城塔のマスに部隊を置いて、敵を近づけないようにしよう。そのうえで、ほかの部隊でエフィアルテスをかこもう。',gran:'川の中にいる部隊は、岸の上の騎兵から攻められやすい（高い所から攻め 攻+2、浅い川で守-1）。一度にまとまってわたろう。アレクサンドロスはクレイトスのとなりにいると、受けるダメージが半分になる。',thebes:'柵のすき間に部隊を集めすぎないようにしよう。弓兵で盾の壁をくずしてから攻めると楽になる。カドメイアの守備兵も、柵を引きぬけば戦いにくわわれる。',chaer:'フィリッポスの「退くふりをする」でアテネ軍をさそい出そう。つぎのターン、敵の盾の壁がくずれる。神聖隊は騎兵でかこんでたおそう。'};
+const LOSETIP={ipsus:'象の壁は左の3マス。投げ槍を2回当てると、象があばれて、すき間ができる。アンティゴノスも少し前に出れば、早く会える。',rhod:'ロドスの兵は、塔のいる列とその両どなりに泥を流す。弓兵で城壁の上の兵をへらし、兵を塔の前のマスに立たせておけば、そこには泥を流せない。',para:'銀の盾隊は前に出しすぎず、まわりを味方でかためよう。敵の騎兵には、象や長槍の歩兵をむけよう。',gabi:'銀の盾隊はとても強い。敵の歩兵にまっすぐぶつけよう。陣地を守るなら、左がわに1部隊のこしておこう。',crat:'マケドニア人の歩兵はクラテロスに近づけず、敵の歩兵をおさえる役にしよう。クラテロスは、騎兵2〜3部隊でかこんで攻めよう。',koss:'アグリアネス人の投げ槍兵を先に進ませて、かくれた敵を見つけよう。見つけた敵は、待ちぶせできない。',gedro:'夜のうちに大きく進み、昼はオアシスか、その近くで休もう。涸れ川は速く進めるが、3ターン目の終わりにはそこからはなれておくこと。',malli:'ペウケスタスをアレクサンドロスのとなりからはなさないこと。アレクサンドロスは木を背にして動かず、まわりを近衛兵でかためよう。外の部隊は、1ターン目にはしごをかけて、すぐに中へ入ろう。',hydas:'騎兵で象に向かっていかないこと。象には弓兵と投げ槍兵の矢と槍を2〜3回あびせよう。あばれた象は、となりのインドの兵もまきこむ。騎兵は両はしの敵の騎兵をたおして、うしろのポロスへまわりこもう。',srock:'崖のぼりの兵は、左右2部隊ずつに分けて、まっすぐ上へ。正面の道のとりでに近いマスには、長槍の歩兵をおいて、敵の目を引きつけよう。石が落ちてきても、体力は1より下がらない。',jaxa:'まず投石機で、岸の近くのスキタイの騎兵をうとう。投石機のとどく所には、騎兵は近づかない。川をわたったら、1部隊だけ先に出してみよう。集まってきた騎兵を、まわりの部隊でかこんでたおそう。',pgate:'下のクラテロスたちは、すぐに壁へ近づかないようにしよう。まず上のアレクサンドロスたちが、崖の上の石を落とす兵をたおす。石が止まったら、上と下からはさんでアリオバルザネスをめざそう。',gauga:'まず弓兵と投げ槍兵で鎌のついた戦車をたおそう。アレクサンドロスと騎兵は右へまわり、中央にすき間ができたら一気に大王へ。左はパルメニオンたちでかためておこう。',tyre:'城壁の下で止まらないようにしよう。くずれた所のうしろの敵を、弓兵と2つの部隊でかこんでたおし、一気に町へ入ろう。',issus:'左はパルメニオンとテッサリアの騎兵で守りをかため、アレクサンドロスと仲間の騎兵は右から川をわたって、まっすぐ大王をめざそう。',milet:'破城槌が城壁にたどりつく前にたおされないよう、まわりを部隊でかこんで守ろう。城壁がくずれたら、すぐに部隊を入れて港をめざそう。',halic:'まず攻城塔のマスに部隊を置いて、敵を近づけないようにしよう。そのうえで、ほかの部隊でエフィアルテスをかこもう。',gran:'川の中にいる部隊は、岸の上の騎兵から攻められやすい（高い所から攻め 攻+2、浅い川で守-1）。一度にまとまってわたろう。アレクサンドロスはクレイトスのとなりにいると、受けるダメージが半分になる。',thebes:'柵のすき間に部隊を集めすぎないようにしよう。弓兵で盾の壁をくずしてから攻めると楽になる。カドメイアの守備兵も、柵を引きぬけば戦いにくわわれる。',chaer:'フィリッポスの「退くふりをする」でアテネ軍をさそい出そう。つぎのターン、敵の盾の壁がくずれる。神聖隊は騎兵でかこんでたおそう。'};
 function goalCard(bt){const g=BD.goal;return card(`<h2>${BD.name}</h2><div class="gl"><b class="w">勝利</b><span>${g[0]}</span></div><div class="gl"><b class="l">敗北</b><span>${g[1]}</span></div><p class="sm">戦意が0になった部隊は、旗をたおして退く（敗走）。</p>${BD.note?'<p class="sm">'+BD.note+'</p>':''}<p class="sm">指揮点：目安の${BD.par}ターン以内に、兵の戦意を守って勝つほど高い。兵を失いすぎたり、時間をかけすぎたりすると、負けになる。</p><div class="how"><span>部隊をタップ</span>→<span>青いマスへ移動</span>→<span>攻撃・待機</span></div>`,[[bt,'ok']]);}
 let SAVE={clear:{},best:{},seen:{ev:{},pp:{}}};try{SAVE=Object.assign(SAVE,JSON.parse(localStorage.getItem('alex_v1')||'{}'));}catch(e){}
 SAVE.seen=Object.assign({ev:{},pp:{}},SAVE.seen||{});

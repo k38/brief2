@@ -1,15 +1,15 @@
-# 第25章（イプソスの戦い）を自動で遊ぶ単純なbot。python3 bot16.py
+# 第25章（イプソスの戦い・アンティゴノス側）を自動で遊ぶ単純なbot。python3 tests/bot25.py
 import asyncio,sys
 from playwright.async_api import async_playwright
-PICK="""()=>{const {U}=window.__gal();const rs=U.filter(u=>u.side==='r'&&!u.gone&&!u.done);const r=rs.find(u=>u.kind==='eleph')||rs.find(u=>u.sling)||rs.find(u=>u.id!=='se'&&u.id!=='ly')||rs[0];return r?[r.x,r.y]:null}"""
-DEST="""()=>{const {U,S,MAP,F}=window.__gal();if(!S.R)return null;const u=S.sel;const es=U.filter(e=>!e.gone&&e.side==='e');const an=es.find(e=>e.id==='an');let best=null;
- const zt=[];for(let y=0;y<MAP.length;y++)for(let x=0;x<8;x++)if(MAP[y][x]==='t'&&!(U.some(o=>!o.gone&&o!==u&&o.x===x&&o.y===y)))zt.push([x,y]);
- for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const d=e=>Math.abs(e.x-x)+Math.abs(e.y-y);const dn=es.length?Math.min(...es.map(d)):9;const adj=es.filter(e=>d(e)===1);
-  let s;const elz=U.filter(o=>!o.gone&&o.side==='r'&&o.kind==='eleph'&&o!==u&&MAP[o.y][o.x]==='t').length;
-  if(u.kind==='eleph'&&elz<2&&F.turn<5){s=MAP[y][x]==='t'?-50:(zt.length?Math.min(...zt.map(([a,b])=>Math.abs(a-x)+Math.abs(b-y))):0)*3;}
-  else if(u.id==='se'||u.id==='ly'){s=(adj.length>1?20:0)+(F.turn<5?(9-y)*2:(an?d(an):0))+(u.hp<10?(dn<=1?30:0):0);}
-  else if(u.sling)s=(dn===1?6:dn===2?-3:0)+(an?d(an):0);
-  else s=(an?d(an)*2:0)+(adj.length>1?8:0);
+PICK="""()=>{const {U}=window.__gal();const rs=U.filter(u=>u.side==='r'&&!u.gone&&!u.done);const o=['jv1','jv2','de','dc','an','g1','g2','g3'];for(const id of o){const r=rs.find(u=>u.id===id);if(r)return [r.x,r.y];}return null}"""
+DEST="""()=>{const {U,S,MAP,F}=window.__gal();if(!S.R)return null;const u=S.sel;const es=U.filter(e=>!e.gone&&e.side==='e');const an=U.find(o=>o.id==='an'),de=U.find(o=>o.id==='de');let best=null;
+ const els=es.filter(e=>e.kind==='eleph');
+ for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const d=e=>Math.abs(e.x-x)+Math.abs(e.y-y);const dn=es.length?Math.min(...es.map(d)):9;const adj=es.filter(e=>d(e)===1);let s;
+  if(u.id==='de'){s=d(an)*10+adj.length*2;}
+  else if(u.id==='an'){s=d(de)*3+adj.length*8+(u.hp<12&&adj.length?40:0);}
+  else if(u.kind==='arch'){const ed=els.length?Math.min(...els.map(d)):dn;s=(ed===2?0:ed===1?4:10+ed)+adj.length*3;}
+  else if(u.id==='dc'){s=dn*2;}
+  else s=dn*2+(adj.length>1?6:0);
   if(!best||s<best.s)best={s,x,y};}return [best.x,best.y]}"""
 async def main():
   async with async_playwright() as p:
@@ -55,7 +55,7 @@ async def main():
         if 'pila' in btns:
           await pg.click('#panel button[data-a=pila]');await pg.wait_for_timeout(200)
           if not await pg.query_selector('#panel button[data-a=ok]'):
-            tg=await pg.evaluate("()=>{const T=window.__gal().S.targets;const t=T.find(e=>e.ridge)||T.sort((a,b)=>a.hp-b.hp)[0];return [t.x,t.y]}");await tile(*tg)
+            tg=await pg.evaluate("()=>{const T=window.__gal().S.targets;const t=T.find(e=>e.kind==='eleph')||T.find(e=>e.ridge)||T.sort((a,b)=>a.hp-b.hp)[0];return [t.x,t.y]}");await tile(*tg)
           try: await pg.click('#panel button[data-a=ok]',timeout=2000)
           except Exception:
             print('pila target miss');await pg.click('#panel button[data-a=cancel]',timeout=2000)
@@ -63,7 +63,7 @@ async def main():
         if 'atk' in btns:
           await pg.click('#panel button[data-a=atk]');await pg.wait_for_timeout(200)
           if not await pg.query_selector('#panel button[data-a=ok]'):
-            tg=await pg.evaluate("()=>{const T=window.__gal().S.targets;const t=T.find(e=>e.ridge)||T.sort((a,b)=>a.hp-b.hp)[0];return [t.x,t.y]}");await tile(*tg)
+            tg=await pg.evaluate("()=>{const T=window.__gal().S.targets;const t=T.find(e=>e.kind==='eleph')||T.find(e=>e.ridge)||T.sort((a,b)=>a.hp-b.hp)[0];return [t.x,t.y]}");await tile(*tg)
           try: await pg.click('#panel button[data-a=ok]',timeout=2000)
           except Exception:
             print('atk target miss',await pg.evaluate("()=>window.__gal().S.mode"));

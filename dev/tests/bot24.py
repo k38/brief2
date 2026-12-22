@@ -1,10 +1,15 @@
-# 第24章（ロドスの包囲）を自動で遊ぶ単純なbot。python3 bot16.py
+# 第24章（ロドスの包囲・デメトリオス側）を自動で遊ぶ単純なbot。python3 tests/bot24.py
 import asyncio,sys
 from playwright.async_api import async_playwright
-PICK="""()=>{const {U}=window.__gal();const rs=U.filter(u=>u.side==='r'&&!u.gone&&!u.done);const r=rs.find(u=>u.id==='h1')||rs.find(u=>u.sling)||rs.find(u=>u.id!=='rc')||rs[0];return r?[r.x,r.y]:null}"""
-DEST="""()=>{const {U,S,MAP}=window.__gal();if(!S.R)return null;const u=S.sel;const es=U.filter(e=>!e.gone&&e.side==='e');let best=null;
- for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const d=e=>Math.abs(e.x-x)+Math.abs(e.y-y);const dn=es.length?Math.min(...es.map(d)):9;
-  let s=(MAP[y][x]==='j'?0:20);if(u.id==='h1')s+=Math.abs(x-3)*5;else if(u.id==='rc')s=(y===7?0:10)+Math.abs(x-3);else if(u.sling)s+=(dn<=2&&dn>=2?-3:0)+Math.abs(x-3);else s+=Math.abs(x-3);
+PICK="""()=>{const {U}=window.__gal();const rs=U.filter(u=>u.side==='r'&&!u.gone&&!u.done);const o=['ar1','ar2','i1','i2','sp1','sp2','hp','de'];for(const id of o){const r=rs.find(u=>u.id===id);if(r)return [r.x,r.y];}return null}"""
+DEST="""()=>{const {U,S,MAP}=window.__gal();if(!S.R)return null;const u=S.sel;const tw=U.find(o=>o.id==='hp');const es=U.filter(e=>!e.gone&&e.side==='e');let best=null;
+ const mud=(x,y)=>y<10&&MAP[y]&&MAP[y][x]==='e';
+ for(const k of S.R.keys()){const [x,y]=k.split(',').map(Number);const dn=es.length?Math.min(...es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y))):9;let s;
+  if(u.id==='hp'){if(mud(x,y)){s=999;}else s=-y*10+(mud(x,y+1)?6:0)+Math.abs(x-3);}
+  else if(u.sap){const ms=[];for(let yy=0;yy<10;yy++)for(let xx=0;xx<8;xx++)if(mud(xx,yy))ms.push([xx,yy]);s=ms.length?Math.min(...ms.map(m=>Math.abs(m[0]-x)+Math.abs(m[1]-y)))*10:Math.abs(Math.abs(x-tw.x)-1)*3+Math.abs(y-Math.min(4,tw.y+2));if(x===tw.x&&y>tw.y)s+=20;if(ms.length&&ms.some(m=>m[0]===x&&m[1]===y))s=999;}
+  else if(u.kind==='arch')s=(dn===2?0:10)+Math.abs(y-4);
+  else if(u.id==='i1'||u.id==='i2'){const tx=tw.x+(u.id==='i1'?0:1);s=(tw.y>=4&&x===tw.x&&y===5)?50:Math.abs(x-tx)+Math.abs(y-5)*2;}
+  else s=dn+Math.abs(y-4);
   if(!best||s<best.s)best={s,x,y};}return [best.x,best.y]}"""
 async def main():
   async with async_playwright() as p:
@@ -47,8 +52,8 @@ async def main():
         await pg.wait_for_timeout(700);continue
       if st[1]=='act':
         btns=await pg.eval_on_selector_all('#panel button','b=>b.map(x=>x.dataset.a)')
-        if 'mud' in btns and await pg.evaluate("()=>{const t=window.__gal().U.find(u=>u.id==='hp');return t&&t.y>=3}"):
-          await pg.click('#panel button[data-a=mud]');await pg.wait_for_timeout(1200);continue
+        if 'fill' in btns:
+          await pg.click('#panel button[data-a=fill]');await pg.wait_for_timeout(1200);continue
         if 'pila' in btns:
           await pg.click('#panel button[data-a=pila]');await pg.wait_for_timeout(200)
           if not await pg.query_selector('#panel button[data-a=ok]'):
