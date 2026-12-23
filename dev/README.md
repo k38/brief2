@@ -179,4 +179,6 @@ python3 -m http.server 8765          # このフォルダで起動
 - `himation({c,h,bd,bl,arm,seated})`：`bd` はひげの色、`bl` はひげの長さ。
 - 建物と小物：`temple` `house` `olive` `cypress` `rock` `brazier` `tuboK` つぼ、`miseK` 店、`sekizoK` 石像、`bemaK` 演説台、`isiD` 石だたみ、`gakeR` がけ、`hasiraP` `gyokuzaP` `ukiP` ペルシアの王宮、`mozaK` モザイク、`kameO` かめ、`inuK` 犬、`otiT` 落ちた盾、`pilK` 立てかけた長槍、`kusa` 草、`asi` あし、`nami` 波。
 - 立ち絵は `kao`・`kami`・`linoP`・`kinP`・`himaP`・`perP`・`kabuF`・`kabuA`・`zukiP` などの部品の組み合わせ。
-- 場面の作り込みが済んだのは、序章〜第2章。第3章からは、人・馬・建物が新しくなっただけで、構図は前のまま。
+- 場面の作り込みは全27章ずみ。第13章からの部品：`yurt` `cataM` `ukiB` 皮のうき、`ikadaU` いかだ、`funeK` 舟、`saidanH` 祭壇、`hasigoK` はしご、`dozoK` 土の家、`yukiK` 雪の家、`gakeY(w,h)` 雪の崖、`entaK` 宴会の机、`isuK` 腰かけ、`kyrosK` キュロスの墓、`tengaiK` 天がい、`sindaiK` 寝台の人、`toriteK` ノラの砦、`kyozoR` 巨像、`herepoK` 大攻城塔、`hasiI` 石橋、`furuK` まとめて降らせる雨と雪。
+- 頭につけるもの（`hanaKan` 花の冠、`betaV` ベール、`tabanK` ターバン）は、必ずその人に `add` する。`Box3` で高さを測ると、挙げた手の先に合ってしまう。立っている `himation` の頭のてっぺんは y≒.79。
+- 戦場のマスの飾りは `mKui` `mSaka` `mMonW` `mIsigaki` `mJoh` `mTou` `mIwa` `mNi` など（1マス1メッシュ）。まわりの地面の色は、いちばん多いマスの色から `buildBattle` が決める。`STK` の `userData`（`leaves` 門の扉、`L` はしご）は、戦闘中に動かすので残す。
