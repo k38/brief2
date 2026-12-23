@@ -172,3 +172,11 @@ python3 -m http.server 8765          # このフォルダで起動
 ## 3つの王国の地図
 - `king3`：`overlayTex('three')` で、アンティゴノス家・セレウコス家・プトレマイオス家の範囲を色分けする（紀元前270年ごろの大まかな範囲。`POLY` の mace3・seleu・ptol・cyprus）。第19章の「3つに分かれた」と第27章で使う。`succ19` は分かれる前の「大王がのこした国」。
 - 地図の文字は `k3` クラスなら `\n` で改行できる。
+
+## グラフィックの作り直し（2026-12-23、源平合戦・ガリア戦記と同じ作り）
+- **部品をまとめる `baked(名前, 作る関数)`**：人・馬・建物を1つの形にまとめ、色を頂点に入れる。同じ名前は使い回すので、形を変えるときは名前も変える。
+- 人は `GK.種類(mat)`（`soldier(種類)` でもよい）。`mkP` が、戦闘の駒（mat つき、約4頭身）と場面用（約6頭身、`hosoG`）を作り分ける。形は `figG`（ギリシア・マケドニア）、`figQ`（ペルシア）、`figD`（大王）、`figS`（スキタイ・ソグド）、`figI`（インド）。`ay` は少年のアレクサンドロス。馬に乗せるときは `_ride()`、下ろすときは `_stand()`。
+- `himation({c,h,bd,bl,arm,seated})`：`bd` はひげの色、`bl` はひげの長さ。
+- 建物と小物：`temple` `house` `olive` `cypress` `rock` `brazier` `tuboK` つぼ、`miseK` 店、`sekizoK` 石像、`bemaK` 演説台、`isiD` 石だたみ、`gakeR` がけ、`hasiraP` `gyokuzaP` `ukiP` ペルシアの王宮、`mozaK` モザイク、`kameO` かめ、`inuK` 犬、`otiT` 落ちた盾、`pilK` 立てかけた長槍、`kusa` 草、`asi` あし、`nami` 波。
+- 立ち絵は `kao`・`kami`・`linoP`・`kinP`・`himaP`・`perP`・`kabuF`・`kabuA`・`zukiP` などの部品の組み合わせ。
+- 場面の作り込みが済んだのは、序章〜第2章。第3章からは、人・馬・建物が新しくなっただけで、構図は前のまま。
