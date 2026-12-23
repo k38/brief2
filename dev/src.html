@@ -2083,7 +2083,7 @@ function scHyph(){seed=771;const g=new THREE.Group();g.add(sky('#8a96a4','#d0d4c
  const RN=furuK(g,260,6,7,0);
  const cams={base:[0,0.62,-1.6,0.5,1.35,5.8],speech:[0.05,0.9,-1.9,0.75,0.8,4.8],tent:[0,0.8,-1.8,0.5,0.65,3.9],altar:[0,1.25,-6.0,0.7,1.0,7.4]};
  let mode='base';
- const setV=v=>{v=v||'base';mode=v;CM.visible=v==='base';SP.visible=v==='speech';TN.visible=v==='tent';AL.visible=v==='altar';RN.forEach(r=>r.visible=v!=='altar');LT.forEach(([o,i])=>o.intensity=i*(v==='tent'?.7:v==='altar'?1.15:1));};setV('base');
+ const setV=v=>{v=v||'base';mode=v;CM.visible=v==='base';SP.visible=v==='speech';TN.visible=v==='tent';AL.visible=v==='altar';RN.forEach(r=>r.visible=v!=='altar'&&v!=='tent');LT.forEach(([o,i])=>o.intensity=i*(v==='tent'?.7:v==='altar'?1.15:1));};setV('base');
  return {g,fog:['#a8aca4',24,90],cams,cam:cams.base,setVariant(v){setV(v);camV(this,v);},pose(v){setV(v);camGen++;return cams[v]||cams.base;},
   update(t){fireTick(g,t);if(mode!=='altar')RN.forEach(r=>{r.position.y-=.12;if(r.position.y<0)r.position.y=7;});else fl.forEach((f,i)=>{f.scale.y=1+Math.sin(t*9+i)*.18;});}};}
 /* マッロイ人の町 */
